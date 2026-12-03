@@ -35,10 +35,10 @@ type. Filters preserve original turn numbers, resource totals and click-to-repla
 toggles the recent/full range and `H` toggles log visibility; select inputs keep their own keys.
 
 Both the engine and viewer changes must be released to enable submission-based history on BGS;
-the viewer alone still provides the filters and last-turn fallback. The alternate legacy viewer is
-unchanged. After building the engine and packaging the viewer, `npm run test:history:browser` checks
-the published bundle with a real queued plan, combined filters, desktop/mobile layouts and locale
-switching.
+the viewer alone still provides the filters and last-turn fallback. The alternate viewer inherits
+the same history controls. After building the engine and packaging both viewers,
+`npm run test:history:browser` checks both published bundles with a real queued plan, combined filters,
+desktop/mobile layouts and locale switching.
 
 ## Offline pass-and-play
 

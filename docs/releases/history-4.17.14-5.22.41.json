@@ -1,0 +1,106 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "engineVersion": "4.17.14",
+  "sourceCommit": "ad870f75c9719091736b77d29b168501030b2fda",
+  "verifiedAt": "2026-12-03T15:42:02.164731+00:00",
+  "engine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.14",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/18da9e45324ca863/gaia-project-engine-4.17.14.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "previousEngine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.13",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/f6096bd9dc91c298/gaia-project-engine-4.17.13.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "tarball": {
+    "filename": "gaia-project-engine-4.17.14.tgz",
+    "sha256": "18da9e45324ca8633da9ab47f19a7e896ec4b67d299f7fbec9a0e71f212301bb",
+    "bytes": 920952
+  },
+  "publicPackageHashVerified": true,
+  "unrelatedMetadataPreserved": true,
+  "description": "History since the latest manual submission, with composable player/faction, round, turn, action and building filters in both viewers.",
+  "versions": {
+    "engine": "4.17.14",
+    "viewer": "5.22.41",
+    "alternate": "1.2.41"
+  },
+  "checks": {
+    "engine": {
+      "passed": 1070,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 103,
+      "passed": 1139
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "builds": "Engine, primary and alternate passed",
+    "lint": "Engine: 0 errors (247 existing warnings); viewer passed",
+    "prettier": "Full repository passed",
+    "locales": "17 catalogs and 12 localization tests passed",
+    "frozenInstall": "Passed; lockfile unchanged",
+    "browser": "Both viewers: protocol/chat, undo and submission/filter checks on desktop/mobile; dark mode and French; primary additionally checked with CDN Vue 2",
+    "uploadedFilesVerified": 72
+  },
+  "engineActivation": {
+    "status": "requested-not-independently-confirmed",
+    "reason": "Admin metadata and public tarball match 4.17.14. This sandbox has no production kubeconfig/kubectl access to inspect game-server active-engines.json."
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New history controls rendered; round 1 + builds + mine filters exercised",
+    "alternate": "New bundle, map, history panel and filter controls rendered",
+    "uncaughtErrors": 0,
+    "gameplayModified": false
+  },
+  "bundles": [
+    {
+      "viewer": "primary",
+      "version": "5.22.41",
+      "bundle": "split-685e00252aca7ba2fd78",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-6a7d9bde3a567c509bd1/viewer.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-685e00252aca7ba2fd78/viewer.umd.js",
+      "fileCount": 36,
+      "verifiedManifestSha256": "4200b613b2c8329de1ae7115063b41f72205e88cf180778d1cd02352b0c4140c",
+      "entry": {
+        "name": "viewer.umd.js",
+        "sha256": "b31cc66a59a42ee67c8415894f7604d47367deda285a685c36b0b7080f77b5bb"
+      },
+      "stylesheet": {
+        "name": "viewer.css",
+        "sha256": "b6b2bbdafb477a881f3b2628477f2fe3aae979cb6b7cdb1d24ccb74cac4f0502"
+      }
+    },
+    {
+      "viewer": "alternate",
+      "version": "1.2.41",
+      "bundle": "split-fedc2403e0912a1b9070",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-3c584128b0b03f9f5cbe/old-ui.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-fedc2403e0912a1b9070/old-ui.umd.js",
+      "fileCount": 36,
+      "verifiedManifestSha256": "b3c33a7a74efbe26af53467230c0c413cbc5f7f3c24f20c653b91613923efe68",
+      "entry": {
+        "name": "old-ui.umd.js",
+        "sha256": "cccdedb08109abee9d5f283f9779e73d0d8eb64809709120881aadb804b65f9e"
+      },
+      "stylesheet": {
+        "name": "old-ui.css",
+        "sha256": "841c5712072fb6423b9076828214b11fdce722098065541eca326087870e4428"
+      }
+    }
+  ]
+}
