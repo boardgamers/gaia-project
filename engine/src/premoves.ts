@@ -246,6 +246,10 @@ export function setPremoves(engine: Engine, command: PremoveCommand, seat: numbe
     // Bound saved game size while retaining the current queue and recent attempts across devices.
     runs: runs.slice(0, 10),
   };
+  // Queue edits (including cancellation) are manual submissions too. Validation only touched
+  // previews, so this is still the boundary before any immediate premoves/automatic decisions.
+  // The duplicate-request early return above deliberately keeps the original boundary.
+  (state.lastSubmittedMove ??= {})[seat] = engine.moveHistory.length;
   state.liveUpdate = true;
 }
 

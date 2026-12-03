@@ -156,6 +156,7 @@ export function move(engine: Engine, move: string | PremoveCommand, player: numb
   const waiting = hasConcurrentCharges(engine) && command === Command.WaitForCharges;
   const phase = charge ? Phase.RoundLeech : engine.phase;
   const backup = JSON.stringify(engine);
+  const submittedAt = engine.moveHistory.length;
 
   engine.move(move);
 
@@ -178,6 +179,9 @@ export function move(engine: Engine, move: string | PremoveCommand, player: numb
     if (!waiting) reconcileManualPremoves(engine, player, round, phase);
     afterMove(engine, round);
 
+    // Only completed, accepted submissions are saved. Keep partial-turn previews and rejected
+    // requests from moving the checkpoint; include this move and all ensuing automatic moves.
+    (automation(engine).lastSubmittedMove ??= {})[player] = submittedAt;
     automove(engine);
   }
 
@@ -280,6 +284,15 @@ export async function replay(engine: Engine, { to = Infinity } = { to: Infinity 
   engine.automation = {
     ...previous,
     plans: premoveHistoryAfterReplay(previous.plans, engine.moveHistory.length),
+    // A boundary at the end is valid (e.g. an off-turn queue submission with no move yet).
+    // Discard future boundaries before automove can append new history at reused indices.
+    ...(previous.lastSubmittedMove && {
+      lastSubmittedMove: Object.fromEntries(
+        Object.entries(previous.lastSubmittedMove).filter(
+          ([, index]) => Number.isInteger(index) && index >= 0 && index <= engine.moveHistory.length
+        )
+      ),
+    }),
     liveUpdate: false,
   };
 
@@ -412,6 +425,10 @@ export function stripSecret(engine: Engine, player?: number): Engine {
   if (data.automa) delete data.automa.deck;
   const state = automation(data);
   state.plans = player === undefined || !state.plans[player] ? {} : { [player]: state.plans[player] };
+  if (state.lastSubmittedMove) {
+    const index = player === undefined ? undefined : state.lastSubmittedMove[player];
+    state.lastSubmittedMove = index === undefined ? {} : { [player]: index };
+  }
 
   if (data.phase !== Phase.SetupSilentBid && data.phase !== Phase.SetupPreferenceBid) {
     return data;
@@ -477,6 +494,8 @@ export function createAnalysis(data: Engine, options: { to: number; sourceEnded:
 export function analysisMove(data: Engine, command: string, player: number): Engine {
   assert(typeof command === "string", "Premoves are not available in an analysis");
   const copy = Engine.fromData(JSON.parse(JSON.stringify(data)));
+  // Analysis is not a live submission and must not carry private live checkpoints or queues.
+  delete copy.automation;
   assertOwnMove(copy, command, player);
   copy.move(command);
   copy.generateAvailableCommandsIfNeeded();

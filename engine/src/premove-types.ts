@@ -42,6 +42,9 @@ export type AutomationState = {
   roundPremoves?: true;
   setupPremoves?: true;
   plans: Record<number, PremovePlan>;
+  /** First history index to show after this seat's latest accepted manual move or queue edit.
+   * Captured before submission/automation, private to the seat, and absent in older saves. */
+  lastSubmittedMove?: Record<number, number>;
   increments: number[];
   turns: number[];
   liveUpdate: boolean;

@@ -19,6 +19,27 @@ And open localhost:8080 in the browser.
 
 You can change [src/self-contained.ts](src/self-contained.ts) to change the initial setup: number of players, factions...
 
+## History
+
+The main viewer defaults to **Since my last submission** when the engine provides a saved
+`automation.lastSubmittedMove` checkpoint for your seat. A successful manual turn or plan submission
+records the first history index to display, before automatic moves run. Executing premoves, bot
+turns, automatic charging, refreshes and reopening the game do not advance it. The submitted move
+itself is included for context, followed by every player's subsequent moves. The checkpoint lives in
+server game state, so it follows you across devices; it is not a browser-local “last viewed” marker.
+
+Older engine states without a checkpoint explicitly fall back to **Since my last turn**. Spectators
+see the entire game. The range selector also offers the current round and entire game. Expand
+**Filter history** to combine players/factions (multiple selections), round, turn, action and building
+type. Filters preserve original turn numbers, resource totals and click-to-replay targets. `Y`
+toggles the recent/full range and `H` toggles log visibility; select inputs keep their own keys.
+
+Both the engine and viewer changes must be released to enable submission-based history on BGS;
+the viewer alone still provides the filters and last-turn fallback. The alternate legacy viewer is
+unchanged. After building the engine and packaging the viewer, `npm run test:history:browser` checks
+the published bundle with a real queued plan, combined filters, desktop/mobile layouts and locale
+switching.
+
 ## Offline pass-and-play
 
 The hosted viewer can run multiple hot-seat games entirely on a single phone:

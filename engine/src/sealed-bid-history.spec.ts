@@ -72,6 +72,8 @@ for (const auction of [AuctionVariant.Silent, AuctionVariant.PreferenceSplit]) {
         const ownLog = logSlice(engine, { player: seat, start: beforeBids + 2 });
         expect(ownLog.log).to.deep.equal([]);
         expect(ownLog.state.moveHistory).to.include(replacement);
+        // A revision is a manual submission at the current boundary, even though its old row is replaced.
+        expect(ownLog.state.automation.lastSubmittedMove).to.deep.equal({ [seat]: beforeBids + 2 });
         for (const viewer of [2, undefined]) {
           expect(logSlice(engine, { player: viewer }).log.slice(beforeBids)).to.deep.equal([
             `p2 ${command}`,
@@ -98,7 +100,9 @@ for (const auction of [AuctionVariant.Silent, AuctionVariant.PreferenceSplit]) {
       const history = [...engine.moveHistory];
       const advancedLog = JSON.parse(JSON.stringify(engine.advancedLog));
       const bids = JSON.parse(JSON.stringify([engine.silentAuctionBids, engine.preferenceSplitBids]));
+      const checkpoints = { ...engine.automation.lastSubmittedMove };
       expect(() => move(engine, bid(0, [61, 0, 0]), 0)).to.throw();
+      expect(engine.automation.lastSubmittedMove).to.deep.equal(checkpoints);
       expect(engine.moveHistory).to.deep.equal(history);
       expect(JSON.parse(JSON.stringify(engine.advancedLog))).to.deep.equal(advancedLog);
       expect([engine.silentAuctionBids, engine.preferenceSplitBids]).to.deep.equal(bids);

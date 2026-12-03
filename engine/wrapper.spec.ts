@@ -161,6 +161,7 @@ describe("wrapper", () => {
       const newEngine = move(engine, "taklons charge 2pw", 0);
 
       expect(newEngine.moveHistory.length).to.equal(move2pwAndBrainstone.length + 1);
+      expect(newEngine.automation.lastSubmittedMove).to.deep.equal({ 0: move2pwAndBrainstone.length });
       expect(newEngine.moveHistory.slice(-1)[0]).to.equal(
         "taklons charge 2pw. brainstone area2 (2,B/4/0/0 ⇒ 1/5,B/0/0)"
       );

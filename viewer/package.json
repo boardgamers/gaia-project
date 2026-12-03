@@ -1,6 +1,6 @@
 {
   "name": "@gaia-project/viewer",
-  "version": "5.22.40",
+  "version": "5.22.41",
   "description": "Functions to visualize the map and boards for gaia project inside html canvas",
   "contributors": [
     "coyotte508",
@@ -19,7 +19,8 @@
     "prepublishOnly": "npm run package",
     "test": "vitest run",
     "quick-test": "vitest run --changed",
-    "test:browser": "node scripts/protocol-smoke.mjs && node scripts/undo-smoke.mjs",
+    "test:browser": "node scripts/protocol-smoke.mjs && node scripts/undo-smoke.mjs && node scripts/history-smoke.mjs",
+    "test:history:browser": "node scripts/history-smoke.mjs",
     "test:statistics:browser": "node scripts/statistics-icon-smoke.mjs",
     "test:tutorial": "vitest run src/tutorial",
     "test:tutorial:browser": "node scripts/tutorial-smoke.mjs",
