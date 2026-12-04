@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import { PlayerEnum } from ".";
 import Beta2 from "./fixtures/Beta-2.json";
-import Engine from "./src/engine";
+import Engine, { AuctionVariant } from "./src/engine";
 import { Command, Faction, Phase } from "./src/enums";
 import { factionVariantBoard } from "./src/faction-boards";
 import {
@@ -431,14 +431,96 @@ describe("saved analyses", () => {
     expect(built.phase).to.equal(Phase.RoundLeech);
   });
 
-  it("blocks ongoing hidden setup and rewinding an active game into setup", () => {
-    const source = new Engine(history);
-    expect(canLaunchAnalysisMode(source)).to.equal(true);
-    expect(canLaunchAnalysisMode(createAnalysis(source, { to: 1, sourceEnded: false }))).to.equal(false);
-    source.phase = Phase.SetupSilentBid;
-    source.round = 0;
-    expect(canLaunchAnalysisMode(source)).to.equal(false);
+  it("allows public faction selection after sector rotation (Master-of-Orion-20)", () => {
+    const source = new Engine(["init 4 Master-of-Orion-20", "p4 rotate -2x-3 4 -5x2 4"], {
+      advancedRules: true,
+      concurrentCharges: true,
+    });
+    const original = JSON.stringify(source);
+    expect(source.phase).to.equal(Phase.SetupFaction);
+    expect(canLaunchAnalysisMode(JSON.parse(original))).to.equal(true);
+    let copy = createAnalysis(source, { to: source.moveHistory.length, sourceEnded: false });
+    expect(copy.map.configuration()).to.deep.equal(source.map.configuration());
+    expect(canLaunchAnalysisMode(copy)).to.equal(true);
+    for (const [seat, faction] of ["terrans", "nevlas", "xenos", "hadsch-hallas"].entries()) {
+      copy = analysisMove(copy, `p${seat + 1} faction ${faction}`, seat);
+    }
+    expect(copy.phase).to.equal(Phase.SetupBuilding);
+    expect(canLaunchAnalysisMode(copy)).to.equal(true);
+    expect(JSON.stringify(source)).to.equal(original);
   });
+
+  for (const lostFleet of [false, true]) {
+    it(`allows initial and partial faction picks (${lostFleet ? "Lost Fleet" : "base"})`, () => {
+      const source = new Engine(["init 2 analysis-faction-pick"], { lostFleet });
+      expect(canLaunchAnalysisMode(source)).to.equal(true);
+      source.move("p1 faction terrans");
+      expect(canLaunchAnalysisMode(source)).to.equal(true);
+      const copy = createAnalysis(source, { to: source.moveHistory.length, sourceEnded: false });
+      expect(copy.players[0].faction).to.equal(Faction.Terrans);
+      expect(copy.players[1].faction).not.to.exist;
+      expect(analysisMove(copy, "p2 faction nevlas", 1).phase).to.equal(Phase.SetupBuilding);
+      expect(source.players[1].faction).not.to.exist;
+    });
+  }
+
+  it("allows rewinding an active game to public faction selection without future picks or plans", () => {
+    const source = new Engine(history);
+    source.automation = {
+      version: 1,
+      plans: { 0: { moves: ["terrans up nav"], revision: 1, round: 1 } },
+      turns: [],
+      increments: [],
+      liveUpdate: false,
+    };
+    const original = JSON.stringify(source);
+    expect(canLaunchAnalysisMode(source)).to.equal(true);
+    const copy = createAnalysis(source, { to: 1, sourceEnded: false });
+    expect(copy.phase).to.equal(Phase.SetupFaction);
+    expect(canLaunchAnalysisMode(copy)).to.equal(true);
+    expect(copy.moveHistory).to.deep.equal(history.slice(0, 1));
+    expect(copy.players.every((player) => !player.faction && !player.variant)).to.equal(true);
+    expect(copy.automation).to.equal(undefined);
+    // All seats in an analysis are playable; changing the lineup must not use a future faction's board.
+    const first = analysisMove(copy, "p1 faction itars", 0);
+    const second = analysisMove(first, "p2 faction xenos", 1);
+    expect(second.players.map((player) => player.faction)).to.deep.equal([Faction.Itars, Faction.Xenos]);
+    expect(second.phase).to.equal(Phase.SetupBuilding);
+    expect(JSON.stringify(source)).to.equal(original);
+  });
+
+  for (const auction of [AuctionVariant.Silent, AuctionVariant.PreferenceSplit]) {
+    it(`keeps live and historical ${auction} bids blocked while permitting public picks`, () => {
+      const command = auction === AuctionVariant.Silent ? "silentBid" : "preferenceBid";
+      const picks = [
+        "init 3 analysis-private-bids",
+        ...(auction === AuctionVariant.Silent
+          ? ["p1 banFaction terrans", "p2 banFaction lantids", "p3 banFaction hadsch-hallas"]
+          : []),
+        "p1 faction itars",
+        "p2 faction xenos",
+        "p3 faction taklons",
+      ];
+      const bids = [0, 1, 2].map((seat) => `p${seat + 1} ${command} itars 20 xenos 20 taklons 20`);
+      const options = { auction, auctionBudget: 60 };
+      const beforeLastPick = new Engine(picks.slice(0, -1), options);
+      expect(beforeLastPick.phase).to.equal(Phase.SetupFaction);
+      expect(canLaunchAnalysisMode(beforeLastPick)).to.equal(true);
+      for (const count of [0, 1, 2]) {
+        expect(canLaunchAnalysisMode(new Engine([...picks, ...bids.slice(0, count)], options))).to.equal(false);
+      }
+      const revealed = new Engine([...picks, ...bids], options);
+      expect(canLaunchAnalysisMode(revealed)).to.equal(true);
+      const hiddenCopy = createAnalysis(revealed, { to: picks.length + 1, sourceEnded: false });
+      expect(canLaunchAnalysisMode(hiddenCopy)).to.equal(false);
+      const publicCopy = createAnalysis(revealed, { to: picks.length - 1, sourceEnded: false });
+      expect(canLaunchAnalysisMode(publicCopy)).to.equal(true);
+      expect(publicCopy.moveHistory.some((move) => move.includes(command))).to.equal(false);
+      expect(publicCopy.silentAuctionBids ?? []).to.deep.equal([]);
+      expect(publicCopy.preferenceSplitBids ?? []).to.deep.equal([]);
+      expect(publicCopy.players.every((player) => player.data.bid === 0)).to.equal(true);
+    });
+  }
   it("starts every player with default settings", () => {
     const source = new Engine(history);
     setPlayerSettings(source, 0, { autoCharge: "2", autoIncome: true });

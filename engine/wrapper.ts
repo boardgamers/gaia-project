@@ -470,8 +470,11 @@ export function round(engine: Engine) {
 }
 
 export function canLaunchAnalysisMode(data: Engine): boolean {
+  // Faction selection is public, even before anyone has picked. Keep the sealed-bid phases
+  // excluded: the host checks both the live source and the replayed branch before sharing it.
   return (
-    data.round > 0 || [Phase.SetupBuilding, Phase.SetupBooster, Phase.BeginGame, Phase.EndGame].includes(data.phase)
+    data.round > 0 ||
+    [Phase.SetupFaction, Phase.SetupBuilding, Phase.SetupBooster, Phase.BeginGame, Phase.EndGame].includes(data.phase)
   );
 }
 
