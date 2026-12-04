@@ -14,10 +14,7 @@
       </p>
       <ol class="mb-3">
         <li v-if="banPhase"><b>Ban</b> &mdash; one ban each, in seat order. Banned factions are out for the game.</li>
-        <li>
-          <b>Nominate</b>: one faction each, in seat order. Nominations do not reserve factions; everyone bids on all of
-          them.
-        </li>
+        <li><b>Nominate</b>: one faction each, in seat order. Everyone bids on all nominated factions.</li>
         <li>
           <b>Bid</b> &mdash; a secret max bid (0&ndash;40 VP) on <i>every</i> picked faction, your own included. Nothing
           is revealed until all bids are in.

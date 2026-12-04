@@ -358,8 +358,7 @@
           class="d-flex flex-wrap align-content-stretch faction-picker-buttons"
         >
           <p v-if="sealedFactionNomination" class="faction-picker-prompt w-100 small mb-1">
-            <b>{{ sealedAuctionName }}:</b> nominate a faction for auction. This does not reserve it; everyone bids on
-            all nominated factions.
+            <b>{{ sealedAuctionName }}:</b> nominate a faction for auction. Everyone bids on all nominated factions.
           </p>
           <MoveButton
             v-for="faction in factionsToChoose.data"

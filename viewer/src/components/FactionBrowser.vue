@@ -15,8 +15,7 @@
     <template v-if="showOffered">
       <p class="faction-browser__hint text-muted small mb-2">
         <template v-if="sealedNomination">
-          <b>{{ auctionName }}:</b> another player is nominating a faction for auction. This does not reserve it. Tap a
-          faction to read its sheet.
+          <b>{{ auctionName }}:</b> another player is nominating a faction for auction.
         </template>
         <template v-else>Not your turn to {{ verb }} &mdash; tap a faction to read its sheet.</template>
       </p>
@@ -130,7 +129,7 @@ export default class FactionBrowser extends Vue {
   get takenLabel(): string {
     const phase = this.gameData?.phase;
     if (this.sealedNomination) {
-      return "Nominated for auction, not reserved. Tap a faction to read its sheet.";
+      return "Nominated for auction.";
     }
     const auctioned = this.bidding || phase === Phase.SetupAuction || phase === Phase.SetupSilentBid;
     return auctioned

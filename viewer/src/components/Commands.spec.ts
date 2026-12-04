@@ -583,8 +583,7 @@ describe("Commands", () => {
     const prompt = wrapper.find(".faction-picker-prompt");
 
     expect(prompt.text()).to.contain("Silent Auction: nominate a faction for auction");
-    expect(prompt.text()).to.contain("This does not reserve it");
-    expect(prompt.text()).to.contain("everyone bids on all nominated factions");
+    expect(prompt.text()).to.contain("Everyone bids on all nominated factions");
     expect(prompt.text()).to.not.contain("Choose your faction");
 
     wrapper.destroy();

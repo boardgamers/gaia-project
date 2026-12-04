@@ -87,8 +87,7 @@ describe("FactionBrowser", () => {
 
     const wrapper = mountFor(engine);
     expect(wrapper.text()).to.contain("Silent Auction: another player is nominating a faction for auction");
-    expect(wrapper.text()).to.contain("This does not reserve it");
-    expect(wrapper.text()).to.contain("Nominated for auction, not reserved");
+    expect(wrapper.text()).to.contain("Nominated for auction");
     expect(wrapper.text()).to.not.contain("Not your turn to pick");
     expect(wrapper.text()).to.not.contain("Already picked");
     wrapper.destroy();

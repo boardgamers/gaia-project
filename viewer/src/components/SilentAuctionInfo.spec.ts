@@ -80,7 +80,7 @@ describe("SilentAuctionInfo", () => {
     const text = modal?.textContent ?? "";
 
     expect(text).to.contain("Nominate");
-    expect(text).to.contain("Nominations do not reserve factions");
+    expect(text).to.contain("Everyone bids on all nominated factions");
     expect(modal?.querySelector("ol")?.textContent).to.not.contain("Banned factions");
 
     wrapper.destroy();
