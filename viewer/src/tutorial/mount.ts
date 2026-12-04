@@ -31,6 +31,17 @@ export const mountTutorial: TutorialMount = async (target, { chapter, onProgress
   routeResult.hidden = true;
   const board = document.createElement("div");
   board.className = "tutorial-board";
+  if (lesson.id === "federation-routes") {
+    const reference = document.createElement("p");
+    reference.className = "tutorial-reference small";
+    const link = document.createElement("a");
+    link.href = "https://boardgamegeek.com/thread/2120375/official-federation-faq";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Official Federation FAQ";
+    reference.append("Reference: ", link, " (second rule, first question).");
+    guide.append(reference);
+  }
   target.append(guide, routeResult, choices, diagram, board);
   let storage: Storage | undefined;
   try {

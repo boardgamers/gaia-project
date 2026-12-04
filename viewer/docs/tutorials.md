@@ -61,6 +61,6 @@ passes through the trading station while retaining the mine: value 9 and 6 satel
 that group too, because removing the mine’s branch saves 2 satellites. The final valid group is planetary institute, station
 and academy, value 8, using 4 satellites and leaving the mine out. This exercises the same validation
 as `engine/src/federation.spec.ts` ("should force to add a mine ... if it means fewer satellites").
-The [official federation FAQ](https://boardgamegeek.com/thread/2120375/official-federation-faq)
-is a useful rules reference. The optional flexible-federation variant is deliberately not taught as
+The [official federation FAQ](https://boardgamegeek.com/thread/2120375/official-federation-faq),
+second rule, first question, is linked below the lesson's guide as its rules reference. The optional flexible-federation variant is deliberately not taught as
 the default rule.

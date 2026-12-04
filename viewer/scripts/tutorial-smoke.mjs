@@ -18,6 +18,17 @@ try {
       console.log(`START ${lesson.id} ${width}`);
       await page.goto(`http://127.0.0.1:${server.address().port}/?chapter=${lesson.id}`);
       await page.waitForFunction(() => window.progress?.step === 0);
+      if (lesson.id === "federation-routes") {
+        const reference = page.locator(".tutorial-reference a");
+        await reference.waitFor();
+        assert.equal(
+          await reference.getAttribute("href"),
+          "https://boardgamegeek.com/thread/2120375/official-federation-faq"
+        );
+        assert.match(await reference.evaluate((link) => link.parentElement.textContent), /second rule, first question/);
+        assert.equal(await reference.getAttribute("target"), "_blank");
+        assert.match(await reference.getAttribute("rel"), /noopener/);
+      }
       if (lesson.id === "terraforming") {
         const range = page.locator('[data-tutorial="player-range-0"]');
         assert.equal(await range.count(), 1, "the guide targets the learner’s range display");

@@ -1,0 +1,39 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "viewerVersion": "5.22.44",
+  "verifiedAt": "2026-12-04T22:43:05.619Z",
+  "description": "Link the federation-routes tutorial to the official Federation FAQ, second rule, first question.",
+  "bundle": "split-c79f4130be882708b9e1",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-65a64b466f2e00e44151/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c79f4130be882708b9e1/viewer.umd.js",
+  "fileCount": 36,
+  "verifiedManifestSha256": "2bdd56c6b1083d30f7d0f9415734985577389b79da54588f9bd800780bae2915",
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1177793,
+    "sha256": "658b41e68325fcfd38c81b8c82013d84387b1e81bf9e435a43353bc32500cbba"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "sha256": "64d31908534e51f94a5f91d8d9ed6dade1556fdc8b16cbff43efc6d78c1fb8db"
+  },
+  "checks": {
+    "viewer": {
+      "files": 103,
+      "passed": 1142
+    },
+    "build": "Primary viewer passed",
+    "lint": "Viewer passed",
+    "browser": "Complete federation-routes desktop lesson passed; FAQ link, reference text, target and rel verified",
+    "uploadedFilesVerified": 36
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/boardgame/gaia-project/learn?chapter=federation-routes",
+    "primary": "New JS, CSS and faction assets returned 200; FAQ link and second rule, first question reference visible",
+    "unrelatedErrors": "Three retired dicebear avatar URLs return 410",
+    "gameplayModified": false
+  },
+  "alternate": "Unchanged"
+}
