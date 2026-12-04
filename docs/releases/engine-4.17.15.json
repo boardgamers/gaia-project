@@ -1,0 +1,50 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "engineVersion": "4.17.15",
+  "description": "Allow BGS saved analysis during public faction selection, including before the first pick and historical rewinds. Keep ongoing and historical sealed-bid phases blocked.",
+  "sourceCommit": "f2eede0fe5758a532fdc62936f9344576d07ad07",
+  "verifiedAt": "2026-12-04T16:43:16.894645+00:00",
+  "reportedGame": "https://boardgamers.space/game/Master-of-Orion-20",
+  "engine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.15",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/e33480bf00da0517/gaia-project-engine-4.17.15.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "previousEngine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.14",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/18da9e45324ca863/gaia-project-engine-4.17.14.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "tarball": {
+    "filename": "gaia-project-engine-4.17.15.tgz",
+    "sha256": "e33480bf00da05170c90c078e979c7a73f252c1dcc51b7489fc609a0203fb421",
+    "bytes": 921155
+  },
+  "publicPackageHashVerified": true,
+  "viewerUnchanged": true,
+  "unrelatedMetadataPreserved": true,
+  "productionPage": "Reloaded the reported game after upload: faction-selection board rendered with the unchanged viewer bundle and no browser errors. The anonymous session cannot check the signed-in saved-analysis control.",
+  "checks": {
+    "engine": { "passed": 1075, "pending": 4 },
+    "viewer": { "files": 103, "passed": 1139 },
+    "alternate": { "files": 3, "passed": 45 },
+    "builds": "Engine, primary and alternate passed",
+    "lint": "Engine: 0 errors (247 existing warnings); viewer passed",
+    "prettier": "Full repository passed",
+    "frozenInstall": "Passed; lockfile unchanged",
+    "regressions": "Exact reported position; base and Lost Fleet initial/mid-pick eligibility; all-seat continuation; source isolation; public rewinds without future picks or automation; live and historical silent/preference-split bids remain blocked",
+    "browser": "Both built viewers at 1400px and 390px with CDN Vue 2: all four factions picked through saved-analysis mode using the engine wrapper, reaching starting buildings without changing the source. Existing protocol/chat, undo and history smoke suites also passed."
+  },
+  "verificationLimits": {
+    "engineActivation": "Requested version and public tarball verified. Internal game-server active-engines.json could not be inspected without production cluster access.",
+    "liveAvailability": "The reported public position was reproduced locally. The live availability endpoint requires a signed-in gameplay JWT, unavailable in this anonymous browser session; an admin token cannot authenticate it.",
+    "refresh": "Reload the game while signed in after engine activation; unchanged game revisions do not periodically refresh analysis availability."
+  }
+}
