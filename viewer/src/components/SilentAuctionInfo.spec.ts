@@ -3,6 +3,7 @@ import { mount } from "@vue/test-utils";
 import BootstrapVue from "bootstrap-vue";
 import { expect } from "chai";
 import Vue from "vue";
+import { makeStore } from "../store";
 import SilentAuctionInfo from "./SilentAuctionInfo.vue";
 
 Vue.use(BootstrapVue);
@@ -59,6 +60,28 @@ describe("SilentAuctionInfo", () => {
 
     // The rule the box exists to support.
     expect(document.body.textContent).to.contain("you always take the faction giving you your best deal");
+
+    wrapper.destroy();
+  });
+
+  it("describes nominations and omits banning when this game has no ban phase", async () => {
+    const engine = new Engine(["init 3 silent-auction-no-ban"], {
+      auction: AuctionVariant.Silent,
+      banPhase: false,
+    });
+    const store = makeStore();
+    store.commit("receiveData", engine);
+    const wrapper = mount(SilentAuctionInfo, { store, attachTo: document.body });
+
+    wrapper.vm.$bvModal.show("silent-auction-info");
+    await Vue.nextTick();
+    await Vue.nextTick();
+    const modal = document.body.querySelector("#silent-auction-info");
+    const text = modal?.textContent ?? "";
+
+    expect(text).to.contain("Nominate");
+    expect(text).to.contain("Nominations do not reserve factions");
+    expect(modal?.querySelector("ol")?.textContent).to.not.contain("Banned factions");
 
     wrapper.destroy();
   });

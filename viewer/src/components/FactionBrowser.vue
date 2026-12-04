@@ -14,7 +14,11 @@
   <div v-if="visible" class="faction-browser">
     <template v-if="showOffered">
       <p class="faction-browser__hint text-muted small mb-2">
-        Not your turn to {{ verb }} &mdash; tap a faction to read its sheet.
+        <template v-if="sealedNomination">
+          <b>{{ auctionName }}:</b> another player is nominating a faction for auction. This does not reserve it. Tap a
+          faction to read its sheet.
+        </template>
+        <template v-else>Not your turn to {{ verb }} &mdash; tap a faction to read its sheet.</template>
       </p>
       <div class="d-flex flex-wrap align-content-stretch faction-browser__buttons">
         <FactionSheetButton v-for="faction in factions" :key="faction" :faction="faction" class="mr-2 mb-2" />
@@ -85,6 +89,19 @@ export default class FactionBrowser extends Vue {
     return this.bidding ? `${name} leads` : name;
   }
 
+  /** In a sealed auction the pick round only nominates the factions everyone will bid on. */
+  private get sealedNomination(): boolean {
+    const auction = this.gameData?.options?.auction;
+    return (
+      this.gameData?.phase === Phase.SetupFaction &&
+      (auction === AuctionVariant.Silent || auction === AuctionVariant.PreferenceSplit)
+    );
+  }
+
+  get auctionName(): string {
+    return this.gameData?.options?.auction === AuctionVariant.PreferenceSplit ? "Preference Split" : "Silent Auction";
+  }
+
   /** The auction variants where a faction is bid on repeatedly rather than simply picked. */
   private get bidding(): boolean {
     const auction = this.gameData?.options?.auction;
@@ -112,6 +129,9 @@ export default class FactionBrowser extends Vue {
 
   get takenLabel(): string {
     const phase = this.gameData?.phase;
+    if (this.sealedNomination) {
+      return "Nominated for auction, not reserved. Tap a faction to read its sheet.";
+    }
     const auctioned = this.bidding || phase === Phase.SetupAuction || phase === Phase.SetupSilentBid;
     return auctioned
       ? "Up for auction — tap a faction to read its sheet."

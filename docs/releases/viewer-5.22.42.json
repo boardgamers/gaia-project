@@ -1,0 +1,40 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "viewerVersion": "5.22.42",
+  "verifiedAt": "2026-12-04T19:30:24.874Z",
+  "description": "Clarify sealed-auction faction nominations and omit the ban step when banning is disabled.",
+  "bundle": "split-90e10249b67b6036442c",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-685e00252aca7ba2fd78/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-90e10249b67b6036442c/viewer.umd.js",
+  "fileCount": 36,
+  "verifiedManifestSha256": "06d178ba0e6388b58bb50e6c08bc08d4ae8cb1c5cb4044570c3679c5a0312d6a",
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1177582,
+    "sha256": "f502e068424325e2ee130e03e5258e26d94b35015c92bb1653b8b9f948ef7b54"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "sha256": "35fd8b22b43c528bcaf6daa6993ed037b4bd9cd86c5d9d999b0ea361b26c6907"
+  },
+  "checks": {
+    "viewer": {
+      "files": 103,
+      "passed": 1142
+    },
+    "build": "Primary viewer and engine passed",
+    "lint": "Viewer passed",
+    "prettier": "Changed files and git diff passed",
+    "browser": "Built primary bundle with CDN Vue 2: no-ban nomination, conditional help, French locale, mobile, no runtime or asset errors",
+    "uploadedFilesVerified": 36
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New JS and CSS bundle returned 200; viewer mounted successfully",
+    "uncaughtErrors": 0,
+    "gameplayModified": false
+  },
+  "alternate": "Unchanged"
+}

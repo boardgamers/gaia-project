@@ -570,6 +570,26 @@ describe("Commands", () => {
     wrapper.destroy();
   });
 
+  it("Silent Auction: explains that a faction pick is a nomination, not the faction you will play", () => {
+    const engine = new Engine(["init 3 silent-nomination"], {
+      auction: AuctionVariant.Silent,
+      banPhase: false,
+    });
+    engine.generateAvailableCommandsIfNeeded();
+    const store = makeStore();
+    store.commit("receiveData", engine);
+
+    const wrapper = mount(Commands, { propsData: { currentMove: "" }, store });
+    const prompt = wrapper.find(".faction-picker-prompt");
+
+    expect(prompt.text()).to.contain("Silent Auction: nominate a faction for auction");
+    expect(prompt.text()).to.contain("This does not reserve it");
+    expect(prompt.text()).to.contain("everyone bids on all nominated factions");
+    expect(prompt.text()).to.not.contain("Choose your faction");
+
+    wrapper.destroy();
+  });
+
   it("Silent Auction: sends the player to the simultaneous bid panel instead of bidding here", async () => {
     // Bidding became simultaneous on 2026-08-12: the form is SilentAuctionBid.vue, up in Game.vue's
     // round-0 strip, so that every seat can fill it in at once rather than one per turn. This panel

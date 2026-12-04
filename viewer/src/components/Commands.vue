@@ -357,6 +357,10 @@
           v-if="isChoosingFaction && !analysisSeedActive"
           class="d-flex flex-wrap align-content-stretch faction-picker-buttons"
         >
+          <p v-if="sealedFactionNomination" class="faction-picker-prompt w-100 small mb-1">
+            <b>{{ sealedAuctionName }}:</b> nominate a faction for auction. This does not reserve it; everyone bids on
+            all nominated factions.
+          </p>
           <MoveButton
             v-for="faction in factionsToChoose.data"
             :button="{
@@ -453,6 +457,7 @@
 <script lang="ts">
 import Engine, {
   AdvTechTilePos,
+  AuctionVariant,
   AvailableCommand,
   BoardAction,
   BuildWarning,
@@ -906,6 +911,20 @@ export default class Commands extends Vue implements CommandController {
 
   get factionToBan(): AvailableCommand {
     return this.availableCommands?.find((c) => c.name === Command.BanFaction) ?? null;
+  }
+
+  get sealedFactionNomination(): boolean {
+    const auction = this.gameData?.options?.auction;
+    return (
+      this.gameData?.phase === Phase.SetupFaction &&
+      (auction === AuctionVariant.Silent || auction === AuctionVariant.PreferenceSplit)
+    );
+  }
+
+  get sealedAuctionName(): string {
+    return this.gameData?.options?.auction === AuctionVariant.PreferenceSplit
+      ? "Preference Split Auction"
+      : "Silent Auction";
   }
 
   get isBanningFaction() {

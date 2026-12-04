@@ -13,10 +13,10 @@
         final score.
       </p>
       <ol class="mb-3">
-        <li><b>Ban</b> &mdash; one ban each, in seat order. Banned factions are out for the game.</li>
+        <li v-if="banPhase"><b>Ban</b> &mdash; one ban each, in seat order. Banned factions are out for the game.</li>
         <li>
-          <b>Pick</b> &mdash; one pick each, in seat order. Those are the only factions in the game, one per player. A
-          pick nominates a faction, it doesn't reserve it.
+          <b>Nominate</b>: one faction each, in seat order. Nominations do not reserve factions; everyone bids on all of
+          them.
         </li>
         <li>
           <b>Bid</b> &mdash; a secret max bid (0&ndash;40 VP) on <i>every</i> picked faction, your own included. Nothing
@@ -59,10 +59,21 @@
 </template>
 
 <script lang="ts">
+import Engine, { AuctionVariant } from "@gaia-project/engine";
 import { Component, Vue } from "vue-property-decorator";
 
 @Component
 export default class SilentAuctionInfo extends Vue {
+  get gameData(): Engine | undefined {
+    return this.$store?.state?.data;
+  }
+
+  /** Match the engine's legacy default: old Silent Auction games without an explicit option banned. */
+  get banPhase(): boolean {
+    const options = this.gameData?.options;
+    return options?.banPhase ?? options?.auction === AuctionVariant.Silent;
+  }
+
   bidFields = [{ key: "faction", label: "Faction" }, "A", "B", "C"];
 
   // Bids, steps and prices below are the real output of resolveSilentAuction() for these bids with

@@ -31,7 +31,8 @@ cd viewer && npm run package       # vite lib build -> dist/package/viewer.umd.j
 ## Publishing to boardgamers.space
 
 You need an **admin token** (`bgs_admin_…`). Tokens are scoped and can be revoked; ask the BGS
-admin for a current one. Do NOT commit tokens anywhere.
+admin for a current one. The local token is stored in the `~/.bgs` file (not a directory). Do NOT
+commit tokens anywhere.
 
 The game is registered on the v3 gameinfo service. Base URL: `https://admin.boardgamers.space/api/admin/gameinfo/gaia-project/3`.
 All calls take `Authorization: Bearer <token>`.

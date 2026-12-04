@@ -70,12 +70,27 @@ describe("FactionBrowser", () => {
     wrapper.destroy();
   });
 
-  it("says 'pick' during the faction pick phase", () => {
-    const engine = picking();
+  it("says 'pick' during an ordinary faction pick phase", () => {
+    const engine = new Engine(["init 3 faction-browser-plain"]);
     expect(engine.phase).to.equal(Phase.SetupFaction);
 
     const wrapper = mountFor(engine);
     expect(wrapper.text()).to.contain("Not your turn to pick");
+    wrapper.destroy();
+  });
+
+  it("explains that Silent Auction picks nominate factions rather than reserve them", () => {
+    const engine = new Engine(["init 3 faction-browser-no-ban", "p1 faction itars"], {
+      auction: AuctionVariant.Silent,
+      banPhase: false,
+    });
+
+    const wrapper = mountFor(engine);
+    expect(wrapper.text()).to.contain("Silent Auction: another player is nominating a faction for auction");
+    expect(wrapper.text()).to.contain("This does not reserve it");
+    expect(wrapper.text()).to.contain("Nominated for auction, not reserved");
+    expect(wrapper.text()).to.not.contain("Not your turn to pick");
+    expect(wrapper.text()).to.not.contain("Already picked");
     wrapper.destroy();
   });
 
