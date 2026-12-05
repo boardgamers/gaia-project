@@ -1,13 +1,51 @@
-import Engine, { Federation, PlayerEnum } from "@gaia-project/engine";
+import Engine, { Federation, PlayerEnum, SpaceshipFederation } from "@gaia-project/engine";
 import { render } from "@testing-library/vue";
+import { createLocalVue } from "@vue/test-utils";
+import BootstrapVue from "bootstrap-vue";
 import { expect } from "chai";
+import { federationChoiceDescription, spaceshipFederationDisplayRewards } from "../data/federations";
 import { makeStore } from "../store";
 import FederationTile from "./FederationTile.vue";
+import Resource from "./Resource.vue";
 
 // The pool half of the "claimed since your last turn" mark. A token in the pool has no owner, so it
 // marks for any taker; the copy on a player board carries a `player` and marks only for them (that
 // half is covered in PlayerInfo.spec.ts).
 describe("FederationTile", () => {
+  const localVue = createLocalVue();
+  localVue.use(BootstrapVue);
+  localVue.component("Resource", Resource);
+
+  it("shows the area-III badge for the spaceship reward of 7 VP and 2 power tokens", () => {
+    const federation = SpaceshipFederation.PowerTokens;
+    const { container } = render(FederationTile, {
+      localVue,
+      store: makeStore(),
+      props: { spaceshipFederation: federation, rewardsOverride: spaceshipFederationDisplayRewards(federation) },
+    });
+
+    const badge = container.querySelector(".token-area-badge text");
+    expect(badge).to.not.equal(null);
+    expect(badge.textContent).to.equal("3");
+    expect(Array.from(container.querySelectorAll(".resource > text"), (text) => text.textContent.trim())).to.deep.equal(
+      ["7", "+2"]
+    );
+    expect(federationChoiceDescription(federation)).to.equal("7vp,2ta3");
+  });
+
+  it("keeps ordinary federation power tokens without an area-III badge", () => {
+    const { container } = render(FederationTile, {
+      localVue,
+      store: makeStore(),
+      props: { federation: Federation.Fed3 },
+    });
+
+    expect(container.querySelector(".token-area-badge")).to.equal(null);
+    expect(Array.from(container.querySelectorAll(".resource > text"), (text) => text.textContent.trim())).to.include(
+      "+2"
+    );
+  });
+
   function storeWithClaim() {
     const engine = new Engine(["init 2 federation-pool-mark", "p1 faction terrans", "p2 faction hadsch-hallas"]);
     (engine as any).moveHistory = [

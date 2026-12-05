@@ -1,0 +1,70 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "viewerVersion": "5.22.45",
+  "verifiedAt": "2026-12-05T17:47:26.444Z",
+  "description": "Use the Area III power-token badge and notation for the Lost Fleet federation reward of 7 VP and 2 new tokens.",
+  "bundle": "split-c0b0242aa06724b565c9",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c79f4130be882708b9e1/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c0b0242aa06724b565c9/viewer.umd.js",
+  "fileCount": 36,
+  "verifiedManifestSha256": "3e7a78f586c63c52e77d38cb087d446aa2b8a3d5cf87410c8866b2fd9d702032",
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1177797,
+    "sha256": "02a475ff7d53feea2e6fada554be0988f336cfc50f551c9bd8d4980ca90a730e"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "bytes": 328261,
+    "sha256": "64d31908534e51f94a5f91d8d9ed6dade1556fdc8b16cbff43efc6d78c1fb8db"
+  },
+  "checks": {
+    "engine": {
+      "passed": 1075,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 103,
+      "passed": 1144
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "build": "Engine, primary viewer and alternate viewer passed",
+    "lint": "Viewer passed; engine passed with existing warnings; changed-file Prettier and git diff checks passed",
+    "browser": "Both built viewers loaded with CDN Vue 2 at 1440px and 390px. Verified ship and owned federation rewards, ordinary token reward unchanged, French assets loaded, no runtime or resource errors. Test avatars supplied locally.",
+    "protocol": "Eight protocol/chat smoke cases passed across primary/alternate, base/Lost Fleet and mobile/desktop",
+    "uploadedFilesVerified": 72
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New JS and CSS returned 200; viewer mounted",
+    "alternate": "New JS and CSS returned 200; viewer mounted",
+    "locales": "French JSON from both new bundles returned 200",
+    "consoleErrors": 0,
+    "gameplayModified": false,
+    "preferencesRestored": true
+  },
+  "alternate": {
+    "viewerVersion": "1.2.42",
+    "bundle": "split-3518dfeaf37e5377af17",
+    "activated": true,
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-fedc2403e0912a1b9070/old-ui.umd.js",
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-3518dfeaf37e5377af17/old-ui.umd.js",
+    "fileCount": 36,
+    "verifiedManifestSha256": "272fc4a591999e96836f0988121a2562e8f89ad6ff5b0f5895d73768541011d3",
+    "entry": {
+      "name": "old-ui.umd.js",
+      "bytes": 1173164,
+      "sha256": "65f40c01de5e7ef0b00b413e3028e5f09ef461efd118781d9ccfd9e61f64d327"
+    },
+    "stylesheet": {
+      "name": "old-ui.css",
+      "bytes": 328745,
+      "sha256": "a04f24d10c97d6892e2f3158013c021c90587ef6526cd11ccf7500637fe94a12"
+    }
+  }
+}
