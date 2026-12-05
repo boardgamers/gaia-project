@@ -14,7 +14,7 @@ describe("ArtifactIcon", () => {
     expect(container.querySelector(".lost-fleet-ship__artifact-plus")).to.not.equal(null);
     // "ta3" (not a plain bowl-1 power token) so Resource.vue's bowl-3 badge renders, showing this
     // specific artifact goes straight into Area 3 rather than the default bowl.
-    expect(container.querySelector(".token-area-badge")).to.not.equal(null);
+    expect(container.querySelector(".token-area-badge text")?.textContent).to.equal("III");
   });
 
   it("shows the ongoing-income '+' marker for the KnowledgeOre artifact too", () => {

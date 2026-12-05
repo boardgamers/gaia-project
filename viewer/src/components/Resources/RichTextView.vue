@@ -5,6 +5,7 @@
         v-if="c.rewards != null"
         :viewBox="`-10 -13 ${c.rewards.length * 20} 25`"
         :width="width(c.rewards)"
+        :style="{ overflow: c.rewards[0].type === 'ta3' ? 'visible' : null }"
         height="36"
         :key="i"
       >

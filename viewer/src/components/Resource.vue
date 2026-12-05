@@ -30,8 +30,8 @@
     <!-- Xenos's free action (1 ore -> 1 power token in bowl 3) otherwise renders identically to the
          base game's bowl-1 version - this badge is the only visual difference between them. -->
     <g v-if="kind === 'ta3'" class="token-area-badge">
-      <circle cx="5.5" cy="-5.5" r="3.2" />
-      <text x="5.5" y="-4.3">3</text>
+      <circle cx="5.5" cy="-8.5" r="4.25" />
+      <text x="5.5" y="-8.5">III</text>
     </g>
     <g v-else-if="kind === 'power-ring'" class="power-ring">
       <circle r="7" />
@@ -309,10 +309,11 @@ g.resource {
     }
 
     text {
-      font-size: 5px;
+      font-size: 6.5px;
       font-weight: bold;
       fill: #333;
       text-anchor: middle;
+      dominant-baseline: central;
     }
   }
 

@@ -185,6 +185,12 @@ g {
       pointer-events: none;
     }
 
+    // Keep the destination legible when the whole tile is shrunk into a ship slot.
+    // Position the enlarged badge above the amount and inside the token's right edge.
+    .token-area-badge {
+      transform: translate(0.5px, 1.5px) scale(1.35);
+    }
+
     .lost-fleet-federation__unlimited {
       font-size: 11px;
       font-weight: bold;

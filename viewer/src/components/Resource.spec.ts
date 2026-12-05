@@ -12,6 +12,23 @@ describe("Resource", () => {
     return container.querySelector("text");
   };
 
+  it("centers a legible Roman numeral in the area-III token badge", () => {
+    const { container } = render(Resource, { props: { kind: "ta3", count: 1 }, store: makeStore() });
+    const circle = container.querySelector(".token-area-badge circle");
+    const label = container.querySelector(".token-area-badge text");
+
+    expect(label.textContent).to.equal("III");
+    expect(label.getAttribute("x")).to.equal(circle.getAttribute("cx"));
+    expect(label.getAttribute("y")).to.equal(circle.getAttribute("cy"));
+    expect(Number(circle.getAttribute("r"))).to.be.at.least(4);
+    expect(container.querySelector(".resource > text").textContent.trim()).to.equal("+1");
+  });
+
+  it("does not add an area-III badge to ordinary power tokens", () => {
+    const { container } = render(Resource, { props: { kind: "t", count: 1 }, store: makeStore() });
+    expect(container.querySelector(".token-area-badge")).to.equal(null);
+  });
+
   it("renders an ordinary count without the overdrawn class", () => {
     const text = count("c", 7);
     expect(text.textContent.trim()).to.equal("7");

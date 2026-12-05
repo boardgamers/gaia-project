@@ -26,7 +26,7 @@ describe("FederationTile", () => {
 
     const badge = container.querySelector(".token-area-badge text");
     expect(badge).to.not.equal(null);
-    expect(badge.textContent).to.equal("3");
+    expect(badge.textContent).to.equal("III");
     expect(Array.from(container.querySelectorAll(".resource > text"), (text) => text.textContent.trim())).to.deep.equal(
       ["7", "+2"]
     );

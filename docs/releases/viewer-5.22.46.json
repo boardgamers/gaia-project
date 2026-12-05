@@ -1,0 +1,70 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "viewerVersion": "5.22.46",
+  "verifiedAt": "2026-12-05T18:06:44.244Z",
+  "description": "Enlarge and vertically center Roman numeral III badges for tokens gained directly in Area III, with extra federation-tile sizing and unclipped conversion icons.",
+  "bundle": "split-4d4552894fb54edba6b9",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c0b0242aa06724b565c9/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-4d4552894fb54edba6b9/viewer.umd.js",
+  "fileCount": 36,
+  "verifiedManifestSha256": "cc52d8300a56564a41c98b1ac6e2968a61b98b78aa7e8a2c1f932debf4c97672",
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1177858,
+    "sha256": "fced73c3431b60f4eded6976f7a54edddcb03ac86e71b93605ea4d7c22453803"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "bytes": 328367,
+    "sha256": "34a1a05630403decf4200dbb93710368be1f5a28d3229d2753b6961768f34296"
+  },
+  "checks": {
+    "engine": {
+      "passed": 1075,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 104,
+      "passed": 1147
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "build": "Engine, primary viewer and alternate viewer passed",
+    "lint": "Viewer passed; engine passed with existing warnings; changed-file Prettier and git diff checks passed",
+    "browser": "Built viewer: verified all three III labels are centered horizontally and vertically and not clipped. Both viewers passed CDN Vue 2, desktop/mobile, ship/owned federation reward and French asset smoke checks. Primary federation badges meet size thresholds; ordinary token rewards are unchanged. Test avatars supplied locally.",
+    "protocol": "Eight protocol/chat smoke cases passed across primary/alternate, base/Lost Fleet and mobile/desktop",
+    "uploadedFilesVerified": 72
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New JS and CSS returned 200; viewer mounted",
+    "alternate": "New JS and CSS returned 200; viewer mounted",
+    "locales": "French JSON from both new bundles returned 200",
+    "consoleErrors": 0,
+    "gameplayModified": false,
+    "preferencesRestored": true
+  },
+  "alternate": {
+    "viewerVersion": "1.2.43",
+    "bundle": "split-9e8c47c4f1d71683b184",
+    "activated": true,
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-3518dfeaf37e5377af17/old-ui.umd.js",
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-9e8c47c4f1d71683b184/old-ui.umd.js",
+    "fileCount": 36,
+    "verifiedManifestSha256": "65e975a56e1356adfeeb6ed7cc89f22b5b7c7c80bfb01e1ca9da39080e256f4f",
+    "entry": {
+      "name": "old-ui.umd.js",
+      "bytes": 1173225,
+      "sha256": "841344533a3b465e131126cab2a484a8af338b25c8651857f9b3c03615028656"
+    },
+    "stylesheet": {
+      "name": "old-ui.css",
+      "bytes": 328851,
+      "sha256": "08fed8463f6f4cc78344bf7ec71a7b3f97ec41fbb971f9ae07eafba273c053a0"
+    }
+  }
+}
