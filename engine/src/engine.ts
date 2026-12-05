@@ -8,6 +8,7 @@ import {
 import { SilentAuctionBid, SilentAuctionStep } from "./algorithms/silent-auction";
 import type { AutomaDifficulty, AutomaState } from "./automa";
 import { generate as generateAvailableCommands } from "./available/available-command";
+import { refreshSilentBidCommands } from "./available/setup";
 import { AvailableCommand, BrainstoneActionData } from "./available/types";
 import {
   AnyTechTile,
@@ -1066,6 +1067,7 @@ export default class Engine {
     }
 
     repairBannedRandomFactions(engine);
+    refreshSilentBidCommands(engine);
     return engine;
   }
 

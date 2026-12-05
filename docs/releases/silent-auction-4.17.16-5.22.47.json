@@ -1,0 +1,124 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "engineVersion": "4.17.16",
+  "verifiedAt": "2026-12-05T19:37:48.773Z",
+  "engine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.16",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/53323fc42b71bf5d/gaia-project-engine-4.17.16.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "previousEngine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.15",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/e33480bf00da0517/gaia-project-engine-4.17.15.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "tarball": {
+    "filename": "gaia-project-engine-4.17.16.tgz",
+    "sha256": "53323fc42b71bf5dfd11b1c7935b6dff1d4fc3798d4561d07711b8fd0828bd90",
+    "bytes": 922030
+  },
+  "publicPackageHashVerified": true,
+  "unrelatedMetadataPreserved": true,
+  "description": "Raise Silent Auction bids to 100 VP per faction, refresh saved command ceilings for in-progress auctions, and display the effective cap in all translated help text. Other auction modes unchanged.",
+  "versions": {
+    "engine": "4.17.16",
+    "viewer": "5.22.47",
+    "alternate": "1.2.44"
+  },
+  "checks": {
+    "engine": {
+      "passed": 1079,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 104,
+      "passed": 1150
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "builds": "Engine, primary and alternate passed",
+    "lint": "Viewer passed; engine passed with 0 errors and 247 existing warnings",
+    "prettier": "All changed files and git diff check passed",
+    "locales": "17 catalogs and 12 localization tests passed",
+    "browser": "Both built viewers at 1440px and 390px with CDN Vue 2: old saved command cap refreshed to 100; 101 rejected; 100 on every faction submitted and accepted by the engine; secrets remained hidden; English/French help showed the cap; no runtime or resource errors. Test avatars supplied locally.",
+    "protocol": "Eight protocol/chat smoke cases passed across primary/alternate, base/Lost Fleet and mobile/desktop",
+    "uploadedFilesVerified": 72
+  },
+  "engineActivation": {
+    "status": "live-behavior-verified",
+    "before": {
+      "id": "6b12e3bca290809e6fb9f4ea",
+      "phase": "setupSilentBid",
+      "caps": [40]
+    },
+    "after": {
+      "id": "6b12e3bca290809e6fb9f4ea",
+      "url": "https://boardgamers.space/api/gameplay/6b12e3bca290809e6fb9f4ea/data",
+      "phase": "setupSilentBid",
+      "caps": [100],
+      "verifiedAt": "2026-12-05T19:36:16.902Z",
+      "gameplayModified": false
+    },
+    "method": "Anonymous read-only GET of an existing version-3 Silent Auction. Served command maxBid changed from 40 to 100 after engine publication."
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New JS and CSS returned 200; viewer mounted",
+    "alternate": "New JS and CSS returned 200; viewer mounted",
+    "locales": "French JSON from both new bundles returned 200",
+    "consoleErrors": 0,
+    "gameplayModified": false,
+    "preferencesRestored": true
+  },
+  "bundles": [
+    {
+      "viewer": "primary",
+      "version": "5.22.47",
+      "bundle": "split-6a37aff808446e389099",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-4d4552894fb54edba6b9/viewer.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-6a37aff808446e389099/viewer.umd.js",
+      "fileCount": 36,
+      "verifiedManifestSha256": "931f603cd30c101f3a8f7f5ea16700e95a61daeea092dfd2263092bebf890553",
+      "entry": {
+        "name": "viewer.umd.js",
+        "bytes": 1178199,
+        "sha256": "fa63e2863a053620235c43754321a844c16ca32d557b42bafef0ae4492b3c13d"
+      },
+      "stylesheet": {
+        "name": "viewer.css",
+        "bytes": 328367,
+        "sha256": "51863a6fe580f36e20cbc1351df705eac329dec5fb01919b43228afe7db2c8fe"
+      }
+    },
+    {
+      "viewer": "alternate",
+      "version": "1.2.44",
+      "bundle": "split-f8c1bcc7eb113f3f31d4",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-9e8c47c4f1d71683b184/old-ui.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-f8c1bcc7eb113f3f31d4/old-ui.umd.js",
+      "fileCount": 36,
+      "verifiedManifestSha256": "36cd22e91093e6bea2d161b921808e2fc70e2f4ad8a3ad90846bd551fa493877",
+      "entry": {
+        "name": "old-ui.umd.js",
+        "bytes": 1173565,
+        "sha256": "170e95477d23adedbcb07c998810e7ed6986f41c95941d4112087720875bab48"
+      },
+      "stylesheet": {
+        "name": "old-ui.css",
+        "bytes": 328851,
+        "sha256": "dc9f5b33b114712d8778fc04745bb308403e778dbd4ef3d1cc9f0daa6d29edce"
+      }
+    }
+  ]
+}

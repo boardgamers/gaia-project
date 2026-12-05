@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 Schiffsplättchen im Spiel sollten genau [{p0}] für {p1}p sein, gefunden [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 Eclipse-Q.I.C.-Aktion sollte genau gewähren",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 Eclipse-Q.I.C.-Aktion sollte genau {p0} SP gewähren (2 Basis + Planetentypen), Spieler {p1} protokollierte {p2}",
-  "— a secret max bid (0–40 VP) on": "— ein geheimes Maximalgebot (0–40 SP) auf",
+  "— a secret max bid (0–{p0} VP) on": "— ein geheimes Maximalgebot (0–{p0} SP) auf",
   "— choose a faction to play as": "— wähle eine Fraktion, als die du spielst",
   "— equal totals and equal bids are separated automatically, at random.": "— gleiche Summen und gleiche Gebote werden automatisch, zufällig getrennt.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— Fraktionen sind nach der Gesamtsumme sortiert, die alle auf sie geboten haben, meistgewollte zuerst.",

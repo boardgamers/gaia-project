@@ -60,7 +60,7 @@ describe("Silent Auction - simultaneous sealed bids", () => {
   it("replaces a submitted bid without clock credit, exposure, or changing pending seats", () => {
     let engine = move(toBidPhase(), bid(2, [7, 0, 0]), 2);
     const increments = [...timeIncrements(engine)];
-    const replacement = bid(2, [9, 0, 0]);
+    const replacement = bid(2, [100, 0, 0]);
     expect(canMoveOutOfTurn(engine, replacement, 2)).to.equal(true);
     expect(canMoveOutOfTurn(engine, replacement, 1)).to.equal(false);
     expect(canMoveOutOfTurn(engine, "p3 build m 0x0", 2)).to.equal(false);
@@ -70,8 +70,8 @@ describe("Silent Auction - simultaneous sealed bids", () => {
     expect(currentPlayer(engine)).to.deep.equal([0, 1]);
     expect(engine.silentAuctionBids.filter((b) => b.player === 2)).to.have.length(3);
     expect(stripSecret(engine, 0).silentAuctionBids.every((b) => b.player !== 2 || b.max === undefined)).to.equal(true);
-    expect(stripSecret(engine, 0).moveHistory.some((m) => m.includes("itars 9"))).to.equal(false);
-    expect(() => move(Engine.fromData(JSON.parse(JSON.stringify(engine))), bid(2, [41, 0, 0]), 2)).to.throw();
+    expect(stripSecret(engine, 0).moveHistory.some((m) => m.includes("itars 100"))).to.equal(false);
+    expect(() => move(Engine.fromData(JSON.parse(JSON.stringify(engine))), bid(2, [101, 0, 0]), 2)).to.throw();
     engine = move(engine, bid(0, [15, 0, 10]), 0);
     engine = move(engine, bid(1, [15, 5, 8]), 1);
     expect(engine.phase).to.equal(Phase.SetupBuilding);

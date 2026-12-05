@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 ô tàu trong cuộc chơi phải chính xác là [{p0}] cho {p1}p, tìm thấy [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 hành động Eclipse Q.I.C. phải cấp chính xác",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 hành động Eclipse Q.I.C. phải cấp chính xác {p0} VP (2 cơ bản + loại hành tinh), người chơi {p1} ghi {p2}",
-  "— a secret max bid (0–40 VP) on": "— một giá thầu tối đa bí mật (0–40 VP) cho",
+  "— a secret max bid (0–{p0} VP) on": "— một giá thầu tối đa bí mật (0–{p0} VP) cho",
   "— choose a faction to play as": "— chọn một phe để chơi",
   "— equal totals and equal bids are separated automatically, at random.": "— tổng bằng nhau và giá thầu bằng nhau được tách tự động, ngẫu nhiên.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— các phe được sắp xếp theo tổng mọi người đặt cho chúng, được muốn nhất trước.",

@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 {p1} 人遊戲場上的船艦板塊應恰好為 [{p0}]，卻發現 [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 Eclipse Q.I.C. 行動應授予恰好",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 Eclipse Q.I.C. 行動應授予恰好 {p0} VP（2 基礎 + 行星類型），玩家 {p1} 記錄了 {p2}",
-  "— a secret max bid (0–40 VP) on": "— 對其進行秘密最高出價（0–40 VP）",
+  "— a secret max bid (0–{p0} VP) on": "— 對其進行秘密最高出價（0–{p0} VP）",
   "— choose a faction to play as": "— 選擇一個派系來遊玩",
   "— equal totals and equal bids are separated automatically, at random.": "— 總額相同且出價相同者會自動隨機分開。",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— 派系按所有人對其出價的總額排序，最受歡迎者在前。",

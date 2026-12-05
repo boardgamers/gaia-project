@@ -1,8 +1,8 @@
 import { Faction, Player as PlayerEnum } from "../enums";
 import assert from "../utils/assert";
 
-/** Upper bound offered for a Silent Auction max-VP bid; a generous ceiling, not a real cap. */
-export const MAX_SILENT_BID = 40;
+/** Maximum independent VP bid on each faction in a Silent Auction. */
+export const MAX_SILENT_BID = 100;
 
 export type SilentAuctionBid = {
   player: PlayerEnum;

@@ -2,7 +2,7 @@ import { difference, range } from "lodash";
 import { MAX_SILENT_BID } from "../algorithms/silent-auction";
 import { automaFactions } from "../automa";
 import Engine, { AuctionVariant } from "../engine";
-import { Command, Faction, Player } from "../enums";
+import { Command, Faction, Phase, Player } from "../enums";
 import { factionPlanet, remainingFactions } from "../factions";
 import { AvailableCommand, PossibleBid } from "./types";
 
@@ -68,6 +68,14 @@ export function possibleSilentBids(engine: Engine, player: Player): AvailableCom
   }));
 
   return [{ name: Command.SilentBid, player, data: { maxBid: MAX_SILENT_BID, factions: [...engine.setup], bids } }];
+}
+
+/** Saved command caches must use the current ceiling, including when serving plain JSON to a viewer. */
+export function refreshSilentBidCommands(engine: Engine): void {
+  if (engine.phase !== Phase.SetupSilentBid || !engine.availableCommands) return;
+  engine.availableCommands = engine.availableCommands.map((command) =>
+    command.name === Command.SilentBid ? possibleSilentBids(engine, command.player)[0] : command
+  );
 }
 
 /**

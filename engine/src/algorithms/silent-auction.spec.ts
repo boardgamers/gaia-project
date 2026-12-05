@@ -99,10 +99,17 @@ describe("silentAuctionBidError", () => {
   ];
 
   it("accepts any independent whole bids from 0 up to the ceiling - there is no budget", () => {
-    // Unlike the Preference Split, nothing here has to add up: these three totals are 40, 0 and 120.
+    // Unlike the Preference Split, there is no shared budget: even 100 on every faction is legal.
+    expect(MAX_SILENT_BID).to.equal(100);
     expect(silentAuctionBidError(bid(15, 15, 10), factions)).to.equal(null);
     expect(silentAuctionBidError(bid(0, 0, 0), factions)).to.equal(null);
-    expect(silentAuctionBidError(bid(MAX_SILENT_BID, MAX_SILENT_BID, MAX_SILENT_BID), factions)).to.equal(null);
+    expect(silentAuctionBidError(bid(41, 75, 100), factions)).to.equal(null);
+    expect(silentAuctionBidError(bid(100, 100, 100), factions)).to.equal(null);
+  });
+
+  it("respects a ceiling supplied by the hosting engine", () => {
+    expect(silentAuctionBidError(bid(40, 0, 0), factions, 40)).to.equal(null);
+    expect(silentAuctionBidError(bid(41, 0, 0), factions, 40)).to.match(/higher than 40/);
   });
 
   it("requires exactly one bid on every faction up for auction", () => {
@@ -135,6 +142,6 @@ describe("silentAuctionBidError", () => {
   it("rejects a bid that is negative, fractional, or above the ceiling", () => {
     expect(silentAuctionBidError(bid(-1, 0, 0), factions)).to.match(/whole, non-negative/);
     expect(silentAuctionBidError(bid(1.5, 0, 0), factions)).to.match(/whole, non-negative/);
-    expect(silentAuctionBidError(bid(MAX_SILENT_BID + 1, 0, 0), factions)).to.match(/higher than 40/);
+    expect(silentAuctionBidError(bid(101, 0, 0), factions)).to.match(/higher than 100/);
   });
 });

@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 플레이 중인 함선 타일은 {p1}인용에서 정확히 [{p0}]이어야 하지만 [{p2}] 발견",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 Eclipse Q.I.C. 행동은 정확히",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 Eclipse Q.I.C. 행동은 정확히 {p0} VP(기본 2 + 행성 유형)를 부여해야 하지만 플레이어 {p1}은(는) {p2} 기록",
-  "— a secret max bid (0–40 VP) on": "— 비밀 최대 입찰가(0–40 VP)",
+  "— a secret max bid (0–{p0} VP) on": "— 비밀 최대 입찰가(0–{p0} VP)",
   "— choose a faction to play as": "— 플레이할 진영을 선택하세요",
   "— equal totals and equal bids are separated automatically, at random.": "— 동점 총합과 동점 입찰은 자동으로 무작위 분리됩니다.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— 진영은 모두가 입찰한 총합 기준으로 정렬되며, 가장 인기 있는 진영이 먼저입니다.",

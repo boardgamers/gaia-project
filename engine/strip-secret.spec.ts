@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import Engine, { AuctionVariant } from "./src/engine";
-import { Phase } from "./src/enums";
+import { Command, Phase } from "./src/enums";
 import { logSlice, stripSecret } from "./wrapper";
 
 describe("wrapper stripSecret", () => {
@@ -36,6 +36,25 @@ describe("wrapper stripSecret", () => {
       "p1 silentBid",
       "p2 silentBid",
     ]);
+  });
+
+  it("serves the current bid ceiling from old saved command data without changing the saved state", () => {
+    const engine = midBidEngine();
+    engine.generateAvailableCommandsIfNeeded();
+    const saved = JSON.parse(JSON.stringify(engine));
+    const command = saved.availableCommands.find((c) => c.name === Command.SilentBid);
+    command.data.maxBid = 40;
+    command.data.bids.forEach((bid) => (bid.bid = bid.bid.filter((value) => value <= 40)));
+    const before = JSON.stringify(saved);
+
+    const served = stripSecret(saved, 2);
+    const refreshed = served.availableCommands.find((c) => c.name === Command.SilentBid);
+    expect(refreshed.data.maxBid).to.equal(100);
+    expect(refreshed.data.bids.every((bid) => bid.bid.length === 101 && bid.bid[100] === 100)).to.equal(true);
+    expect(refreshed.player).to.equal(command.player);
+    expect(refreshed.data.factions).to.deep.equal(command.data.factions);
+    expect(served.silentAuctionBids.every((bid) => bid.max === undefined)).to.equal(true);
+    expect(JSON.stringify(saved)).to.equal(before);
   });
 
   it("keeps a player's own bid visible to them", () => {

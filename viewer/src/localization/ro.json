@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 piesele de navă în joc ar trebui să fie exact [{p0}] pentru {p1}j, găsite [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 acțiunea Eclipse Q.I.C. ar trebui să acorde exact",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 acțiunea Eclipse Q.I.C. ar trebui să acorde exact {p0} PV (2 de bază + tipurile de planete), jucătorul {p1} a înregistrat {p2}",
-  "— a secret max bid (0–40 VP) on": "— o ofertă maximă secretă (0–40 PV) pe",
+  "— a secret max bid (0–{p0} VP) on": "— o ofertă maximă secretă (0–{p0} PV) pe",
   "— choose a faction to play as": "— alege o facțiune cu care să joci",
   "— equal totals and equal bids are separated automatically, at random.": "— totalurile egale și ofertele egale sunt separate automat, aleatoriu.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— facțiunile sunt sortate după totalul oferit de toți pe ele, cele mai dorite primele.",

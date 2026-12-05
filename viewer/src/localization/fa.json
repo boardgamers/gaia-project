@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 Eclipse Q.I.C. action should grant exactly",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}",
-  "— a secret max bid (0–40 VP) on": "— پیشنهاد سقف پنهانی (۰ تا ۴۰ امتیاز) برای",
+  "— a secret max bid (0–{p0} VP) on": "— پیشنهاد سقف پنهانی (۰ تا {p0} امتیاز) برای",
   "— choose a faction to play as": "— جناحی برای بازی انتخاب کنید",
   "— equal totals and equal bids are separated automatically, at random.": "— مجموع و پیشنهاد برابر به‌طور خودکار و تصادفی تفکیک می‌شوند.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— جناح‌ها بر اساس مجموع پیشنهاد همه، از پرطرفدارترین مرتب می‌شوند.",

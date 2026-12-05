@@ -16,8 +16,8 @@
         <li v-if="banPhase"><b>Ban</b> &mdash; one ban each, in seat order. Banned factions are out for the game.</li>
         <li><b>Nominate</b>: one faction each, in seat order. Everyone bids on all nominated factions.</li>
         <li>
-          <b>Bid</b> &mdash; a secret max bid (0&ndash;40 VP) on <i>every</i> picked faction, your own included. Nothing
-          is revealed until all bids are in.
+          <b>Bid</b> &mdash; a secret max bid (0&ndash;{{ maxBid }} VP) on <i>every</i> picked faction, your own
+          included. Nothing is revealed until all bids are in.
         </li>
       </ol>
 
@@ -56,13 +56,18 @@
 </template>
 
 <script lang="ts">
-import Engine, { AuctionVariant } from "@gaia-project/engine";
+import Engine, { AuctionVariant, Command, MAX_SILENT_BID } from "@gaia-project/engine";
 import { Component, Vue } from "vue-property-decorator";
 
 @Component
 export default class SilentAuctionInfo extends Vue {
   get gameData(): Engine | undefined {
     return this.$store?.state?.data;
+  }
+
+  get maxBid(): number {
+    const command = this.gameData?.availableCommands?.find((c) => c.name === Command.SilentBid);
+    return command?.data?.maxBid ?? this.$store?.state?.sealedBidStatus?.maxBid ?? MAX_SILENT_BID;
   }
 
   /** Match the engine's legacy default: old Silent Auction games without an explicit option banned. */

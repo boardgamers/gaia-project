@@ -1,4 +1,4 @@
-import Engine, { AuctionVariant } from "@gaia-project/engine";
+import Engine, { AuctionVariant, Command } from "@gaia-project/engine";
 import { fireEvent, render } from "@testing-library/vue";
 import BootstrapVue from "bootstrap-vue";
 import { expect } from "chai";
@@ -51,7 +51,7 @@ function biddingStore(
       playerCount: 3,
       variant: "silent",
       budget: null,
-      maxBid: 40,
+      maxBid: 100,
       submittedSeats: options.submittedSeats ?? [],
     });
   }
@@ -104,7 +104,18 @@ describe("SilentAuctionBid", () => {
 
     expect(inputs(container)).to.have.length(3);
     expect(inputs(container).every((input) => input.getAttribute("min") === "0")).to.equal(true);
-    expect(inputs(container).every((input) => input.getAttribute("max") === "40")).to.equal(true);
+    expect(inputs(container).every((input) => input.getAttribute("max") === "100")).to.equal(true);
+  });
+
+  it("honors a lower ceiling supplied by an older hosting engine", async () => {
+    const { engine, store } = biddingStore({ seat: 0 });
+    engine.availableCommands.find((c) => c.name === Command.SilentBid).data.maxBid = 40;
+    const { container } = render(SilentAuctionBid, { store });
+
+    expect(inputs(container).every((input) => input.max === "40")).to.equal(true);
+    await fill(container, [41, 0, 0]);
+    expect(submitButton(container).disabled).to.equal(true);
+    expect(container.textContent).to.contain("cannot be higher than 40");
   });
 
   it("renders for a seat the engine's turn pointer is not on - every seat bids at once", () => {
@@ -139,11 +150,11 @@ describe("SilentAuctionBid", () => {
     const { store } = biddingStore({ hosted: true, seat: 0 });
     const { container } = render(SilentAuctionBid, { store });
 
-    await fill(container, [41, 0, 0]);
+    await fill(container, [101, 0, 0]);
     expect(submitButton(container).disabled).to.equal(true);
-    expect(container.textContent).to.contain("cannot be higher than 40");
+    expect(container.textContent).to.contain("cannot be higher than 100");
 
-    await fill(container, [40, 0, 0]);
+    await fill(container, [100, 100, 100]);
     expect(submitButton(container).disabled).to.equal(false);
   });
 
@@ -215,12 +226,12 @@ describe("SilentAuctionBid", () => {
     const { store } = biddingStore({ seat: null });
     const { container, emitted } = render(SilentAuctionBid, { store });
 
-    await fill(container, [15, 0, 10]);
+    await fill(container, [100, 100, 100]);
     await fireEvent.click(submitButton(container));
 
     // The seat prefix lets the engine parse the bidder - with simultaneous bidding any pending
     // seat's bid is accepted, so the prefix (not the turn pointer) is what identifies the bidder.
-    expect(emitted().command[0]).to.deep.equal(["p1 silentBid itars 15 xenos 0 taklons 10"]);
+    expect(emitted().command[0]).to.deep.equal(["p1 silentBid itars 100 xenos 100 taklons 100"]);
   });
 
   it("an off-turn seat's bid is seat-prefixed and immediately submittable (no waiting for turn)", async () => {
@@ -231,10 +242,10 @@ describe("SilentAuctionBid", () => {
     expect(submitButton(container).disabled).to.equal(false);
     expect(container.textContent).to.not.contain("Waiting for your turn");
 
-    await fill(container, [5, 3, 8]);
+    await fill(container, [100, 41, 0]);
     await fireEvent.click(submitButton(container));
 
-    expect(emitted().command[0]).to.deep.equal(["p2 silentBid itars 5 xenos 3 taklons 8"]);
+    expect(emitted().command[0]).to.deep.equal(["p2 silentBid itars 100 xenos 41 taklons 0"]);
   });
 
   it("renders in a hosted test game, where one account holds every seat and there is no seat lock", async () => {

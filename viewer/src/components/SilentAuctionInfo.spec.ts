@@ -1,4 +1,4 @@
-import Engine, { AuctionVariant, Faction, PlayerEnum } from "@gaia-project/engine";
+import Engine, { AuctionVariant, Command, Faction, PlayerEnum } from "@gaia-project/engine";
 import { mount } from "@vue/test-utils";
 import BootstrapVue from "bootstrap-vue";
 import { expect } from "chai";
@@ -24,8 +24,8 @@ describe("SilentAuctionInfo", () => {
   const bidFor = (player: string, faction: string) =>
     info.exampleBids.find((row) => row.faction === faction)[player] as number;
 
-  async function openModal() {
-    const wrapper = mount(SilentAuctionInfo, { attachTo: document.body });
+  async function openModal(store?: ReturnType<typeof makeStore>) {
+    const wrapper = mount(SilentAuctionInfo, { store, attachTo: document.body });
     wrapper.vm.$bvModal.show("silent-auction-info");
     await Vue.nextTick();
     await Vue.nextTick();
@@ -39,10 +39,34 @@ describe("SilentAuctionInfo", () => {
     expect(text).to.contain("most Victory Points you will pay");
     expect(text).to.contain("highest on the one you want most");
     expect(text).to.contain("You never pay more than you bid");
+    expect(text).to.contain("0–100 VP");
     // This used to say "Bid 0 on your favorite", which is exactly backwards: the bid is what you
     // are willing to pay, so your favourite faction gets your highest number, not 0.
     expect(text.toLowerCase()).to.not.contain("0 on your favorite");
 
+    wrapper.destroy();
+  });
+
+  it("uses the command ceiling instead of the bundled default or backend status", async () => {
+    const engine = new Engine(
+      ["init 3 silent-auction-limit", "p1 faction itars", "p2 faction xenos", "p3 faction taklons"],
+      { auction: AuctionVariant.Silent, banPhase: false }
+    );
+    engine.generateAvailableCommandsIfNeeded();
+    engine.availableCommands.find((c) => c.name === Command.SilentBid).data.maxBid = 40;
+    const store = makeStore();
+    store.commit("receiveData", engine);
+    store.commit("sealedBidStatus", { playerCount: 3, variant: "silent", maxBid: 75, submittedSeats: [] });
+    const wrapper = await openModal(store);
+    expect(document.body.querySelector("#silent-auction-info").textContent).to.contain("0–40 VP");
+    wrapper.destroy();
+  });
+
+  it("uses the backend ceiling when no command is available", async () => {
+    const store = makeStore();
+    store.commit("sealedBidStatus", { playerCount: 3, variant: "silent", maxBid: 75, submittedSeats: [] });
+    const wrapper = await openModal(store);
+    expect(document.body.querySelector("#silent-auction-info").textContent).to.contain("0–75 VP");
     wrapper.destroy();
   });
 

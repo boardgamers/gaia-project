@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 τα πλακίδια πλοίων στο παιχνίδι πρέπει να είναι ακριβώς [{p0}] για {p1}π, βρέθηκαν [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "Η ενέργεια Q.I.C. Eclipse §K3 πρέπει να παρέχει ακριβώς",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "Η ενέργεια Q.I.C. Eclipse §K3 πρέπει να παρέχει ακριβώς {p0} VP (2 βάση + τύποι πλανητών), ο παίκτης {p1} κατέγραψε {p2}",
-  "— a secret max bid (0–40 VP) on": "— μια μυστική μέγιστη προσφορά (0–40 ΠΝ) σε",
+  "— a secret max bid (0–{p0} VP) on": "— μια μυστική μέγιστη προσφορά (0–{p0} ΠΝ) σε",
   "— choose a faction to play as": "— διάλεξε μια παράταξη για να παίξεις",
   "— equal totals and equal bids are separated automatically, at random.": "— ίσα σύνολα και ίσες προσφορές διαχωρίζονται αυτόματα, τυχαία.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— οι παρατάξεις ταξινομούνται κατά το σύνολο που πρόσφεραν όλοι σε αυτές, πρώτα οι πιο περιζήτητες.",

@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { set } from "lodash";
+import { refreshSilentBidCommands } from "./src/available/setup";
 import Engine, { EngineOptions } from "./src/engine";
 import { Command, Phase, Round } from "./src/enums";
 import { chargeDecisionSeats, chargeFor, hasConcurrentCharges, waitingForCharges } from "./src/pending-charges";
@@ -421,6 +422,7 @@ export function stripSecret(engine: Engine, player?: number): Engine {
   // Plain-JSON copy: this runs on both live Engine instances and the saved plain data, and the
   // platform JSON-serializes whatever we return anyway.
   const data = JSON.parse(JSON.stringify(engine)) as Engine;
+  refreshSilentBidCommands(data);
   delete data.options.automaSeed;
   if (data.automa) delete data.automa.deck;
   const state = automation(data);

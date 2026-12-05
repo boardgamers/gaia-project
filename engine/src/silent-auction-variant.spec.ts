@@ -129,8 +129,20 @@ describe("Silent Auction variant", () => {
       expect(engine.sealedBidPendingSeats()).to.deep.equal([1, 2]);
     });
 
+    it("accepts and resolves bids up to 100 VP, including after a state reload", () => {
+      const engine = silent("p1 silentBid itars 100 xenos 0 taklons 0");
+      const reloaded = Engine.fromData(JSON.parse(JSON.stringify(engine)));
+      reloaded.move("p2 silentBid itars 99 xenos 0 taklons 0");
+      reloaded.move("p3 silentBid itars 0 xenos 100 taklons 0");
+
+      expect(reloaded.phase).to.equal(Phase.SetupBuilding);
+      expect(reloaded.players[0].faction).to.equal(Faction.Itars);
+      expect(reloaded.players[0].data.bid).to.equal(100);
+      expect(reloaded.players.map((player) => player.data.bid)).to.deep.equal([100, 0, 0]);
+    });
+
     it("rejects an illegal bid even on replay, where the available-command check is skipped", () => {
-      expect(() => silent("p1 silentBid itars 41 xenos 0 taklons 0")).to.throw(/higher than 40/);
+      expect(() => silent("p1 silentBid itars 101 xenos 0 taklons 0")).to.throw(/higher than 100/);
       expect(() => silent("p1 silentBid itars -1 xenos 0 taklons 0")).to.throw();
       expect(() => silent("p1 silentBid itars 5 xenos 5 gleens 5")).to.throw(/not up for auction/);
     });
@@ -144,6 +156,31 @@ describe("Silent Auction variant", () => {
       )?.data as any;
       expect(data.factions).to.deep.equal([Faction.Itars, Faction.Xenos, Faction.Taklons]);
       expect(data.maxBid).to.equal(MAX_SILENT_BID);
+      expect(data.maxBid).to.equal(100);
+      for (const bid of data.bids) {
+        expect(bid.bid).to.deep.equal(Array.from({ length: 101 }, (_, i) => i));
+      }
+    });
+
+    it("refreshes the saved 40-VP command ceiling when an in-progress auction is reloaded", () => {
+      const engine = silent("p1 silentBid itars 15 xenos 0 taklons 10");
+      engine.generateAvailableCommandsIfNeeded();
+      const saved = JSON.parse(JSON.stringify(engine));
+      const oldCommand = saved.availableCommands.find((c) => c.name === Command.SilentBid);
+      oldCommand.data.maxBid = 40;
+      oldCommand.data.bids.forEach((bid) => (bid.bid = bid.bid.filter((value) => value <= 40)));
+
+      const restored = Engine.fromData(saved);
+      const command = restored.availableCommands.find((c) => c.name === Command.SilentBid);
+      expect(command.data.maxBid).to.equal(100);
+      expect(command.data.bids.every((bid) => bid.bid.length === 101 && bid.bid[100] === 100)).to.equal(true);
+      expect(restored.silentAuctionBids).to.deep.equal(engine.silentAuctionBids);
+      expect(restored.moveHistory).to.deep.equal(engine.moveHistory);
+      expect(oldCommand.data.maxBid).to.equal(40);
+      restored.move("p2 silentBid itars 100 xenos 41 taklons 0");
+      expect(restored.silentAuctionBids.filter((bid) => bid.player === 1).map((bid) => bid.max)).to.deep.equal([
+        100, 41, 0,
+      ]);
     });
 
     it("assigns and prices from the submissions alone, not from who submitted first", () => {

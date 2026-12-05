@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 skibsbrikker i spil skal være præcis [{p0}] for {p1}p, fandt [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 Eclipse Q.I.C.-handling bør give præcis",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 Eclipse Q.I.C.-handling bør give præcis {p0} VP (2 base + planettyper), spiller {p1} loggede {p2}",
-  "— a secret max bid (0–40 VP) on": "— et hemmeligt maks-bud (0–40 VP) på",
+  "— a secret max bid (0–{p0} VP) on": "— et hemmeligt maks-bud (0–{p0} VP) på",
   "— choose a faction to play as": "— vælg en fraktion at spille som",
   "— equal totals and equal bids are separated automatically, at random.": "— lige totaler og lige bud adskilles automatisk, tilfældigt.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— fraktioner sorteres efter den samlede sum, alle bød på dem, mest eftertragtede først.",

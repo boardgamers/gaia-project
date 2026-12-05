@@ -101,7 +101,8 @@ for (const auction of [AuctionVariant.Silent, AuctionVariant.PreferenceSplit]) {
       const advancedLog = JSON.parse(JSON.stringify(engine.advancedLog));
       const bids = JSON.parse(JSON.stringify([engine.silentAuctionBids, engine.preferenceSplitBids]));
       const checkpoints = { ...engine.automation.lastSubmittedMove };
-      expect(() => move(engine, bid(0, [61, 0, 0]), 0)).to.throw();
+      const invalid = auction === AuctionVariant.Silent ? 101 : 61;
+      expect(() => move(engine, bid(0, [invalid, 0, 0]), 0)).to.throw();
       expect(engine.automation.lastSubmittedMove).to.deep.equal(checkpoints);
       expect(engine.moveHistory).to.deep.equal(history);
       expect(JSON.parse(JSON.stringify(engine.advancedLog))).to.deep.equal(advancedLog);

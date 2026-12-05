@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 тайлы кораблей в игре должны быть ровно [{p0}] для {p1}игр., найдено [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 действие Q.I.C. Eclipse должно давать ровно",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 действие Q.I.C. Eclipse должно давать ровно {p0} ПО (2 базовых + типы планет), игрок {p1} зафиксировал {p2}",
-  "— a secret max bid (0–40 VP) on": "— секретная максимальная ставка (0–40 ПО) на",
+  "— a secret max bid (0–{p0} VP) on": "— секретная максимальная ставка (0–{p0} ПО) на",
   "— choose a faction to play as": "— выбери фракцию, за которую будешь играть",
   "— equal totals and equal bids are separated automatically, at random.": "— равные суммы и равные ставки разделяются автоматически, случайным образом.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— фракции сортируются по общей сумме ставок на них, самые востребованные первыми.",

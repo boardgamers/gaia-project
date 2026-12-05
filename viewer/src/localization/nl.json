@@ -4030,7 +4030,7 @@
   "§H3 ship tiles in play should be exactly [{p0}] for {p1}p, found [{p2}]": "§H3 scheiptegels in het spel moeten precies [{p0}] zijn voor {p1}s, gevonden [{p2}]",
   "§K3 Eclipse Q.I.C. action should grant exactly": "§K3 Eclipse Q.I.C.-actie moet precies",
   "§K3 Eclipse Q.I.C. action should grant exactly {p0} VP (2 base + planet types), player {p1} logged {p2}": "§K3 Eclipse Q.I.C.-actie moet precies {p0} VP opleveren (2 basis + planeettypes), speler {p1} noteerde {p2}",
-  "— a secret max bid (0–40 VP) on": "— een geheim maximumbod (0–40 VP) op",
+  "— a secret max bid (0–{p0} VP) on": "— een geheim maximumbod (0–{p0} VP) op",
   "— choose a faction to play as": "— kies een factie om als te spelen",
   "— equal totals and equal bids are separated automatically, at random.": "— gelijke totalen en gelijke biedingen worden automatisch, willekeurig gescheiden.",
   "— factions are sorted by the total everyone bid on them, most-wanted first.": "— facties zijn gesorteerd op het totaal dat iedereen op ze heeft geboden, meest gewild eerst.",
