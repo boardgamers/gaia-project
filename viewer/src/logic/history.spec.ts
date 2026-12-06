@@ -1,8 +1,17 @@
 import Engine, { AuctionVariant, Faction, Phase } from "@gaia-project/engine";
 import { expect } from "chai";
+import fs from "fs";
 import type { HistoryEntry } from "../data/log";
 import { makeHistory } from "../data/log";
-import { emptyHistoryFilters, filterHistory, submissionHistoryStart } from "./history";
+import {
+  buildHistorySteps,
+  emptyHistoryFilters,
+  filterHistory,
+  historyExpandLabel,
+  historyStepLabel,
+  sliceHistoryByStep,
+  submissionHistoryStart,
+} from "./history";
 import { recentMoves } from "./recent";
 
 function fixture() {
@@ -186,5 +195,115 @@ describe("submission history boundary", () => {
       engine.automation.lastSubmittedMove[0] = invalid as number;
       expect(submissionHistoryStart(engine, 0)).to.equal(undefined);
     }
+  });
+});
+
+describe("progressive history steps", () => {
+  it("starts at last turn, then expands to last submission, current round, previous round, and entire game", () => {
+    const { engine, history } = fixture();
+    // Add a round-2 income row before move 6 (just like a real game) so Round 2 > Last submission > Last turn.
+    const round2Income: HistoryEntry = {
+      round: 2,
+      turn: 0,
+      faction: Faction.Itars,
+      move: "itars",
+      changes: [{ source: "income", changes: "1o" }],
+      color: "white",
+      textColor: "black",
+    };
+    history.splice(2, 0, round2Income);
+
+    const steps = buildHistorySteps(history, engine, 0, 7, 6);
+    expect(steps.map((s) => s.id)).to.deep.equal(["hidden", "turn", "submission", "round:2", "round:1", "all"]);
+    expect(steps.map(historyStepLabel)).to.deep.equal([
+      "Log",
+      "Last turn",
+      "Last submission",
+      "Round 2",
+      "Rounds 1–2",
+      "Entire game",
+    ]);
+    expect(historyExpandLabel(steps[2], steps[1])).to.equal("Last submission");
+    expect(historyExpandLabel(steps[3], steps[2])).to.equal("Round 2");
+    expect(historyExpandLabel(steps[4], steps[3])).to.equal("Round 1");
+    expect(historyExpandLabel(steps[5], steps[4])).to.equal("Setup");
+
+    // Verify strictly increasing content rows along the ladder.
+    const counts = steps.map((step) => sliceHistoryByStep(history, step, engine).filter((e) => !e.phase).length);
+    for (let i = 1; i < counts.length; i++) {
+      expect(counts[i]).to.be.greaterThan(counts[i - 1]);
+    }
+  });
+
+  it("omits last submission when it reveals nothing beyond last turn and skips rounds already covered", () => {
+    const { engine, history } = fixture();
+    // Turn already starts at move 5 (in round 1), so round 2 (6..7) is already covered and skipped.
+    // Submission at move 6 is newer than turn (5) and must not appear before turn.
+    const steps = buildHistorySteps(history, engine, 0, 5, 6);
+    expect(steps.map((s) => s.id)).to.deep.equal(["hidden", "turn", "round:1", "all"]);
+  });
+
+  it("defaults spectators in active games to the latest turn instead of the entire game", () => {
+    const engine = Engine.fromData(
+      JSON.parse(fs.readFileSync("../engine/fixtures/Wavely-triangle-5324.data.json", "utf8"))
+    );
+    const full = makeHistory(engine, recentMoves(0, engine.advancedLog, engine.moveHistory), false, undefined, false);
+    const steps = buildHistorySteps(full, engine, undefined, -1, undefined);
+    expect(steps.map((s) => s.id)).to.deep.equal([
+      "hidden",
+      "turn",
+      "round:5",
+      "round:4",
+      "round:3",
+      "round:2",
+      "round:1",
+      "all",
+    ]);
+    const defaultSlice = sliceHistoryByStep(full, steps[1], engine).filter((e) => !e.phase);
+    expect(defaultSlice.length).to.be.greaterThan(0);
+    expect(defaultSlice.length).to.be.lessThan(15);
+  });
+
+  it("defaults finished games to end scoring and expands round-by-round instead of dumping the whole log", () => {
+    const engine = Engine.fromData(JSON.parse(fs.readFileSync("../engine/fixtures/Beta-2.json", "utf8")));
+    const full = makeHistory(engine, recentMoves(0, engine.advancedLog, engine.moveHistory), false, undefined, false);
+
+    // Spectator in finished game: End scoring -> Round 6 -> Round 5 -> ... -> Entire game
+    const spectatorSteps = buildHistorySteps(full, engine, undefined, -1, undefined);
+    expect(spectatorSteps.map((s) => s.id)).to.deep.equal([
+      "hidden",
+      "endScoring",
+      "round:6",
+      "round:5",
+      "round:4",
+      "round:3",
+      "round:2",
+      "round:1",
+      "all",
+    ]);
+    const endRows = sliceHistoryByStep(full, spectatorSteps[1], engine);
+    expect(endRows.length).to.equal(5); // 4 player scoring rows + End scoring header
+    expect(endRows.some((e) => e.phase === Phase.EndGame)).to.equal(true);
+    expect(endRows.some((e) => e.moveIndex !== undefined)).to.equal(false);
+
+    // Seated player in finished game: End scoring -> Last turn -> Round 6 -> ... -> Entire game
+    const recent = recentMoves(0, engine.advancedLog, engine.moveHistory);
+    const seatedSteps = buildHistorySteps(full, engine, 0, recent.index, undefined);
+    expect(seatedSteps[0].id).to.equal("hidden");
+    expect(seatedSteps[1].id).to.equal("endScoring");
+    expect(seatedSteps[2].id).to.equal("turn");
+    expect(seatedSteps[3].id).to.equal("round:6");
+    expect(seatedSteps[seatedSteps.length - 1].id).to.equal("all");
+  });
+
+  it("handles early resignation finished games without end-scoring entries without dumping the full log", () => {
+    const engine = Engine.fromData(
+      JSON.parse(fs.readFileSync("../engine/fixtures/Wavely-triangle-5324.data.json", "utf8"))
+    );
+    engine.phase = Phase.EndGame;
+    const full = makeHistory(engine, recentMoves(0, engine.advancedLog, engine.moveHistory), false, undefined, false);
+    const steps = buildHistorySteps(full, engine, undefined, -1, undefined);
+    expect(steps[1].id).to.equal("turn");
+    expect(steps[2].id).to.equal("round:5");
   });
 });

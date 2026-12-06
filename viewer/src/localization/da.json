@@ -4244,5 +4244,17 @@
   "Research lab": "Forskningslaboratorium",
   "Planetary institute": "Planetarisk Institut",
   "Gaiaformer": "Gaiaformer",
-  "Space station": "Rumstation"
+  "Space station": "Rumstation",
+  "Log": "Log",
+  "Last turn": "Seneste tur",
+  "Last submission": "Seneste indsendelse",
+  "Rounds {p0}–{p1}": "Runder {p0}–{p1}",
+  "Hide log": "Skjul log",
+  "Show log": "Vis log",
+  "Show more": "Vis mere",
+  "Show less": "Vis mindre",
+  "Filter": "Filter",
+  "All": "Alle",
+  "Less": "Mindre",
+  "No moves match.": "Ingen træk matcher."
 }

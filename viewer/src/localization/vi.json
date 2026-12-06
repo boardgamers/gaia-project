@@ -4244,5 +4244,17 @@
   "Research lab": "Phòng thí nghiệm",
   "Planetary institute": "Viện Hành tinh",
   "Gaiaformer": "Gaiaformer",
-  "Space station": "Trạm không gian"
+  "Space station": "Trạm không gian",
+  "Log": "Nhật ký",
+  "Last turn": "Lượt gần nhất",
+  "Last submission": "Lần gửi gần nhất",
+  "Rounds {p0}–{p1}": "Vòng {p0}–{p1}",
+  "Hide log": "Ẩn nhật ký",
+  "Show log": "Hiện nhật ký",
+  "Show more": "Hiện thêm",
+  "Show less": "Hiện ít hơn",
+  "Filter": "Lọc",
+  "All": "Tất cả",
+  "Less": "Thu gọn",
+  "No moves match.": "Không có nước đi phù hợp."
 }

@@ -4244,5 +4244,17 @@
   "Research lab": "Research lab",
   "Planetary institute": "Planetary institute",
   "Gaiaformer": "Gaiaformer",
-  "Space station": "Space station"
+  "Space station": "Space station",
+  "Log": "Log",
+  "Last turn": "Last turn",
+  "Last submission": "Last submission",
+  "Rounds {p0}–{p1}": "Rounds {p0}–{p1}",
+  "Hide log": "Hide log",
+  "Show log": "Show log",
+  "Show more": "Show more",
+  "Show less": "Show less",
+  "Filter": "Filter",
+  "All": "All",
+  "Less": "Less",
+  "No moves match.": "No moves match."
 }

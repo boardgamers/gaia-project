@@ -1,0 +1,62 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "viewerVersion": "5.22.48",
+  "verifiedAt": "2026-12-06T17:38:08.862Z",
+  "description": "Streamline the history log with a compact mobile-first header bar, progressive expand/collapse ladder (Last turn -> Last submission -> Round N -> previous rounds -> Entire game, collapsible back down to hidden), End scoring default for finished games, and a compact toggleable filter drawer.",
+  "bundle": "split-05a60ea993f8e8f7c10b",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-6a37aff808446e389099/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-05a60ea993f8e8f7c10b/viewer.umd.js",
+  "fileCount": 36,
+  "verifiedManifestSha256": "05a60ea993f8e8f7c10bd29eab534af0bcbc8f70f561f4d82ba4797ac1e83987",
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1184093,
+    "sha256": "2f4c614a3f73dbac66ad5fdcadc8473ad2aafcae95591d08ce027a8a1da1edd8"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "bytes": 333072,
+    "sha256": "7553684595add61f3bd728566a6da0c59c1517f505ecd6e3045c3262f360e1cf"
+  },
+  "checks": {
+    "engine": "passed",
+    "viewer": {
+      "files": 104,
+      "passed": 1156
+    },
+    "alternate": "passed",
+    "locales": "17 languages × 4258 messages and 12 localization tests passed",
+    "build": "Engine, primary viewer and alternate viewer passed",
+    "lint": "Viewer eslint passed; prettier-check passed",
+    "browser": "Both viewers passed protocol, undo and history smoke checks (progressive expand/collapse, submission catch-up, finished-game End scoring default, filters, desktop/mobile, dark mode and French).",
+    "uploadedFilesVerified": 72
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New JS and CSS returned 200; viewer mounted on mobile with End scoring default",
+    "locales": "French JSON from both new bundles returned 200 with updated history labels",
+    "consoleErrors": 0,
+    "gameplayModified": false
+  },
+  "alternate": {
+    "viewerVersion": "1.2.45",
+    "bundle": "split-5a9e71158173b157765e",
+    "activated": true,
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-f8c1bcc7eb113f3f31d4/old-ui.umd.js",
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-5a9e71158173b157765e/old-ui.umd.js",
+    "fileCount": 36,
+    "verifiedManifestSha256": "5a9e71158173b157765eb664f4229e17601c40890b94a778c123a826cec89e9c",
+    "entry": {
+      "name": "old-ui.umd.js",
+      "bytes": 1179460,
+      "sha256": "e5a5ca4202dd9ce2cefa51832dbe7a63a1e1114f62bbf98541687b597089b72d"
+    },
+    "stylesheet": {
+      "name": "old-ui.css",
+      "bytes": 333556,
+      "sha256": "abd959cef09c3e7472355222ae742e46264bbea37c699a6911429100176e0dc9"
+    }
+  }
+}

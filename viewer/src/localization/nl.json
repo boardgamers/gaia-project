@@ -4244,5 +4244,17 @@
   "Research lab": "Onderzoekslab",
   "Planetary institute": "Planetair Instituut",
   "Gaiaformer": "Gaiaformer",
-  "Space station": "Ruimtestation"
+  "Space station": "Ruimtestation",
+  "Log": "Logboek",
+  "Last turn": "Vorige beurt",
+  "Last submission": "Laatste inzending",
+  "Rounds {p0}–{p1}": "Rondes {p0}–{p1}",
+  "Hide log": "Logboek verbergen",
+  "Show log": "Logboek tonen",
+  "Show more": "Meer tonen",
+  "Show less": "Minder tonen",
+  "Filter": "Filteren",
+  "All": "Alles",
+  "Less": "Minder",
+  "No moves match.": "Geen zetten komen overeen."
 }

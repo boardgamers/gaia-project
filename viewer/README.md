@@ -21,18 +21,22 @@ You can change [src/self-contained.ts](src/self-contained.ts) to change the init
 
 ## History
 
-The main viewer defaults to **Since my last submission** when the engine provides a saved
-`automation.lastSubmittedMove` checkpoint for your seat. A successful manual turn or plan submission
-records the first history index to display, before automatic moves run. Executing premoves, bot
-turns, automatic charging, refreshes and reopening the game do not advance it. The submitted move
-itself is included for context, followed by every player's subsequent moves. The checkpoint lives in
-server game state, so it follows you across devices; it is not a browser-local “last viewed” marker.
+The log uses a compact progressive expand/collapse ladder so mobile and finished games stay clean:
 
-Older engine states without a checkpoint explicitly fall back to **Since my last turn**. Spectators
-see the entire game. The range selector also offers the current round and entire game. Expand
-**Filter history** to combine players/factions (multiple selections), round, turn, action and building
-type. Filters preserve original turn numbers, resource totals and click-to-replay targets. `Y`
-toggles the recent/full range and `H` toggles log visibility; select inputs keep their own keys.
+- **Active games** default to **Last turn** (since your previous own turn, or the latest turn for
+  spectators).
+- **Finished games** default to **End scoring** rather than dumping the entire game log at once.
+- Stepping **+** (or clicking the footer action) expands one level at a time: **Last submission**
+  (when the engine's saved `automation.lastSubmittedMove` checkpoint precedes automated moves/premoves),
+  then the current round, then each earlier round, and finally **Entire game** (including setup).
+- Stepping **−** collapses back along the exact same ladder all the way to hiding the log; clicking
+  the header toggle hides or restores the log in one tap (and automatically unhides on the next turn).
+
+The `automation.lastSubmittedMove` checkpoint lives in server game state and advances only on manual
+turn or plan submissions, not on premoves, bot turns, automatic charging, refreshes or reopening.
+Toggle **Filter** in the header bar to combine players/factions, round, turn, action and building
+type while preserving original turn numbers, resource totals and click-to-replay targets. `Y` toggles
+between the default view and the entire game, and `H` toggles log visibility; inputs keep their own keys.
 
 Both the engine and viewer changes must be released to enable submission-based history on BGS;
 the viewer alone still provides the filters and last-turn fallback. The alternate viewer inherits

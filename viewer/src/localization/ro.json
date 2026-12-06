@@ -4244,5 +4244,17 @@
   "Research lab": "Laborator de cercetare",
   "Planetary institute": "Institut Planetar",
   "Gaiaformer": "Gaiaformer",
-  "Space station": "Stație Spațială"
+  "Space station": "Stație Spațială",
+  "Log": "Jurnal",
+  "Last turn": "Ultimul tur",
+  "Last submission": "Ultima trimitere",
+  "Rounds {p0}–{p1}": "Rundele {p0}–{p1}",
+  "Hide log": "Ascunde jurnalul",
+  "Show log": "Arată jurnalul",
+  "Show more": "Arată mai mult",
+  "Show less": "Arată mai puțin",
+  "Filter": "Filtrează",
+  "All": "Tot",
+  "Less": "Mai puțin",
+  "No moves match.": "Nicio mutare nu corespunde."
 }

@@ -4244,5 +4244,17 @@
   "Research lab": "آزمایشگاه پژوهشی",
   "Planetary institute": "مؤسسهٔ سیاره‌ای",
   "Gaiaformer": "گایاساز",
-  "Space station": "ایستگاه فضایی"
+  "Space station": "ایستگاه فضایی",
+  "Log": "گزارش",
+  "Last turn": "نوبت قبلی",
+  "Last submission": "آخرین ثبت",
+  "Rounds {p0}–{p1}": "دورهای {p0}–{p1}",
+  "Hide log": "پنهان‌کردن گزارش",
+  "Show log": "نمایش گزارش",
+  "Show more": "نمایش بیشتر",
+  "Show less": "نمایش کمتر",
+  "Filter": "فیلتر",
+  "All": "همه",
+  "Less": "کمتر",
+  "No moves match.": "هیچ حرکتی مطابقت ندارد."
 }

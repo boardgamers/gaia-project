@@ -4244,5 +4244,17 @@
   "Research lab": "研究實驗室",
   "Planetary institute": "行星研究所",
   "Gaiaformer": "蓋亞改造機",
-  "Space station": "太空站"
+  "Space station": "太空站",
+  "Log": "紀錄",
+  "Last turn": "上次回合",
+  "Last submission": "上次提交",
+  "Rounds {p0}–{p1}": "第{p0}–{p1}輪",
+  "Hide log": "隱藏紀錄",
+  "Show log": "顯示紀錄",
+  "Show more": "顯示更多",
+  "Show less": "顯示較少",
+  "Filter": "篩選",
+  "All": "全部",
+  "Less": "收合",
+  "No moves match.": "沒有符合的行動。"
 }

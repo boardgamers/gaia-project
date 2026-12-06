@@ -4244,5 +4244,17 @@
   "Research lab": "अनुसंधान प्रयोगशाला",
   "Planetary institute": "ग्रहीय संस्थान",
   "Gaiaformer": "गैयाफॉर्मर",
-  "Space station": "अंतरिक्ष स्टेशन"
+  "Space station": "अंतरिक्ष स्टेशन",
+  "Log": "लॉग",
+  "Last turn": "पिछली बारी",
+  "Last submission": "पिछला सबमिशन",
+  "Rounds {p0}–{p1}": "राउंड {p0}–{p1}",
+  "Hide log": "लॉग छिपाएँ",
+  "Show log": "लॉग दिखाएँ",
+  "Show more": "और दिखाएँ",
+  "Show less": "कम दिखाएँ",
+  "Filter": "फ़िल्टर",
+  "All": "सभी",
+  "Less": "कम",
+  "No moves match.": "कोई चाल मेल नहीं खाती।"
 }

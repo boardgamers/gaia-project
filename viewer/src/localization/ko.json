@@ -4244,5 +4244,17 @@
   "Research lab": "연구소",
   "Planetary institute": "행성 연구소",
   "Gaiaformer": "가이아포머",
-  "Space station": "우주 정거장"
+  "Space station": "우주 정거장",
+  "Log": "기록",
+  "Last turn": "지난 턴",
+  "Last submission": "마지막 제출",
+  "Rounds {p0}–{p1}": "{p0}–{p1}라운드",
+  "Hide log": "기록 숨기기",
+  "Show log": "기록 보기",
+  "Show more": "더 보기",
+  "Show less": "덜 보기",
+  "Filter": "필터",
+  "All": "전체",
+  "Less": "줄이기",
+  "No moves match.": "일치하는 행동이 없습니다."
 }

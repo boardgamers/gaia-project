@@ -6,8 +6,8 @@ import fs from "fs";
 import { makeStore } from "../store";
 import AdvancedLog from "./AdvancedLog.vue";
 
-describe("AdvancedLog spectator controls", () => {
-  it("defaults spectators to the entire game and toggles history visibility", async () => {
+describe("AdvancedLog spectator and finished-game controls", () => {
+  it("keeps newly started games minimal and hides the log completely when collapsed", async () => {
     const localVue = createLocalVue();
     localVue.use(BootstrapVue);
     const store = makeStore();
@@ -15,12 +15,52 @@ describe("AdvancedLog spectator controls", () => {
     store.commit("hosted", true);
     const wrapper = mount(AdvancedLog, { localVue, store });
 
-    expect((wrapper.find('[data-testid="history-scope"]').element as HTMLSelectElement).value).to.equal("all");
-    expect(wrapper.text()).to.include("Hide log until next turn");
-    await wrapper.find('input[type="checkbox"]').setChecked();
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Entire game");
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
     expect(wrapper.emitted("update:hideLog")).to.deep.equal([[true]]);
     await wrapper.setProps({ hideLog: true });
     expect(wrapper.find("thead").exists()).to.equal(false);
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Log");
+    await wrapper.find('[data-testid="history-toggle"]').trigger("click");
+    expect(wrapper.emitted("update:hideLog")).to.deep.equal([[true], [false]]);
+    wrapper.destroy();
+  });
+
+  it("defaults finished games to end scoring instead of dumping the whole log, and expands/collapses round by round", async () => {
+    const engine = Engine.fromData(JSON.parse(fs.readFileSync("../engine/fixtures/Beta-2.json", "utf8")));
+    const localVue = createLocalVue();
+    localVue.use(BootstrapVue);
+    const store = makeStore();
+    store.commit("hosted", true);
+    store.commit("receiveData", engine);
+    const wrapper = mount(AdvancedLog, { localVue, store });
+    const vm = wrapper.vm as any;
+
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("End scoring");
+    expect(vm.history.filter((entry) => entry.moveIndex !== undefined)).to.have.length(0);
+    expect(wrapper.find('[data-testid="history-footer-expand"]').text()).to.include("Round 6");
+
+    // Expand to Round 6, then Round 5
+    await wrapper.find('[data-testid="history-expand"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Round 6");
+    expect(vm.history.every((entry) => entry.round === 6)).to.equal(true);
+    expect(wrapper.find('[data-testid="history-footer-expand"]').text()).to.include("Round 5");
+
+    await wrapper.find('[data-testid="history-footer-expand"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Rounds 5–6");
+    expect(vm.history.some((entry) => entry.round === 5)).to.equal(true);
+    expect(vm.history.every((entry) => entry.round >= 5)).to.equal(true);
+
+    // Collapse back step-by-step all the way to hidden (including hiding "Game Ended")
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Round 6");
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("End scoring");
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.emitted("update:hideLog")).to.deep.equal([[true]]);
+    await wrapper.setProps({ hideLog: true });
+    expect(wrapper.find("table").exists()).to.equal(false);
+    expect(wrapper.text()).not.to.include("Game Ended");
     wrapper.destroy();
   });
 });
@@ -50,62 +90,88 @@ describe("AdvancedLog during setup", () => {
 });
 
 describe("AdvancedLog history controls", () => {
-  function mountedHistory(checkpoint = true) {
-    const engine = Engine.fromData(JSON.parse(fs.readFileSync("../engine/fixtures/Beta-2.json", "utf8")));
-    if (checkpoint) {
-      engine.automation = {
-        version: 1,
-        plans: {},
-        increments: [],
-        turns: [],
-        liveUpdate: false,
-        lastSubmittedMove: { 0: 20 },
-      };
-    }
+  function mountedActiveHistory(submissionOffset = 4) {
+    const engine = Engine.fromData(
+      JSON.parse(fs.readFileSync("../engine/fixtures/Wavely-triangle-5324.data.json", "utf8"))
+    );
     const localVue = createLocalVue();
     localVue.use(BootstrapVue);
     const store = makeStore();
     store.commit("hosted", true);
     store.commit("player", { index: 0 });
     store.commit("receiveData", engine);
+    const recentIndex = store.getters.recentMoves.index;
+    if (submissionOffset > 0) {
+      engine.automation = {
+        version: 1,
+        plans: {},
+        increments: [],
+        turns: [],
+        liveUpdate: false,
+        lastSubmittedMove: { 0: recentIndex - submissionOffset },
+      };
+      store.commit("receiveData", engine);
+    }
     const wrapper = mount(AdvancedLog, { localVue, store });
-    return { engine, store, wrapper, vm: wrapper.vm as any };
+    return { engine, store, wrapper, vm: wrapper.vm as any, recentIndex };
   }
 
-  it("defaults to the persisted submission, including intervening own automated turns, across remounts", () => {
-    const { engine, store, wrapper, vm } = mountedHistory();
-    expect(wrapper.find('[data-testid="history-scope"]').text()).to.include("Since my last submission");
-    const indices = vm.history.filter((entry) => entry.moveIndex !== undefined).map((entry) => entry.moveIndex);
-    expect(indices).to.include(20);
-    expect(indices).to.include(engine.moveHistory.length - 1);
-    expect(indices).not.to.include(19);
-    expect(store.getters.recentMoves.index).to.be.greaterThan(20);
+  it("defaults to last turn, expands to last submission then current round and previous rounds, and collapses back", async () => {
+    const { engine, wrapper, vm, recentIndex } = mountedActiveHistory(4);
+    const subIndex = recentIndex - 4;
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Last turn");
+    expect(
+      vm.history.filter((entry) => entry.moveIndex !== undefined).every((entry) => entry.moveIndex >= recentIndex)
+    ).to.equal(true);
+    expect(wrapper.find('[data-testid="history-footer-expand"]').text()).to.include("Last submission");
+
+    // Step 1: expand to Last submission
+    await wrapper.find('[data-testid="history-expand"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Last submission");
+    const subIndices = vm.history.filter((entry) => entry.moveIndex !== undefined).map((entry) => entry.moveIndex);
+    expect(subIndices).to.include(subIndex);
+    expect(subIndices).not.to.include(subIndex - 1);
+    expect(subIndices).to.include(engine.moveHistory.length - 1);
+
+    // Step 2: expand to Round 5, then Rounds 4–5
+    await wrapper.find('[data-testid="history-expand"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Round 5");
+    await wrapper.find('[data-testid="history-expand"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Rounds 4–5");
+
+    // Collapse back symmetrically down to hidden
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Round 5");
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Last submission");
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Last turn");
+    await wrapper.find('[data-testid="history-collapse"]').trigger("click");
+    expect(wrapper.emitted("update:hideLog")).to.deep.equal([[true]]);
     wrapper.destroy();
-    const again = shallowMount(AdvancedLog, { store });
-    expect((again.vm as any).history.map((entry) => entry.moveIndex)).to.include(20);
-    again.destroy();
   });
 
-  it("uses an honest last-turn fallback when an older engine has no submission marker", () => {
-    const { wrapper, vm, store } = mountedHistory(false);
-    expect(wrapper.text()).to.include("No submission recorded yet");
+  it("omits last submission when there is no earlier submission checkpoint", () => {
+    const { wrapper, vm, recentIndex } = mountedActiveHistory(0);
+    expect(wrapper.find('[data-testid="history-scope-label"]').text()).to.equal("Last turn");
+    expect(wrapper.find('[data-testid="history-footer-expand"]').text()).to.include("Round 5");
     expect(
-      vm.history
-        .filter((entry) => entry.moveIndex !== undefined)
-        .every((entry) => entry.moveIndex >= store.getters.recentMoves.index)
+      vm.history.filter((entry) => entry.moveIndex !== undefined).every((entry) => entry.moveIndex >= recentIndex)
     ).to.equal(true);
     wrapper.destroy();
   });
 
   it("combines actor, round, turn, action and building filters without losing replay targets", async () => {
-    const { wrapper, vm, engine, store } = mountedHistory();
-    await wrapper.find('[data-testid="history-scope"]').setValue("all");
+    const { wrapper, vm, engine, store } = mountedActiveHistory(0);
+    await wrapper.find('[data-testid="history-filter-toggle"]').trigger("click");
+    expect(wrapper.find('[data-testid="history-filters"]').exists()).to.equal(true);
     const target = vm.fullHistory.find(
-      (entry) => entry.round > 0 && entry.moveIndex != null && /^\S+ build m /.test(entry.move)
+      (entry) => entry.round === 2 && entry.moveIndex != null && /^\S+ build m /.test(entry.move)
     );
     expect(target).to.exist;
     const seat = engine.players.findIndex((player) => player.faction === target.faction);
     await wrapper.find(`[data-history-seat="${seat}"]`).setChecked();
+    // Selecting an older round automatically expands range so filtered results appear immediately.
     await wrapper.find('[data-testid="history-round"]').setValue(String(target.round));
     await wrapper.find('[data-testid="history-turn"]').setValue(`${target.round}.${target.turn}`);
     await wrapper.find('[data-testid="history-action"]').setValue("build");
@@ -125,23 +191,24 @@ describe("AdvancedLog history controls", () => {
     await row.trigger("click");
     expect(replay).to.equal(target.moveIndex + 1);
     unsubscribe();
-    vm.resetFilters();
-    await wrapper.vm.$nextTick();
-    expect(vm.history.length).to.equal(vm.fullHistory.length);
+    await wrapper.find('[data-testid="history-reset-filters"]').trigger("click");
+    expect(vm.filterCount).to.equal(0);
     wrapper.destroy();
   });
 
-  it("supports current-round scope, empty results and keyboard shortcuts without stealing select keys", async () => {
-    const { wrapper, vm, engine } = mountedHistory();
-    await wrapper.find('[data-testid="history-scope"]').setValue("round");
-    expect(vm.history.every((entry) => entry.round === engine.round)).to.equal(true);
-    await wrapper.find('[data-testid="history-round"]').setValue("0");
-    expect(wrapper.find('[role="status"]').text()).to.include("No moves match");
+  it("shows compact empty state with expand shortcut and keeps select keyboard events out of h/y shortcuts", async () => {
+    const { wrapper, vm } = mountedActiveHistory(0);
+    await wrapper.find('[data-testid="history-filter-toggle"]').trigger("click");
+    await wrapper.find('[data-testid="history-action"]').setValue("setup");
+    expect(wrapper.find('[role="status"]').text()).to.include("No moves match.");
     await wrapper.find('[data-testid="history-action"]').trigger("keydown", { key: "y" });
-    expect(vm.selectedScope).to.equal("round");
+    expect(vm.currentStep.kind).to.equal("turn");
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "y" }));
     await wrapper.vm.$nextTick();
-    expect(vm.selectedScope).to.equal("all");
+    expect(vm.currentStep.kind).to.equal("all");
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "y" }));
+    await wrapper.vm.$nextTick();
+    expect(vm.currentStep.kind).to.equal("turn");
     wrapper.destroy();
   });
 });
