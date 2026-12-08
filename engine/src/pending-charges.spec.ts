@@ -3,6 +3,7 @@ import { automove, canMoveOutOfTurn, currentPlayer, move as hostedMove, moveAI }
 import Engine from "./engine";
 import { Command, Operator, Phase } from "./enums";
 import Event from "./events";
+import { finishExhaustedRound } from "./move/phase";
 import { chargeDecisionSeats, chargeFor, waitingForCharges } from "./pending-charges";
 
 const setup = [
@@ -340,6 +341,27 @@ describe("independent charge decisions", () => {
     const completed = hostedMove(restored, "terrans income t", 0);
     expect(completed.newTurn).to.equal(true);
     expect(completed.phase).to.equal(Phase.RoundMove);
+  });
+
+  it("only finishes an exhausted round after its charge barrier is removed", () => {
+    const engine = game();
+    const before = JSON.stringify(engine);
+    expect(finishExhaustedRound(engine)).to.equal(false);
+    expect(JSON.stringify(engine)).to.equal(before);
+    pass(engine);
+    pass(engine);
+    pass(engine);
+    engine.move("hadsch-hallas build ts 7B5.");
+    pass(engine);
+    const pending = JSON.stringify(engine);
+    expect(finishExhaustedRound(engine)).to.equal(false);
+    expect(JSON.stringify(engine)).to.equal(pending);
+    engine.pendingCharges = [];
+    expect(finishExhaustedRound(engine)).to.equal(true);
+    expect(engine.round).to.equal(2);
+    const advanced = JSON.stringify(engine);
+    expect(finishExhaustedRound(engine)).to.equal(false);
+    expect(JSON.stringify(engine)).to.equal(advanced);
   });
 
   it("settles remaining charges before starting the next round", () => {

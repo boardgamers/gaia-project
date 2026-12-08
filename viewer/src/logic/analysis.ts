@@ -5,6 +5,7 @@ import Engine, {
   Command,
   endSetupFactionPhase,
   Faction,
+  finishExhaustedRound,
   Phase,
   Resource,
   Reward,
@@ -434,6 +435,10 @@ export function advancePastOwnPass(engine: Engine, seat: number): boolean {
   if (engine.phase === Phase.RoundLeech) {
     resolveOpponentDecisions(engine, seat);
   }
+  // All players may already have passed, with only concurrent charges holding the round open.
+  // markAnalysisSeat discards those offers. Run the normal cleanup/income transition rather than
+  // letting the solo switch reopen this seat's finished round (and grant a second booster).
+  finishExhaustedRound(engine);
   // Bounded by the table size; the loop exits on its own as soon as control is back on this seat.
   for (let i = 0; i < 10; i++) {
     const toMove = engine.playerToMove;

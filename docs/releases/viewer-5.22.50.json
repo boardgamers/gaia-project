@@ -1,0 +1,68 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "verifiedAt": "2026-12-08T19:09:46.081Z",
+  "description": "Finish the exhausted round when planning discards pending concurrent charges after everyone has passed. Preserve the selected booster, collect income once, and time queued moves for the next round on entry and reanchor.",
+  "viewerVersion": "5.22.50",
+  "bundle": "split-c7ee5c4f1255cbbc7cea",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-3787895fd1bc9aaa8e7e/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c7ee5c4f1255cbbc7cea/viewer.umd.js",
+  "fileCount": 36,
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1184333,
+    "sha256": "3729d3c127efbd6a2c953c3f6b5e5ab7bbebb51c6f769e1d4f4c4472b7ad53d2"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "bytes": 333072,
+    "sha256": "7553684595add61f3bd728566a6da0c59c1517f505ecd6e3045c3262f360e1cf"
+  },
+  "alternate": {
+    "viewerVersion": "1.2.47",
+    "bundle": "split-70aa0f74ec6b36ce1ed3",
+    "activated": true,
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-69aa5b90eedfda884cb3/old-ui.umd.js",
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-70aa0f74ec6b36ce1ed3/old-ui.umd.js",
+    "fileCount": 36,
+    "entry": {
+      "name": "old-ui.umd.js",
+      "bytes": 1179732,
+      "sha256": "82e8a16010271df93fbf15a560e5b726821d038909d25fd5ac44f067a53a5a65"
+    },
+    "stylesheet": {
+      "name": "old-ui.css",
+      "bytes": 333556,
+      "sha256": "abd959cef09c3e7472355222ae742e46264bbea37c699a6911429100176e0dc9"
+    }
+  },
+  "hostedEngine": "Unchanged at 4.17.16; the new round-transition helper is bundled into both viewers for local planning.",
+  "checks": {
+    "engine": {
+      "passed": 1080,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 104,
+      "passed": 1158
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "lint": "Engine and viewer passed; existing engine warnings only",
+    "format": "Prettier and git diff --check passed",
+    "build": "Engine and both viewer packages passed",
+    "browser": "Both viewers passed protocol, undo and history smoke checks",
+    "regression": "Both packaged viewers exercised the reported public game snapshot as Xenos at 390px. Entered round 2 with booster10, no invented pass, exact resources matching real charge-decline resolution, and live snapshot restored on exit.",
+    "uploadedFilesVerified": 72
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/League-gaia-project-s1-d2-g1-f4",
+    "primary": "New JS/CSS and faction images returned 200; viewer mounted",
+    "alternate": "New JS/CSS and faction images returned 200; viewer mounted through alternate iframe",
+    "consoleErrors": 0,
+    "gameplayModified": false
+  }
+}

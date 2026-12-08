@@ -10,7 +10,7 @@ import Engine, {
 } from "@gaia-project/engine";
 import type { PremovePower } from "@gaia-project/engine/src/premove-types";
 import { expect } from "chai";
-import { passedChargeGame } from "../testing/passed-charge";
+import { exhaustedChargeGame, passedChargeGame } from "../testing/passed-charge";
 import type { AnalysisCommitPlan, AnalysisEntry, AnalysisLineSet, MoveCost } from "./analysis";
 import {
   advancePastOwnPass,
@@ -746,6 +746,41 @@ describe("opponents' setup turns in planning", () => {
 });
 
 describe("advancePastOwnPass", () => {
+  it("finishes an exhausted concurrent round once, preserving the selected booster and its income", () => {
+    const real = exhaustedChargeGame();
+    const seat = 2;
+    expect(real.round).to.equal(1);
+    expect(real.turnOrder).to.deep.equal([]);
+    expect(real.pendingCharges).not.to.be.empty;
+    const original = JSON.stringify(real);
+    // Control: ordinary declines trigger the real engine boundary. Mark only the income recipient
+    // as analysis, keeping concurrent charges enabled until the last offer is resolved.
+    const expected = Engine.fromData(JSON.parse(original));
+    expected.player(seat).data.analysis = true;
+    while (expected.pendingCharges.length) {
+      const charge = expected.pendingCharges[0];
+      expected.move(`${expected.player(charge.player).faction} decline ${charge.amount}pw @${charge.id}`);
+    }
+    const booster = real.player(seat).data.tiles.booster;
+    const engine = markAnalysisSeat(Engine.fromData(JSON.parse(original)), seat);
+    expect(advancePastOwnPass(engine, seat)).to.equal(true);
+    settleAnalysisClone(engine, seat);
+    expect(engine.round).to.equal(2);
+    expect(engine.turnOrder).to.deep.equal([seat]);
+    expect(engine.player(seat).data.tiles.booster).to.equal(booster);
+    for (const key of ["credits", "ores", "knowledge", "qics", "power", "victoryPoints"]) {
+      expect(engine.player(seat).data[key], key).to.deep.equal(expected.player(seat).data[key]);
+    }
+    expect(engine.boardActions).to.deep.equal(expected.boardActions);
+    expect(engine.spaceshipActions).to.deep.equal(expected.spaceshipActions);
+    expect(engine.moveHistory).to.deep.equal(real.moveHistory); // No invented second pass.
+    const resources = JSON.stringify(engine.player(seat).data);
+    expect(advancePastOwnPass(engine, seat)).to.equal(false);
+    settleAnalysisClone(engine, seat);
+    expect(JSON.stringify(engine.player(seat).data)).to.equal(resources);
+    expect(JSON.stringify(real)).to.equal(original);
+  });
+
   const passedGame = () => new Engine([...SETUP_MOVES, "terrans pass booster4"]);
 
   for (const accepted of [false, true]) {

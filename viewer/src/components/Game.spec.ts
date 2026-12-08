@@ -6,7 +6,7 @@ import { expect } from "chai";
 import Vue from "vue";
 import { loadAnalysisLines, MAX_ANALYSIS_LINES } from "../logic/analysis";
 import { makeStore } from "../store";
-import { passedChargeGame } from "../testing/passed-charge";
+import { exhaustedChargeGame, passedChargeGame } from "../testing/passed-charge";
 import Game from "./Game.vue";
 
 Vue.use(BootstrapVue);
@@ -1134,6 +1134,38 @@ describe("Game", () => {
       ]);
 
       vm.$el.remove();
+      vm.$destroy();
+    });
+
+    it("enters and reanchors next-round planning when all players passed with concurrent charges pending", async () => {
+      const real = exhaustedChargeGame();
+      const original = JSON.stringify(real);
+      const vm = mountAsSeat(2, Engine.fromData(stripSecret(real, 2)));
+      vm.$store.commit("hosted", true);
+      vm.enterAnalysisMode();
+      expect(vm.analysisRolledForward).to.equal(true);
+      expect(vm.engine.round).to.equal(2);
+      expect(vm.engine.player(2).data.tiles.booster).to.equal(real.player(2).data.tiles.booster);
+      vm.applyAnalysisMove("firaks up nav.");
+      expect(vm.analysisEntries).to.deep.equal([{ kind: "move", move: "firaks up nav." }]);
+      const resources = JSON.stringify(vm.engine.player(2).data);
+      // A passed opponent answers one offer, but another still holds the real round open.
+      real.move("terrans decline 1pw @2");
+      expect(real.round).to.equal(1);
+      expect(real.pendingCharges).to.have.length(1);
+      await vm.$store.dispatch("externalData", stripSecret(real, 2));
+      expect(vm.analysisRolledForward).to.equal(true);
+      expect(vm.engine.round).to.equal(2);
+      expect(JSON.stringify(vm.engine.player(2).data)).to.equal(resources);
+      expect(vm.analysisCommitPlan.live).to.equal(null);
+      expect(vm.analysisCommitPlan.queued).to.deep.equal(["firaks up nav."]);
+      expect(vm.analysisCommitPlan.timings).to.deep.equal([{ round: 2, phase: Phase.RoundMove }]);
+      vm.exitAnalysisMode();
+      expect(vm.engine.round).to.equal(1);
+      expect(vm.engine.turnOrder).to.deep.equal([]);
+      expect(vm.engine.passedPlayers).to.include(2);
+      // Only the explicit real charge answer changed the original state, not the simulation.
+      expect(real.moveHistory.length).to.equal(JSON.parse(original).moveHistory.length + 1);
       vm.$destroy();
     });
 

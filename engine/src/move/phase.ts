@@ -587,6 +587,23 @@ function beginRoundMovePhase(engine: Engine) {
   engine.changePhase(Phase.RoundMove);
 }
 
+/** Complete a round whose turns and charge decisions have all finished. Also used by a
+ * planning clone after it discards outstanding concurrent charges; never invent another pass. */
+export function finishExhaustedRound(engine: Engine): boolean {
+  if (
+    engine.phase !== Phase.RoundMove ||
+    engine.turnOrder.length !== 0 ||
+    engine.pendingCharges.length !== 0 ||
+    !engine.passedPlayers?.length
+  ) {
+    return false;
+  }
+  cleanUpPhase(engine);
+  engine.clearAvailableCommands();
+  engine.generateAvailableCommandsIfNeeded();
+  return true;
+}
+
 function cleanUpPhase(engine: Engine) {
   for (const player of engine.players) {
     // remove roundScoringTile
