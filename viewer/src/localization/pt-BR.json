@@ -4256,5 +4256,6 @@
   "Filter": "Filtrar",
   "All": "Tudo",
   "Less": "Menos",
-  "No moves match.": "Nenhuma jogada corresponde."
+  "No moves match.": "Nenhuma jogada corresponde.",
+  "Close": "Fechar"
 }

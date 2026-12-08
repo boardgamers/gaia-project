@@ -1,0 +1,64 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "verifiedAt": "2026-12-08T13:23:19.072Z",
+  "description": "Replace redundant OK and Cancel footer buttons in the read-only statistics popup with one localized Close button in both viewers.",
+  "viewerVersion": "5.22.49",
+  "bundle": "split-3787895fd1bc9aaa8e7e",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-05a60ea993f8e8f7c10b/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-3787895fd1bc9aaa8e7e/viewer.umd.js",
+  "fileCount": 36,
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1184125,
+    "sha256": "ed1f18d684de882c34469d174decacac94577b2f5b0de672c0db32466a63f230"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "bytes": 333072,
+    "sha256": "7553684595add61f3bd728566a6da0c59c1517f505ecd6e3045c3262f360e1cf"
+  },
+  "alternate": {
+    "viewerVersion": "1.2.46",
+    "bundle": "split-69aa5b90eedfda884cb3",
+    "activated": true,
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-5a9e71158173b157765e/old-ui.umd.js",
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-69aa5b90eedfda884cb3/old-ui.umd.js",
+    "fileCount": 36,
+    "entry": {
+      "name": "old-ui.umd.js",
+      "bytes": 1179524,
+      "sha256": "813aebe0bbd52449742eb7fe3087d00ac163b01519b3e03ba0c90109196e87ff"
+    },
+    "stylesheet": {
+      "name": "old-ui.css",
+      "bytes": 333556,
+      "sha256": "abd959cef09c3e7472355222ae742e46264bbea37c699a6911429100176e0dc9"
+    }
+  },
+  "checks": {
+    "engine": "Full tests and lint passed (existing lint warnings)",
+    "viewer": {
+      "files": 104,
+      "passed": 1156
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "locales": "17 catalogs; 12 tests passed",
+    "format": "Prettier and git diff --check passed",
+    "build": "Both viewer packages passed",
+    "browser": "Statistics (390px and 1400px), protocol, undo and history smoke passed",
+    "uploadedFilesVerified": 72
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-piston-1122",
+    "primary": "New JS/CSS loaded; exactly one Close footer button; clicking dismisses modal",
+    "alternate": "New JS/CSS loaded through alternate iframe; exactly one Close footer button; clicking dismisses modal",
+    "locales": "Both published French catalogs include Close = Fermer",
+    "consoleErrors": 0,
+    "gameplayModified": false
+  }
+}

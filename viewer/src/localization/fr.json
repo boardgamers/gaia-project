@@ -4256,5 +4256,6 @@
   "Filter": "Filtrer",
   "All": "Tout",
   "Less": "Moins",
-  "No moves match.": "Aucun coup ne correspond."
+  "No moves match.": "Aucun coup ne correspond.",
+  "Close": "Fermer"
 }

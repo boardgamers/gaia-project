@@ -4256,5 +4256,6 @@
   "Filter": "Filter",
   "All": "Alle",
   "Less": "Weniger",
-  "No moves match.": "Keine passenden Züge."
+  "No moves match.": "Keine passenden Züge.",
+  "Close": "Schließen"
 }

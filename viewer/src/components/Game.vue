@@ -1,6 +1,6 @@
 <template>
   <div :class="classes" id="root">
-    <b-modal id="chart-button" title="Victory Points, Resources, and more" size="xl">
+    <b-modal id="chart-button" title="Victory Points, Resources, and more" size="xl" ok-only ok-title="Close">
       <Charts />
     </b-modal>
     <Rules id="rules" />

@@ -88,6 +88,12 @@ const { chromium, webkit } = req("playwright");
       }
       await icon.click();
       await page.locator("#chart-button .modal-content").waitFor();
+      const footerButtons = await page.locator("#chart-button .modal-footer button").allInnerTexts();
+      assert.deepEqual(
+        footerButtons.map((text) => text.trim()),
+        ["Close"],
+        "read-only statistics modal exposes a single Close button instead of redundant OK/Cancel buttons"
+      );
       console.log(
         `${process.env.TEST_WEBKIT ? "WebKit" : "Chromium"} ${width}px: icon size, top-right position, theme colors and Statistics click passed.`
       );
