@@ -287,6 +287,47 @@ describe("wrapper", () => {
     });
   });
 
+  describe("moveAI with a bot service", () => {
+    const g = globalThis as any;
+    const realFetch = g.fetch;
+    let requests: any[];
+    const service = (answer: () => unknown) => {
+      requests = [];
+      g.fetch = async (_url: string, init: any) => {
+        requests.push(JSON.parse(init.body));
+        return answer();
+      };
+    };
+    const reply = (lines: string[]) => ({ ok: true, json: async () => ({ lines }) });
+    const newGame = () => JSON.parse(JSON.stringify(new Engine(["init 2 randomSeed"])));
+
+    afterEach(() => {
+      g.fetch = realFetch;
+    });
+
+    it("plays the first move the engine accepts", async () => {
+      service(() => reply(["p1 faction nobody", "p1 faction terrans"]));
+      const engine = await moveAI(newGame(), 0, "http://bot");
+
+      expect(engine.moveHistory).to.deep.equal(["init 2 randomSeed", "p1 faction terrans"]);
+      expect(requests[0].player).to.equal(0);
+      expect(requests[0].state.moveHistory).to.equal(undefined);
+    });
+
+    it("lets the built-in bot move when the service fails", async () => {
+      for (const answer of [
+        () => Promise.reject(new Error("refused")),
+        () => ({ ok: false, status: 503, text: async () => "down" }),
+        () => reply(["p1 faction nobody"]),
+      ]) {
+        service(answer);
+        const engine = await moveAI(newGame(), 0, "http://bot");
+
+        expect(engine.moveHistory.length).to.equal(2);
+      }
+    });
+  });
+
   describe("moveAI", () => {
     it("should make a move for the current player, given serialized data", () => {
       const engine = new Engine(["init 2 randomSeed"]);

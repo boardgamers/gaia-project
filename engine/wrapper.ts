@@ -304,7 +304,7 @@ export async function replay(engine: Engine, { to = Infinity } = { to: Infinity 
   return engine;
 }
 
-export function moveAI(engine: Engine, player: number) {
+export function moveAI(engine: Engine, player: number, botUrl = process.env.GAIA_BOT_URL) {
   if (!(engine instanceof Engine)) {
     engine = Engine.fromData(engine);
   }
@@ -316,11 +316,55 @@ export function moveAI(engine: Engine, player: number) {
     return engine;
   }
 
+  return botUrl
+    ? botMoves(botUrl, engine, player).then((moves) => playAI(engine, player, moves))
+    : playAI(engine, player, []);
+}
+
+// The bot service gets {state, player} and answers {lines}: complete moves for the player, best first.
+async function botMoves(url: string, engine: Engine, player: number): Promise<string[]> {
+  const state = JSON.parse(JSON.stringify(engine));
+  delete state.moveHistory;
+  delete state.advancedLog;
+  // fetch is not typed by @types/node 14
+  const { fetch, AbortSignal } = globalThis as any;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ state, player }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+    const { lines } = await res.json();
+    return Array.isArray(lines) ? lines : [];
+  } catch (err) {
+    console.warn(`bot service: ${err}`);
+    return [];
+  }
+}
+
+function playAI(engine: Engine, player: number, moves: string[]) {
   const round = engine.round;
   const phase = hasConcurrentCharges(engine) && chargeFor(engine, player) ? Phase.RoundLeech : engine.phase;
   automation(engine).liveUpdate = false;
 
-  if (engine.moveAI(player)) {
+  let played = false;
+  for (const move of moves) {
+    // On a copy: a refused move can leave the engine half moved
+    const copy = Engine.fromData(JSON.parse(JSON.stringify(engine)));
+    try {
+      copy.move(move, false);
+    } catch (err) {
+      console.warn(`bot service move refused: ${move}: ${err}`);
+      continue;
+    }
+    engine = copy;
+    played = true;
+    break;
+  }
+
+  if (played || engine.moveAI(player)) {
     creditDecision(engine, player, phase);
     afterMove(engine, round);
     engine.generateAvailableCommandsIfNeeded();
