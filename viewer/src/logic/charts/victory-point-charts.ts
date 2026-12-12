@@ -1,6 +1,7 @@
 import Engine, {
   AdvTechTile,
   AdvTechTilePos,
+  ArtifactToken,
   BoardAction,
   Booster,
   Command,
@@ -23,6 +24,7 @@ import Engine, {
 import { boosterData } from "../../data/boosters";
 import { advancedTechTileData } from "../../data/tech-tiles";
 import { colorCodes } from "../color-codes";
+import { parseCommands } from "../recent";
 import type { DatasetFactory, IncludeRounds } from "./charts";
 import { extractChanges, finalScoringRound, getDataPoints } from "./charts";
 import { countResearch } from "./research";
@@ -193,7 +195,8 @@ export const victoryPointSources = (
       // tags its reward "qic2" (move/federation.ts's moveChooseFederationTile/
       // rescoreSpaceshipFederationToken both hardcode BoardAction.Qic2 as the EventSource,
       // regardless of what triggered the rescore) - including Lost Fleet's own Twilight ship-board
-      // QIC action and Artifact-token rescores. Filtering "qic2" out of `types` for Lost Fleet games
+      // QIC action and Artifact-token rescores (the latter are reattributed in victoryPointDetails).
+      // Filtering "qic2" out of `types` for Lost Fleet games
       // silently dropped every rescored Federation tile's VP from the stats total while the
       // player's real victoryPoints correctly kept it - confirmed against a real finished game
       // (PROGRESS.md's "solar drift" report) where 2 Twilight-QIC rescores left 2 players' displayed
@@ -234,7 +237,6 @@ export const victoryPointSources = (
     {
       types: [Command.FormFederation],
       label: "Federation",
-      description: "Re-scoring is counted as QIC action",
       color: colorCodes.federation.color,
     },
     {
@@ -258,8 +260,8 @@ export const victoryPointSources = (
       color: "--rt-int",
     },
     {
-      // Every artifact-token VP grant is tagged Spaceship.Twilight (move/artifacts.ts) regardless
-      // of which spaceship board the artifact was drawn/examined from.
+      // Direct artifact VP is tagged Twilight. Federation artifact rescores carry the legacy
+      // qic2 tag instead; victoryPointDetails maps those to Twilight using their recorded move.
       types: [Spaceship.Twilight],
       label: "Artifacts",
       description: "VP granted by Artifact tokens",
@@ -375,6 +377,22 @@ export function victoryPointDetails(
     return [];
   }
   const wantPlayer = player;
+  // The engine tags ALL federation rescores qic2, including artifact-triggered rewards.
+  // Read the linked command rather than changing the saved log, so existing games are corrected
+  // too. Logs without an available move retain their original attribution (and their VP).
+  const artifactRescores = new Set<number>();
+  data.advancedLog.forEach((entry, index) => {
+    if (entry.player !== player || !entry.changes?.[BoardAction.Qic2]?.[Resource.VictoryPoint]) return;
+    const move = entry.move == null ? null : data.moveHistory[entry.move];
+    if (
+      move &&
+      parseCommands(move).some(
+        (cmd) => cmd.command === Command.ChooseArtifactToken && cmd.args[0] === ArtifactToken.Federation
+      )
+    ) {
+      artifactRescores.add(index);
+    }
+  });
 
   return sources.map((s) => {
     const type = s.types;
@@ -382,12 +400,13 @@ export function victoryPointDetails(
 
     const initialValue = s.initialValue != null ? s.initialValue(pl) : 0;
 
-    const extractChange = extractChanges(wantPlayer, (player, source, resource, round, change) => {
+    const extractChange = extractChanges(wantPlayer, (player, source, resource, round, change, logIndex) => {
       if (s.ignoreEndScoring && round == finalScoringRound) {
         return 0;
       }
-
-      return resource == Resource.VictoryPoint && values.includes(source) ? change : 0;
+      const attributedSource =
+        source === BoardAction.Qic2 && artifactRescores.has(logIndex) ? Spaceship.Twilight : source;
+      return resource == Resource.VictoryPoint && values.includes(attributedSource) ? change : 0;
     });
 
     const extractLog = s.types.includes(Command.UpgradeResearch) ? countResearch(pl) : () => 0;

@@ -6,6 +6,7 @@ import Engine, {
   PlayerEnum,
   ResearchField,
   Resource,
+  Spaceship,
 } from "@gaia-project/engine";
 import { expect } from "chai";
 import { extractChanges, getDataPoints } from "./charts";
@@ -71,6 +72,83 @@ describe("victoryPointSources research rewards", () => {
 // *source tag*, so every Lost Fleet rescore's VP vanished from the stats total while the player's
 // real (authoritative) victoryPoints correctly kept it.
 describe("victoryPointSources QIC bucket", () => {
+  function rescoreGame(lostFleet = true) {
+    const engine = new Engine(["init 2 artifact-rescore-statistics"], { lostFleet });
+    engine.players.forEach((p, index) => {
+      p.faction = index === 0 ? Faction.Geodens : Faction.Terrans;
+      p.loadFaction(null, engine.expansions);
+    });
+    engine.advancedLog = [];
+    engine.moveHistory = [];
+    return engine;
+  }
+
+  function categories(engine: Engine, player = PlayerEnum.Player1, rounds: "last" | "all" = "last") {
+    const sources = victoryPointSources((tile) => `final${tile}`, engine.expansions, []).filter(
+      (s) => s.label === "QIC" || s.label === "Artifacts"
+    );
+    return Object.fromEntries(
+      victoryPointDetails(engine, player, sources, rounds).map((s) => [s.label, s.getDataPoints()])
+    );
+  }
+
+  it("splits the reported Geodens rescores between Artifacts and QIC without changing totals or saved history", () => {
+    const engine = rescoreGame();
+    // Abstract-feather-6009, original moves 132 and 149. Both are recorded as qic2 by the engine.
+    engine.moveHistory = [
+      "geodens examineArtifact. chooseArtifactToken artifact-federation. fedtile ship-fed-knowledge. (6/1/0/0 ⇒ 0/1/0/0)",
+      "geodens spaceshipAction twilight qic. fedtile ship-fed-knowledge.",
+      "terrans examineArtifact. chooseArtifactToken artifact-federation. fedtile fed4.",
+    ];
+    engine.round = 3;
+    engine.advancedLog = [
+      { round: 2 },
+      { player: 0, move: 0, changes: { twilight: { t: -6 }, qic2: { vp: 4, k: 4 } } },
+      { round: 3 },
+      { player: 0, move: 1, changes: { twilight: { q: -3 }, qic2: { vp: 4, k: 4 } } },
+      { player: 1, move: 2, changes: { qic2: { vp: 7 } } },
+    ];
+    const before = JSON.stringify(engine);
+    for (let repeat = 0; repeat < 2; repeat++) {
+      const points = categories(engine);
+      expect(points.QIC[0]).to.equal(4);
+      expect(points.Artifacts[0]).to.equal(4);
+      expect(points.QIC[0] + points.Artifacts[0]).to.equal(8);
+      const perRound = categories(engine, 0, "all");
+      expect(perRound.QIC.slice(2, 4)).to.deep.equal([0, 4]);
+      expect(perRound.Artifacts.slice(2, 4)).to.deep.equal([4, 4]);
+      expect(categories(engine, 1).Artifacts[0]).to.equal(7);
+      expect(categories(engine, 1).QIC[0]).to.equal(0);
+    }
+    expect(JSON.stringify(engine)).to.equal(before);
+  });
+
+  it("keeps base-game QIC rescores and unlinked legacy rewards in QIC", () => {
+    const engine = rescoreGame(false);
+    engine.moveHistory = ["geodens action qic2. fedtile fed4."];
+    engine.advancedLog = [
+      { player: 0, move: 0, changes: { qic2: { vp: 7 } } },
+      { player: 0, changes: { qic2: { vp: 4 } } },
+      { player: 0, move: 20, changes: { qic2: { vp: 8 } } },
+    ];
+    expect(categories(engine).QIC[0]).to.equal(19);
+    expect(categories(engine).Artifacts[0]).to.equal(0);
+  });
+
+  it("keeps direct artifact rewards and unrelated ship QIC points in their existing categories", () => {
+    const engine = rescoreGame();
+    engine.moveHistory = [
+      "geodens examineArtifact. chooseArtifactToken artifact-asteroid.",
+      "geodens spaceshipAction tfmars qic.",
+    ];
+    engine.advancedLog = [
+      { player: 0, move: 0, changes: { [Spaceship.Twilight]: { vp: 7 } } },
+      { player: 0, move: 1, changes: { [Spaceship.TFMars]: { vp: 6 } } },
+    ];
+    expect(categories(engine).QIC[0]).to.equal(6);
+    expect(categories(engine).Artifacts[0]).to.equal(7);
+  });
+
   it("always includes BoardAction.Qic2, even under Lost Fleet (rescoring a Federation tile always tags it that way)", () => {
     const qicBucket = victoryPointSources((tile) => `final${tile}`, Expansion.LostFleet, []).find(
       (s) => s.label === "QIC"

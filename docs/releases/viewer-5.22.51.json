@@ -1,0 +1,70 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "verifiedAt": "2026-12-12T17:54:02.388Z",
+  "description": "Attribute federation-artifact rescore VP to Artifacts rather than QIC, using historical move context without changing scores or saved history. Retain ordinary and Twilight QIC rescores in QIC.",
+  "viewerVersion": "5.22.51",
+  "bundle": "split-0db37bcf938e48584640",
+  "activated": true,
+  "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c7ee5c4f1255cbbc7cea/viewer.umd.js",
+  "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-0db37bcf938e48584640/viewer.umd.js",
+  "fileCount": 36,
+  "entry": {
+    "name": "viewer.umd.js",
+    "bytes": 1184590,
+    "sha256": "0206f63b5788cd89288c841ca077031eb878bab8f089b51256ebb553a6c25172"
+  },
+  "stylesheet": {
+    "name": "viewer.css",
+    "bytes": 333072,
+    "sha256": "7553684595add61f3bd728566a6da0c59c1517f505ecd6e3045c3262f360e1cf"
+  },
+  "alternate": {
+    "viewerVersion": "1.2.48",
+    "bundle": "split-2d87b2b3363cbdaf71d1",
+    "activated": true,
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-70aa0f74ec6b36ce1ed3/old-ui.umd.js",
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-2d87b2b3363cbdaf71d1/old-ui.umd.js",
+    "fileCount": 36,
+    "entry": {
+      "name": "old-ui.umd.js",
+      "bytes": 1179989,
+      "sha256": "05a71a312e0ad2408e14bca6c5e5583114f343251ae6cae3f3bd8b16fa9dcb11"
+    },
+    "stylesheet": {
+      "name": "old-ui.css",
+      "bytes": 333556,
+      "sha256": "abd959cef09c3e7472355222ae742e46264bbea37c699a6911429100176e0dc9"
+    }
+  },
+  "hostedEngine": "Unchanged at 4.17.16; viewer statistics only.",
+  "checks": {
+    "engine": {
+      "passed": 1080,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 104,
+      "passed": 1161
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "locales": "17 catalogs; 12 tests passed",
+    "lint": "Engine and viewer passed; existing engine warnings only",
+    "format": "Prettier and git diff --check passed",
+    "build": "Both viewer packages passed",
+    "browser": "Both viewers passed protocol, undo and history smoke checks. Packaged viewers showed Geodens QIC=4 and Artifacts=4 for the reported saved snapshot, with projected total 89, authoritative VP 22, and logs unchanged.",
+    "uploadedFilesVerified": 72
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-feather-6009",
+    "primary": "Published JS/CSS and faction assets returned 200; statistics showed QIC=4 and Artifacts=4",
+    "alternate": "Published JS/CSS and faction assets returned 200; statistics showed QIC=4 and Artifacts=4",
+    "locales": "Both published French catalogs returned 200",
+    "dependencyLimitation": "Unmodified page loading blocked by cdn.jsdelivr.net DNS failure (also NXDOMAIN via Google DNS). Browser verification supplied installed Vue 2/BootstrapVue production builds only for those external dependencies; viewer JS/CSS and game state loaded from production.",
+    "consoleErrorsWithDependencyWorkaround": 0,
+    "gameplayModified": false
+  }
+}
