@@ -148,6 +148,69 @@ describe("launcher's store-to-emitter bridge", () => {
     container.remove();
   });
 
+  it("ticks a parent-delivered deadline, expires without another message, and cleans up", () => {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    vi.setSystemTime(10000);
+    const container = document.createElement("div");
+    container.id = "launcher-undo-timer";
+    document.body.appendChild(container);
+    const item = launch("#launcher-undo-timer", Vue.extend({ render: (h) => h("div") }));
+    const send = (expiresAt: number) =>
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          source: window.parent,
+          data: { type: "undo:available", available: true, expiresAt },
+        })
+      );
+    try {
+      send(12500);
+      item.emit("undo:available", true);
+      expect(item.store.state.undoState.expiresAt).to.equal(12500);
+      vi.advanceTimersByTime(1020);
+      expect(item.store.state.undoClockNow).to.be.greaterThan(10000);
+      vi.advanceTimersByTime(1500);
+      expect(item.store.state.undoAvailable).to.equal(false);
+      send(20000);
+      item.app.$destroy();
+      const clock = item.store.state.undoClockNow;
+      send(30000);
+      vi.advanceTimersByTime(10000);
+      expect(item.store.state.undoState.expiresAt).to.equal(20000);
+      expect(item.store.state.undoClockNow).to.equal(clock);
+    } finally {
+      item.app.$destroy();
+      container.remove();
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps an in-flight undo locked through deadline refreshes until a host response", async () => {
+    const container = document.createElement("div");
+    container.id = "launcher-undo-refresh";
+    document.body.appendChild(container);
+    const item = launch("#launcher-undo-refresh", Vue.extend({ render: (h) => h("div") }));
+    let requests = 0;
+    item.on("undo", () => requests++);
+    try {
+      item.emit("undo:state", { available: true, expiresAt: Date.now() + 2000 });
+      item.store.dispatch("takeBackMove");
+      item.emit("undo:state", { available: true, expiresAt: Date.now() + 4000 });
+      item.emit("undo:available", true);
+      item.store.dispatch("takeBackMove");
+      expect(requests).to.equal(1);
+      expect(item.store.state.undoRequested).to.equal(true);
+      await item.store.dispatch("externalData", new Engine(["init 2 undo-refresh"]));
+      expect(item.store.state.undoRequested).to.equal(false);
+      item.store.dispatch("takeBackMove");
+      expect(requests).to.equal(2);
+      item.emit("undo:available", false);
+      expect(item.store.state.undoRequested).to.equal(false);
+    } finally {
+      item.app.$destroy();
+      container.remove();
+    }
+  });
+
   it("follows BGS's undo availability and asks BGS to take the last saved move back", () => {
     const container = document.createElement("div");
     container.id = "launcher-undo";
@@ -159,12 +222,22 @@ describe("launcher's store-to-emitter bridge", () => {
     let requests = 0;
     item.on("undo", () => requests++);
     item.store.dispatch("takeBackMove");
+    item.store.dispatch("takeBackMove");
     expect(requests).to.equal(1);
     // Back through the turn being composed stays local.
     item.store.dispatch("undo");
     expect(requests).to.equal(1);
     item.emit("undo:available", false);
     expect(item.store.state.undoAvailable).to.equal(false);
+    item.emit("undo:state", { available: true, expiresAt: Date.now() + 2000 });
+    expect(item.store.state.undoState.expiresAt).to.be.a("number");
+    item.emit("undo:available", true);
+    expect(item.store.state.undoState.expiresAt).to.be.a("number");
+    item.store.dispatch("takeBackMove");
+    expect(requests).to.equal(2);
+    item.emit("undo:state", { available: true, expiresAt: Date.now() - 1 });
+    item.store.dispatch("takeBackMove");
+    expect(requests).to.equal(2);
     item.app.$destroy();
     container.remove();
   });

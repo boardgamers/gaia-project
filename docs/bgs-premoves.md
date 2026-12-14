@@ -14,8 +14,10 @@ while composing another planning line, or reviewing an earlier turn. Cancelling 
 - `isLiveUpdate` marks changes to the queue so BGS saves them without advancing clocks,
   notifications or the public move log. A queue command that executes a turn is a normal save.
 - `timeIncrements` returns monotonic per-seat counters. Each completed manual decision or
-  executed premove earns one increment; automatic charging and queue edits earn none. Undo keeps
-  the counters and clears queues, so replaying the log cannot generate extra increments.
+  executed premove earns one increment; automatic charging and queue edits earn none. Ordinary replay
+  keeps the counters and clears queues, so replaying the log cannot generate extra increments.
+  The separately authorized multiplayer handoff undo restores its exact pre-submission checkpoint
+  instead (including counters); see [multiplayer undo](bgs-multiplayer-undo.md).
 - `stripSecret` includes only the requesting player's plan, including through `logSlice`.
 
 `automation` is optional on old saved games. It is initialized with zero counters so upgrading

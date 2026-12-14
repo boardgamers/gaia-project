@@ -450,6 +450,7 @@ import { ExecuteBack } from "../logic/buttons/types";
 import { parseCommands } from "../logic/recent";
 import { BASE_RESEARCH_BOARD_HEIGHT, isBeforeRound1, researchBoardHeight } from "../logic/utils";
 import { isDesktopViewport, watchDesktopViewport } from "../logic/viewport";
+import { isPlatformUndoActive } from "../platform-undo";
 import type { SealedBidBackend } from "../store";
 import { UiMode } from "../store";
 import AdvancedLog from "./AdvancedLog.vue";
@@ -1260,7 +1261,7 @@ export default class Game extends Vue {
    * replays, planning, BGS analysis or tutorials, nor while a queued plan awaits the server. */
   get takeBackOffered(): boolean {
     return (
-      this.$store.state.undoAvailable &&
+      isPlatformUndoActive(this.$store.state.undoState, this.$store.state.undoClockNow) &&
       this.myLockedSeat !== undefined &&
       !this.replayData &&
       !this.analysisMode &&

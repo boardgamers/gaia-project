@@ -26,6 +26,8 @@ import {
   roundMoves,
   spaceshipActionMoves,
 } from "./logic/recent";
+import type { PlatformUndoState } from "./platform-undo";
+import { EMPTY_PLATFORM_UNDO, isPlatformUndoActive, mergePlatformUndo } from "./platform-undo";
 
 Vue.use(Vuex);
 
@@ -80,9 +82,12 @@ export type State = {
   playerSettings: Record<string, unknown> | null;
   pendingPlan: PremoveCommand | null;
   planError: string | null;
-  /** Hosted mode only (protocol `undo:available`) - BGS lets the only human of a game against bots
-   * take back their last saved move. Game.vue's `takeBackOffered` decides where it is shown. */
+  /** Hosted mode only: untimed solo undo or a time-limited async multiplayer handoff.
+   * Game.vue's `takeBackOffered` decides where it is shown. */
   undoAvailable: boolean;
+  undoState: PlatformUndoState;
+  undoClockNow: number;
+  undoRequested: boolean;
   /** Hosted mode only - seat -> user id, for matching a seat to its presence entry below. Never
    * populated in self-contained hot-seat play (no accounts/seats to map). */
   seatUsers: Record<number, string | null>;
@@ -198,6 +203,9 @@ const gaiaViewer = {
       pendingPlan: null,
       planError: null,
       undoAvailable: false,
+      undoState: EMPTY_PLATFORM_UNDO,
+      undoClockNow: Date.now(),
+      undoRequested: false,
       seatUsers: {},
       seatLastActive: {},
       presence: {},
@@ -349,7 +357,24 @@ const gaiaViewer = {
       state.planError = message;
     },
     undoAvailable(state: State, available: boolean) {
+      state.undoState = mergePlatformUndo(state.undoState, available);
       state.undoAvailable = available;
+      if (!available) state.undoRequested = false;
+    },
+    platformUndo(state: State, update: { available: boolean; expiresAt?: number | null }) {
+      const previous = state.undoState;
+      state.undoState = mergePlatformUndo(previous, update.available, update.expiresAt);
+      state.undoAvailable = update.available;
+      // Deadline refreshes are not acknowledgements: keep an in-flight request locked.
+      if (!update.available) state.undoRequested = false;
+      state.undoClockNow = Date.now();
+    },
+    undoClockTick(state: State) {
+      state.undoClockNow = Date.now();
+      if (!isPlatformUndoActive(state.undoState, state.undoClockNow)) state.undoAvailable = false;
+    },
+    undoRequested(state: State, requested = true) {
+      state.undoRequested = requested;
     },
     seatUsers(state: State, data: Record<number, string | null>) {
       state.seatUsers = data;
@@ -398,7 +423,10 @@ const gaiaViewer = {
     takeBackMove(context: any) {},
     replayInfo(context: any, info: { start: number; end: number; current: number }) {},
     // ^ up - down v
-    externalData(context: any, data: Engine) {},
+    externalData(context: any, data: Engine) {
+      // A host state/log response completes the request; local compose changes do not.
+      context.commit("undoRequested", false);
+    },
     replayStart(context: any) {},
     replayTo(context: any, to: number) {},
     replayEnd(context: any, data: Engine) {},

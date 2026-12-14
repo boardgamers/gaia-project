@@ -14,6 +14,7 @@ import { mountGameChat } from "./game-chat";
 import { createBoardThumbnail, installPlayerCards } from "./host-presentation";
 import { mountLocalization } from "./localization";
 import { installBoardTouch } from "./logic/board-touch";
+import { isPlatformUndoActive, listenPlatformUndoMessages, nextCountdownTickMs } from "./platform-undo";
 import { installActionSounds } from "./sounds";
 import { makeStore } from "./store";
 
@@ -62,6 +63,25 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
   const store = makeStore();
   store.commit("hosted", true);
   let planTimer: ReturnType<typeof setTimeout>;
+  let undoTimer: ReturnType<typeof setTimeout> | undefined;
+  const scheduleUndoTick = () => {
+    if (undoTimer) clearTimeout(undoTimer);
+    const deadline = store.state.undoState.expiresAt;
+    if (!store.state.undoState.available || deadline === null) return;
+    const delay = nextCountdownTickMs(deadline);
+    if (delay === null) {
+      store.commit("undoClockTick");
+      return;
+    }
+    undoTimer = setTimeout(() => {
+      store.commit("undoClockTick");
+      scheduleUndoTick();
+    }, delay);
+  };
+  const updateUndo = (available: boolean, expiresAt?: number | null) => {
+    store.commit("platformUndo", { available, expiresAt });
+    scheduleUndoTick();
+  };
 
   const app = new Vue({
     store,
@@ -136,7 +156,7 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
       store.commit("avatars", data);
     },
     onUndoAvailable(available) {
-      store.commit("undoAvailable", available);
+      updateUndo(available);
     },
     onTheme({ dark }) {
       document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -175,6 +195,14 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
   for (const event of Object.keys(uplinkSchemas) as EventName[]) {
     viewer.emitter.on(event, (payload) => item.emit(event, payload));
   }
+  // Protocol 0.11 only exposes the boolean callback. Newer hosts also send a deadline
+  // as undo:state; embedded hosts can deliver it directly via postMessage.
+  item.on("undo:state", (state) => {
+    if (state && typeof state.available === "boolean") {
+      updateUndo(state.available, state.expiresAt);
+    }
+  });
+  const removeUndoMessages = listenPlatformUndoMessages(window, updateUndo);
   for (const event of ["seatUsers", "seatLastActive", "presence"]) {
     item.on(event, (data) => store.commit(event, data));
   }
@@ -186,6 +214,9 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
     removeCards();
     thumbnail.destroy();
     removeChat();
+    removeUndoMessages();
+    if (undoTimer) clearTimeout(undoTimer);
+    clearTimeout(planTimer);
     viewer.destroy();
     item.removeAllListeners();
   });
@@ -229,7 +260,10 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
     }
 
     if (type === "takeBackMove") {
-      // BGS replays the game to before the player's last saved move and sends that state back.
+      // Check the real clock as well as the reactive clock: a click at the expiry boundary
+      // must not send a stale request. Lock synchronously against rapid duplicate clicks.
+      if (!isPlatformUndoActive(store.state.undoState) || store.state.undoRequested) return;
+      store.commit("undoRequested");
       viewer.undo();
       return;
     }

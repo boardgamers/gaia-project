@@ -55,7 +55,10 @@ nevlas booster booster7
 terrans booster booster3
 `);
 const json = (value) => JSON.parse(JSON.stringify(value));
-const later = json(wrapper.move(wrapper.move(json(new Engine(setup)), "terrans up nav.", 0), "nevlas up nav.", 1));
+const beforeHandoff = json(new Engine(setup));
+const handoff = json(wrapper.move(json(beforeHandoff), "terrans up nav.", 0));
+assert.equal(wrapper.canUndoMove(beforeHandoff, handoff, 0), true, "real async handoff is eligible");
+const later = json(wrapper.move(json(handoff), "nevlas up nav.", 1));
 // What BGS sends after `undo`: the game replayed to before the player's last saved move.
 const earlier = json(await wrapper.replay(json(later), { to: setup.length }));
 
@@ -88,6 +91,8 @@ try {
       assert.equal(await control.getAttribute("title"), "Undo my move");
       await control.click();
       assert.equal(await page.evaluate(() => undoRequests), 1, "a click asks BGS to undo");
+      await page.evaluate(() => host.store.dispatch("takeBackMove"));
+      assert.equal(await page.evaluate(() => undoRequests), 1, "duplicate clicks cannot send another undo");
 
       await page.evaluate(() => host.emit("replay:start"));
       await page.waitForFunction(() => !document.querySelector("[data-undo-move]"));
@@ -112,7 +117,55 @@ try {
       );
       await page.evaluate(() => host.emit("undo:available", false));
       await page.waitForFunction(() => !document.querySelector("[data-undo-move]"));
-      assert.equal(await page.evaluate(() => undoRequests), 1);
+      // Protocol boolean and host deadline may arrive in either order; both viewers show
+      // the live remaining time (including the compact mobile button) and hide on expiry.
+      await page.evaluate(() => {
+        host.emit("undo:available", true);
+        window.postMessage({ type: "undo:available", available: true, expiresAt: Date.now() + 2600 }, "*");
+      });
+      await page.waitForFunction(() => /\(\d+s left\)/.test(document.querySelector("[data-undo-move]")?.title || ""));
+      const firstSeconds = Number((await visible.first().getAttribute("title")).match(/\((\d+)s left\)/)[1]);
+      await page.waitForFunction(
+        (seconds) => Number(document.querySelector("[data-undo-move]")?.title.match(/\((\d+)s left\)/)?.[1]) < seconds,
+        firstSeconds
+      );
+      await page.waitForFunction(() => !document.querySelector("[data-undo-move]"), { timeout: 5000 });
+      await page.evaluate(() => host.store.dispatch("takeBackMove"));
+      assert.equal(await page.evaluate(() => undoRequests), 1, "expired undo cannot be sent");
+      // Deadline-first delivery followed by the legacy boolean must retain the timer.
+      // This is a genuine saved handoff: seat 0 is now waiting for seat 1.
+      await page.evaluate(
+        (state) => {
+          host.emit("state", state);
+          host.emit("undo:state", { available: true, expiresAt: Date.now() + 42000 });
+          host.emit("undo:available", true);
+        },
+        wrapper.stripSecret(handoff, 0)
+      );
+      await visible.first().waitFor();
+      assert.match(await visible.first().getAttribute("title"), /\(\d+s left\)/);
+      if (ui === "normal" && width === 1400 && process.env.UNDO_SCREENSHOT) {
+        await page.screenshot({ path: process.env.UNDO_SCREENSHOT });
+      }
+      await visible.first().click();
+      await page.evaluate(() => host.store.dispatch("takeBackMove"));
+      assert.equal(await page.evaluate(() => undoRequests), 2, "timed undo sends exactly one request");
+      await page.evaluate(() => {
+        host.emit("undo:state", { available: true, expiresAt: Date.now() + 60000 });
+        host.store.dispatch("takeBackMove");
+      });
+      assert.equal(await page.evaluate(() => undoRequests), 2, "deadline refresh does not unlock a pending request");
+      assert.equal(await visible.first().isDisabled(), true, "disable while the request is pending");
+      const restoredHandoff = await wrapper.replay(json(handoff), { to: setup.length });
+      await page.evaluate((state) => host.emit("state", state), wrapper.stripSecret(restoredHandoff, 0));
+      await page.waitForFunction((moves) => host.store.state.data.moveHistory.length === moves, setup.length);
+      // An untimed solo offer still has no countdown.
+      await page.evaluate(() => host.emit("undo:available", false));
+      await page.evaluate(() => host.emit("undo:available", true));
+      await visible.first().waitFor();
+      assert.equal(await visible.first().getAttribute("title"), "Annuler mon coup");
+      await page.evaluate(() => host.emit("undo:available", false));
+      await page.waitForFunction(() => !document.querySelector("[data-undo-move]"));
       assert.deepEqual(errors, [], "no browser errors");
       await page.close();
       console.log(`gaia-project ${ui} ${width}px: undo smoke passed`);

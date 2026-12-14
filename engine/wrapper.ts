@@ -3,6 +3,7 @@ import { set } from "lodash";
 import { refreshSilentBidCommands } from "./src/available/setup";
 import Engine, { EngineOptions } from "./src/engine";
 import { Command, Phase, Round } from "./src/enums";
+import { canUndoHandoff, recordUndoCheckpoint, restoreUndoCheckpoint, undoPosition } from "./src/multiplayer-undo";
 import { chargeDecisionSeats, chargeFor, hasConcurrentCharges, waitingForCharges } from "./src/pending-charges";
 import {
   defaultAutoCharge,
@@ -71,6 +72,8 @@ export function setPlayerSettings(
     itarsAutoChargeToArea3?: boolean;
   }
 ) {
+  // Keep the checkpoint as a stale-grant guard: BGS settings updates do not clear pendingUndo.
+  // Its fingerprint will reject replay rather than falling back to destructive ordinary replay.
   if ("autoCharge" in settings) {
     set(
       engine.players[player],
@@ -141,14 +144,22 @@ export function move(engine: Engine, move: string | PremoveCommand, player: numb
     }
   }
 
+  if (typeof move === "string") assertOwnMove(engine, move, player);
+  const undoBefore =
+    typeof move === "string" &&
+    !engine.automa &&
+    ![Phase.SetupSilentBid, Phase.SetupPreferenceBid].includes(engine.phase)
+      ? (undoPosition(engine) as Engine)
+      : undefined;
   automation(engine).liveUpdate = false;
   if (typeof move !== "string") {
     assert(move?.type === "premoves", "Unknown move");
     setPremoves(engine, move, player);
+    // Queue-only submissions also invalidate the previous handoff.
+    delete (engine as any).undoCheckpoint;
     automove(engine);
     return engine;
   }
-  assertOwnMove(engine, move, player);
   const revision = canReviseSealedBid(engine, move, player);
 
   const round = engine.round;
@@ -156,10 +167,11 @@ export function move(engine: Engine, move: string | PremoveCommand, player: numb
   const charge = hasConcurrentCharges(engine) && [Command.ChargePower, Command.Decline].includes(command as Command);
   const waiting = hasConcurrentCharges(engine) && command === Command.WaitForCharges;
   const phase = charge ? Phase.RoundLeech : engine.phase;
-  const backup = JSON.stringify(engine);
+  const backup = JSON.stringify(undoPosition(engine));
   const submittedAt = engine.moveHistory.length;
 
   engine.move(move);
+  delete (engine as any).undoCheckpoint;
 
   if (!engine.newTurn) {
     // Try to complete the move for the player, e.g. if the player does not have auto brainstone
@@ -184,6 +196,7 @@ export function move(engine: Engine, move: string | PremoveCommand, player: numb
     // requests from moving the checkpoint; include this move and all ensuing automatic moves.
     (automation(engine).lastSubmittedMove ??= {})[player] = submittedAt;
     automove(engine);
+    if (undoBefore) recordUndoCheckpoint(undoBefore, engine, player, currentPlayer);
   }
 
   return engine;
@@ -275,7 +288,14 @@ export function factions(engine: Engine) {
   return engine.players.filter((pl) => !pl.isAutoma).map((pl) => pl.faction);
 }
 
+/** BGS async handoff eligibility. This is deliberately separate from untimed solo take-back. */
+export function canUndoMove(before: Engine, after: Engine, player: number): boolean {
+  return canUndoHandoff(before, after, player, currentPlayer);
+}
+
 export async function replay(engine: Engine, { to = Infinity } = { to: Infinity }): Promise<Engine> {
+  const checkpoint = restoreUndoCheckpoint(engine, to);
+  if (checkpoint) return checkpoint;
   if (!(engine instanceof Engine)) {
     engine = Engine.fromData(engine);
   }
@@ -321,6 +341,7 @@ export function moveAI(engine: Engine, player: number) {
   automation(engine).liveUpdate = false;
 
   if (engine.moveAI(player)) {
+    delete (engine as any).undoCheckpoint;
     creditDecision(engine, player, phase);
     afterMove(engine, round);
     engine.generateAvailableCommandsIfNeeded();
@@ -336,6 +357,7 @@ export async function dropPlayer(engine: Engine, player: number) {
   engine = engine instanceof Engine ? engine : Engine.fromData(engine);
   automation(engine).liveUpdate = false;
 
+  delete (engine as any).undoCheckpoint;
   engine.players[player].dropped = true;
 
   if (engine.round <= 0) {
@@ -422,6 +444,8 @@ export function stripSecret(engine: Engine, player?: number): Engine {
   // Plain-JSON copy: this runs on both live Engine instances and the saved plain data, and the
   // platform JSON-serializes whatever we return anyway.
   const data = JSON.parse(JSON.stringify(engine)) as Engine;
+  delete (data as any).undoCheckpoint;
+  (data as any).undoStripped = true;
   refreshSilentBidCommands(data);
   delete data.options.automaSeed;
   if (data.automa) delete data.automa.deck;
