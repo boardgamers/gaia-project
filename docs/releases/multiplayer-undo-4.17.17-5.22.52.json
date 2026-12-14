@@ -1,0 +1,154 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "verifiedAt": "2026-12-14T04:09:46.856Z",
+  "sourceCommit": "fb0418f70b013f8c75f8424ee9ca82e4a72ab49e",
+  "description": "Safe asynchronous multiplayer handoff undo with exact private rollback checkpoints, hidden-information and dropped-roster guards, and timed take-back controls with persistent in-flight request locking in both viewers.",
+  "versions": {
+    "engine": "4.17.17",
+    "viewer": "5.22.52",
+    "alternate": "1.2.49"
+  },
+  "engine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.17",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/672e6783385189f9/gaia-project-engine-4.17.17.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "previousEngine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.16",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/53323fc42b71bf5d/gaia-project-engine-4.17.16.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "tarball": {
+    "filename": "gaia-project-engine-4.17.17.tgz",
+    "bytes": 929090,
+    "sha256": "672e6783385189f9a0d113ef6de089a678a0ba6584e29ad2e0a017128e264364"
+  },
+  "publicPackageHashVerified": true,
+  "unrelatedMetadataPreserved": true,
+  "engineActivation": {
+    "status": "live-capability-verified",
+    "meta": {
+      "bots": true,
+      "replay": true,
+      "multiplayerUndo": true
+    },
+    "publicUrl": "https://boardgamers.space/api/boardgame/gaia-project/info/3",
+    "adminAndPublicLatestVerified": true,
+    "gameplayModified": false
+  },
+  "bundles": [
+    {
+      "viewer": "primary",
+      "version": "5.22.52",
+      "bundle": "split-624579f9d697b61fc05f",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-0db37bcf938e48584640/viewer.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-624579f9d697b61fc05f/viewer.umd.js",
+      "fileCount": 36,
+      "entry": {
+        "name": "viewer.umd.js",
+        "bytes": 1186967,
+        "sha256": "00409e38e2055b74fdfd2666d7fadd22515fc47801be8ca888ba9816c9f1a16f"
+      },
+      "stylesheet": {
+        "name": "viewer.css",
+        "bytes": 333203,
+        "sha256": "7228106cb18b2f857247bf4f9b88955c9ae0b0ee571b8269052500b965b1e5e7"
+      }
+    },
+    {
+      "viewer": "alternate",
+      "version": "1.2.49",
+      "bundle": "split-5a610fdbcaeac23485d2",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-2d87b2b3363cbdaf71d1/old-ui.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-5a610fdbcaeac23485d2/old-ui.umd.js",
+      "fileCount": 36,
+      "entry": {
+        "name": "old-ui.umd.js",
+        "bytes": 1182362,
+        "sha256": "4b5ce130d746c32d65a1639b319ff3fcb51c69dba65ebae1087f1b60b34764e4"
+      },
+      "stylesheet": {
+        "name": "old-ui.css",
+        "bytes": 333687,
+        "sha256": "ec05f176e8c3a7be879c2c36c1da323eaee4b971959a323429018e2dcd15f7c2"
+      }
+    }
+  ],
+  "checks": {
+    "engine": {
+      "passed": 1098,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 105,
+      "passed": 1167,
+      "heapMiB": 12288,
+      "testTimeoutMs": 60000
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 45
+    },
+    "builds": "Engine and both viewer packages passed",
+    "lint": "Engine and viewer passed; engine warnings only",
+    "format": "Full-repository Prettier and git diff --check passed",
+    "locales": "17 catalogs; 12 localization tests passed",
+    "browser": "Both viewers passed protocol/chat, undo and history smoke tests at mobile/desktop widths. Timed undo covered a real eligible handoff, replay, expiry, duplicate clicks, deadline refresh while pending, and untimed solo compatibility.",
+    "uploadedFilesVerified": 72,
+    "githubActions": [
+      {
+        "name": "Engine - Test",
+        "conclusion": "success",
+        "url": "https://github.com/boardgamers/gaia-project/actions/runs/49209606652"
+      },
+      {
+        "name": "Viewer - Test",
+        "conclusion": "success",
+        "url": "https://github.com/boardgamers/gaia-project/actions/runs/49209606752"
+      },
+      {
+        "name": "All",
+        "conclusion": "success",
+        "url": "https://github.com/boardgamers/gaia-project/actions/runs/49209606804"
+      }
+    ]
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-feather-6009",
+    "anonymousSpectator": true,
+    "externalDependencies": "Unmodified CDN Vue 2 and BootstrapVue",
+    "checks": [
+      {
+        "viewer": "primary",
+        "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-624579f9d697b61fc05f/viewer.umd.js",
+        "localeUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-624579f9d697b61fc05f/fr.json",
+        "consoleErrors": 0,
+        "failedRequests": 0,
+        "gameplayModified": false
+      },
+      {
+        "viewer": "alternate",
+        "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-5a610fdbcaeac23485d2/old-ui.umd.js",
+        "localeUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-5a610fdbcaeac23485d2/fr.json",
+        "consoleErrors": 0,
+        "failedRequests": 0,
+        "gameplayModified": false
+      }
+    ]
+  },
+  "publicationNotes": "Alternate asset upload encountered transient storage timeouts. Per-file retries retained the same immutable bundle and SHA-256 verification; activation occurred only after all 36 files verified.",
+  "delivery": {
+    "releaseBranch": "master",
+    "remotes": ["origin", "coyogit"],
+    "forcePush": false
+  }
+}
