@@ -1,7 +1,7 @@
 {
   "game": "gaia-project",
   "gameinfoVersion": 3,
-  "status": "prepared-awaiting-independent-review-and-publication-approval",
+  "status": "published-and-verified",
   "description": "Bal T'aks pass automatically converts every available Gaiaformer to Q.I.C. as an explicit free action before pass, in both viewer skins. The historical engine pass transition and saved replays are unchanged. Existing non-Bal T'aks pass warnings still apply.",
   "versions": {
     "engine": "4.17.17 (unchanged)",
@@ -24,8 +24,15 @@
       "stylesheet": {
         "name": "viewer.css",
         "bytes": 333203,
-        "sha256": "7228106cb18b2f857247bf4f9b88955c9ae0b0ee571b8269052500b965b1e5e7"
-      }
+        "sha256": "7228106cb18b2f857247bf4f9b88955c9ae0b0ee571b8269052500b965b1e5e7",
+        "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-50f3a9a81323da8a1676/viewer.css"
+      },
+      "version": "5.22.53",
+      "bundle": "split-50f3a9a81323da8a1676",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-624579f9d697b61fc05f/viewer.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-50f3a9a81323da8a1676/viewer.umd.js",
+      "uploadedFilesVerified": 36
     },
     {
       "viewer": "alternate",
@@ -39,8 +46,15 @@
       "stylesheet": {
         "name": "old-ui.css",
         "bytes": 333687,
-        "sha256": "ec05f176e8c3a7be879c2c36c1da323eaee4b971959a323429018e2dcd15f7c2"
-      }
+        "sha256": "ec05f176e8c3a7be879c2c36c1da323eaee4b971959a323429018e2dcd15f7c2",
+        "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-db0bd6d31cb969296b81/old-ui.css"
+      },
+      "version": "1.2.50",
+      "bundle": "split-db0bd6d31cb969296b81",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-5a610fdbcaeac23485d2/old-ui.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-db0bd6d31cb969296b81/old-ui.umd.js",
+      "uploadedFilesVerified": 36
     }
   ],
   "verification": {
@@ -54,7 +68,25 @@
     "browserScreenshots": [
       "/tmp/moon-e1fddad5-baltaks-before-pass.png",
       "/tmp/moon-e1fddad5-baltaks-after-pass-log.png"
-    ]
+    ],
+    "uploadedFilesVerified": 72,
+    "hosted": "Cold-loaded public production game page as anonymous spectator in Chromium with both primary and alternate viewers; published JS, CSS and faction JPG assets returned HTTP 200, game state/board/history rendered in both, no page errors or failed requests. Both viewer metadata and all 72 published asset SHA-256 hashes independently reverified against local files. No gameplay mutations."
   },
-  "publication": "NOT uploaded, activated, pushed or published; awaiting parent authorization. Upload both complete bundle directories without source maps, verify files, and only then activate. Preserve live engine metadata."
+  "publication": {
+    "status": "activated",
+    "viewerMetadataPreserved": true,
+    "unrelatedGameinfoAndEngineMetadataPreserved": true,
+    "enginePublished": false,
+    "adminAndPublicGameinfoVerified": true,
+    "uploadedFilesVerified": 72,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    },
+    "hostedGameUrl": "https://boardgamers.space/game/Abstract-feather-6009",
+    "gameplayModified": false
+  },
+  "verifiedAt": "2026-12-15T17:20:20.833Z",
+  "sourceCommit": "94e194f03c5950e4f8f272ef294b7b61c1baf9d6"
 }
