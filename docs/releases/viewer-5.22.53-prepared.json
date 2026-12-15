@@ -1,0 +1,60 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "prepared-awaiting-independent-review-and-publication-approval",
+  "description": "Bal T'aks pass automatically converts every available Gaiaformer to Q.I.C. as an explicit free action before pass, in both viewer skins. The historical engine pass transition and saved replays are unchanged. Existing non-Bal T'aks pass warnings still apply.",
+  "versions": {
+    "engine": "4.17.17 (unchanged)",
+    "viewer": "5.22.53",
+    "alternate": "1.2.50"
+  },
+  "dependencyLockfile": "Unchanged: pnpm-lock.yaml uses workspace link:../engine and link:../viewer, with no package-version entries for these local importers.",
+  "publishedEngineArtifact": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/672e6783385189f9/gaia-project-engine-4.17.17.tgz",
+  "publishedEngineFormerBoosterFixVerified": "dist/src/player.js includes gaiaformersUsedForOther in GaiaFormer condition and resets it at Gaia phase end",
+  "localBundles": [
+    {
+      "viewer": "primary",
+      "directory": "viewer/dist/package",
+      "uploadableFileCount": 36,
+      "entry": {
+        "name": "viewer.umd.js",
+        "bytes": 1187015,
+        "sha256": "2820263d5e87e17eec7ba027036a5ae54e566ca06e4ba4b0e2bd3242709d3835"
+      },
+      "stylesheet": {
+        "name": "viewer.css",
+        "bytes": 333203,
+        "sha256": "7228106cb18b2f857247bf4f9b88955c9ae0b0ee571b8269052500b965b1e5e7"
+      }
+    },
+    {
+      "viewer": "alternate",
+      "directory": "old-ui/dist/package",
+      "uploadableFileCount": 36,
+      "entry": {
+        "name": "old-ui.umd.js",
+        "bytes": 1182410,
+        "sha256": "e935e7a137fd589cad835ac58dcc0b1621b0f6615b46a91721866d9f4c71b883"
+      },
+      "stylesheet": {
+        "name": "old-ui.css",
+        "bytes": 333687,
+        "sha256": "ec05f176e8c3a7be879c2c36c1da323eaee4b971959a323429018e2dcd15f7c2"
+      }
+    }
+  ],
+  "verification": {
+    "engineTests": "1098 passing, 4 pending",
+    "viewerTests": "106 files, 1175 passing",
+    "alternateTests": "3 files, 46 passing",
+    "locales": "17 catalogs verified; 12 localization tests passed; no new translation strings",
+    "lintAndFormatting": "Viewer lint passed; engine lint 0 errors/248 pre-existing warnings; Prettier and git diff --check passed",
+    "browser": "Local packaged viewer in Playwright: selected Pass, unrelated special-action warning appeared, selected booster3, confirmed. The actual history shows baltaks spend 2gf for 2q. pass booster3, with no game error; Gaiaformers returned after the Gaia phase. External DiceBear avatar URLs returned 410; they do not affect gameplay.",
+    "browserSmoke": "Both viewers passed protocol/chat, undo and history smoke at desktop/mobile sizes, including Lost Fleet, dark mode and French.",
+    "browserScreenshots": [
+      "/tmp/moon-e1fddad5-baltaks-before-pass.png",
+      "/tmp/moon-e1fddad5-baltaks-after-pass-log.png"
+    ]
+  },
+  "publication": "NOT uploaded, activated, pushed or published; awaiting parent authorization. Upload both complete bundle directories without source maps, verify files, and only then activate. Preserve live engine metadata."
+}

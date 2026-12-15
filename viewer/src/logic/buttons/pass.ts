@@ -15,6 +15,7 @@ import { boosterData } from "../../data/boosters";
 import { translateResources } from "../../data/resources";
 import { WarningKey } from "../../data/warnings";
 import { parseAutoChargeMaxPassedRoundLeech, parseAutoChargePreference } from "../auto-decide";
+import { passWithBalTaksConversion } from "../pass-conversion";
 import type { CommandController } from "./types";
 import { autoClickButton, confirmationButton, symbolButton, textButton } from "./utils";
 import { chargeIncomeWarning, passWarningButton, rewardWarnings } from "./warnings";
@@ -111,11 +112,6 @@ function passWarning(engine: Engine, player: Player, controller: CommandControll
           });
         }
         break;
-      case Faction.BalTaks:
-        if (player.data.hasResource(new Reward(1, Resource.GaiaFormer))) {
-          warnings.push({ disableKey: WarningKey.actionNotUsed, message: "Gaiaformers are not yet converted." });
-        }
-        break;
     }
   }
 
@@ -171,7 +167,7 @@ export function passButton(
     return textButton({
       label: "Pass",
       shortcuts: ["p"],
-      command: Command.Pass,
+      command: passWithBalTaksConversion(player, Command.Pass),
       buttons: confirmationButton("Confirm Pass"),
       warning,
     });
@@ -181,7 +177,7 @@ export function passButton(
     label: command.name === Command.Pass ? "Pass" : "Pick booster",
     mobileIcon: command.name === Command.ChooseRoundBooster ? "booster" : undefined,
     shortcuts: ["p"],
-    command: command.name,
+    command: command.name === Command.Pass ? passWithBalTaksConversion(player, command.name) : command.name,
     buttons: command.data.boosters.map((booster) => {
       const label = boosterData[booster].name;
       return symbolButton({

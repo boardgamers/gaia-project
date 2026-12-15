@@ -41,6 +41,40 @@ describe("old UI on the current engine", () => {
     vi.unstubAllGlobals();
     delete HTMLElement.prototype.checkVisibility;
   });
+  it("uses the shared pass composition in the alternate viewer", async () => {
+    const engine = new Engine(
+      Engine.parseMoves(`init 2 randomSeed
+p1 faction terrans
+p2 faction baltaks
+p1 build m -4x2
+p2 build m -4x0
+p2 build m -1x-3
+p1 build m -1x2
+p2 booster booster4
+p1 booster booster3
+p1 pass booster5`)
+    );
+    engine.players[1].data.gaiaformers = 2;
+    engine.generateAvailableCommandsIfNeeded();
+    const host = document.createElement("div");
+    host.id = "old-pass-test";
+    document.body.append(host);
+    const viewer = launch("#old-pass-test");
+    try {
+      viewer.emit("player", { index: 1 });
+      viewer.emit("state", JSON.parse(JSON.stringify(engine)));
+      await vi.waitFor(() => {
+        const commands = (viewer.app.$el.querySelector("#move") as any)?.__vue__;
+        expect(commands?.buttons?.find((button: any) => button.label === "Pass")?.command).toBe(
+          "spend 2gf for 2q. pass"
+        );
+      });
+    } finally {
+      viewer.app.$destroy();
+      document.body.replaceChildren();
+    }
+  });
+
   it.each([true, false])("labels the faction buttons only when banning (ban=%s)", async (ban) => {
     const engine = new Engine(["init 3 ban-label"], ban ? { auction: AuctionVariant.Silent } : {});
     engine.generateAvailableCommandsIfNeeded();
