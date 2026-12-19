@@ -1,0 +1,65 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "engineVersion": "4.17.18",
+  "description": "Geodens gain 3 knowledge when claiming their first asteroid/protoplanet artifact with a PI. Planet artifacts prevent duplicate knowledge on later real mines and suppress the obsolete pre-PI build warning.",
+  "sourceCommit": "d2878ee358caf76e2b95c32a73da5ed08e4c16f5",
+  "verifiedAt": "2026-12-19T19:50:20.026409+00:00",
+  "engine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.18",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/f6ff5f418ca548a1/gaia-project-engine-4.17.18.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "previousEngine": {
+    "package": {
+      "name": "@gaia-project/engine",
+      "version": "4.17.17",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/engine/672e6783385189f9/gaia-project-engine-4.17.17.tgz"
+    },
+    "entryPoint": "dist/wrapper.js"
+  },
+  "tarball": {
+    "filename": "gaia-project-engine-4.17.18.tgz",
+    "sha256": "f6ff5f418ca548a189e3c89dc957ca06a6bb3ae44505f548268eae37d1e7afa6",
+    "bytes": 930235
+  },
+  "publicPackageHashVerified": true,
+  "adminAndPublicLatestVerified": true,
+  "viewerUnchanged": true,
+  "unrelatedMetadataPreserved": true,
+  "checks": {
+    "engine": {
+      "passed": 1114,
+      "pending": 4
+    },
+    "viewer": {
+      "files": 106,
+      "passed": 1175,
+      "heapMiB": 12288,
+      "testTimeoutMs": 60000
+    },
+    "alternate": {
+      "files": 3,
+      "passed": 46
+    },
+    "builds": "Engine and both viewer packages passed",
+    "lint": "Engine: 0 errors (248 warnings); viewer passed",
+    "format": "Full-repository Prettier and git diff --check passed",
+    "frozenInstall": "Passed; lockfile unchanged",
+    "regressions": "16 new cases: both artifacts, PI present/absent, existing physical/artifact colony, other faction, later real mine after save/load, pre-PI build warnings. New regressions failed before the fix.",
+    "browser": "Both viewers passed protocol/chat, undo and history smoke tests at mobile/desktop widths; protocol also covered base and Lost Fleet."
+  },
+  "productionBrowser": {
+    "url": "https://boardgamers.space/game/Abstract-feather-6009",
+    "anonymousSpectator": true,
+    "checks": "Reloaded after upload; the Lost Fleet board, all four player boards and recent history rendered with the unchanged viewer and external CDN Vue 2/BootstrapVue. No browser console errors.",
+    "gameplayModified": false
+  },
+  "verificationLimits": {
+    "engineActivation": "Requested version and hosted tarball verified. No public/admin API exposes the serving nodes active-engine manifest, so runtime activation is not independently verified. Existing v3 games pick up the patch after each game-server completes its periodic installation.",
+    "existingClaims": "No production game state was modified; previously missed knowledge is not retroactively credited by this patch."
+  }
+}
