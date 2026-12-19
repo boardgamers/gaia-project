@@ -496,6 +496,8 @@ yellow = Credit action.** Source for C1–C4 effects/costs below: owner board-re
     gain 7 VP; the artifact ALSO counts as if you're building a mine and colonizing an asteroid (or
     protoplanet) for that mine — not allocated to a sector (no new-sector credit, no 6 VP protoplanet
     bonus), no mine physically placed. Source: RULEBOOK-TEXT Appendix VII (verbatim, shared template). CONFIRMED.
+    This triggers Geodens' +3 knowledge if their PI is already built and the planet type is new;
+    acquiring the artifact also prevents a later real mine on that type from triggering the bonus again.
   - **Research/Knowledge-themed (per-level):** immediately and only once gain 3 VP per level reached in
     the matching Research Area (rulebook's own worked example: Level 5 → 15 VP). Source: RULEBOOK-TEXT
     Appendix VII. CONFIRMED. ⚠️ Owner's review comment for this row was cut off mid-sentence ("T") —

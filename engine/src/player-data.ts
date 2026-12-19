@@ -801,6 +801,10 @@ export default class PlayerData extends EventEmitter {
   }
 
   isNewPlanetType(hex: GaiaHex): boolean {
+    // Planet artifacts already colonize their type, even though no hex is occupied.
+    if (this.artifactPlanetTypes.includes(hex.data.planet)) {
+      return false;
+    }
     for (const hex2 of this.occupied) {
       if (hex !== hex2 && hex2.data.planet === hex.data.planet) {
         return false;

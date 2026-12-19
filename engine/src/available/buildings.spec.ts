@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { expect } from "chai";
 import Engine from "../engine";
-import { Building, Command, Faction, Player as PlayerEnum } from "../enums";
+import { Building, Command, Faction, Planet, Player as PlayerEnum } from "../enums";
 import { GaiaHex } from "../gaia-hex";
 import { moveLostPlanet } from "../move/buildings";
-import { possibleSpaceLostPlanet, possibleSpaceStations } from "./buildings";
+import { BuildWarning } from "../player";
+import { possibleBuildings, possibleSpaceLostPlanet, possibleSpaceStations } from "./buildings";
 
 function createLostFleetPlacementEngine(faction: Faction) {
   const engine = new Engine([`init 2 lost-fleet-ship-hex-placements-${faction}`], { lostFleet: true });
@@ -41,6 +42,30 @@ function occupyStartingHex(engine: Engine, player: PlayerEnum): GaiaHex {
 function shipHexes(engine: Engine): GaiaHex[] {
   return [...engine.map.grid.values()].filter((hex) => hex.hasSpaceship());
 }
+
+describe("Geodens planet-artifact build warnings", () => {
+  for (const planet of [Planet.Asteroid, Planet.Protoplanet]) {
+    it(`${planet}: does not warn about missing PI knowledge for a type already held via an artifact`, () => {
+      const engine = createLostFleetPlacementEngine(Faction.Geodens);
+      const player = engine.player(PlayerEnum.Player1);
+      player.data.ores = 20;
+      player.data.gaiaformers = 1;
+      const hex = [...engine.map.grid.values()].find((hex) => hex.data.planet === planet && !hex.occupied());
+      expect(hex).to.exist;
+      const mineOffer = () =>
+        possibleBuildings(engine, PlayerEnum.Player1)[0].data.buildings.find(
+          (offer) => offer.building === Building.Mine && offer.coordinates === hex.toString()
+        );
+      expect(mineOffer()).to.exist;
+      expect(mineOffer().warnings).to.include(BuildWarning.geodensBuildWithoutPi);
+
+      player.data.artifactPlanetTypes.push(planet);
+
+      expect(mineOffer()).to.exist;
+      expect(mineOffer().warnings).to.not.include(BuildWarning.geodensBuildWithoutPi);
+    });
+  }
+});
 
 describe("Lost Fleet ship hex placement guards", () => {
   it("does not offer spaceship hexes for Ivits space stations", () => {

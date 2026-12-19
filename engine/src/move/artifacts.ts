@@ -4,6 +4,7 @@ import {
   ArtifactToken,
   Command,
   Condition,
+  Faction,
   Planet,
   Player as PlayerEnum,
   ResearchField,
@@ -104,5 +105,9 @@ function applyArtifactPlanetType(pl: Player, planet: Planet) {
 
   if (!alreadyColonized) {
     pl.receiveTriggerIncome(Condition.NewPlanetType);
+    // Artifacts colonize this type without a hex, so the normal build-mine faction hook is not run.
+    if (pl.faction === Faction.Geodens && pl.data.hasPlanetaryInstitute()) {
+      pl.gainRewards([new Reward(3, Resource.Knowledge)], Faction.Geodens);
+    }
   }
 }

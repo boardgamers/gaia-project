@@ -339,6 +339,69 @@ describe("Artifact token effects (RULES_CLARIFICATIONS.md §G6)", () => {
   });
 
   for (const token of [ArtifactToken.Asteroid, ArtifactToken.Protoplanet]) {
+    const planet = token === ArtifactToken.Asteroid ? Planet.Asteroid : Planet.Protoplanet;
+
+    for (const hasPi of [false, true]) {
+      for (const existingColony of ["none", "mine", "artifact"]) {
+        it(`${token}: Geodens ${hasPi ? "with" : "without"} PI and ${existingColony} colony only gain knowledge for a new type with PI`, () => {
+          const engine = createLostFleetRoundMoveEngine(2, [Faction.Geodens, Faction.Terrans]);
+          const player = engine.player(PlayerEnum.Player1);
+          player.data.buildings[Building.PlanetaryInstitute] = hasPi ? 1 : 0;
+          const hex = [...engine.map.grid.values()].find((hex) => hex.data.planet === planet);
+          expect(hex, `map must contain a ${planet}`).to.exist;
+          if (existingColony === "mine") {
+            player.build(Building.Mine, hex, [], engine.map);
+          } else if (existingColony === "artifact") {
+            player.data.artifactPlanetTypes.push(planet);
+          }
+          engine.tiles.artifacts = [token];
+          const beforeKnowledge = player.data.knowledge;
+          const beforeVp = player.data.victoryPoints;
+          const beforeMines = player.data.buildings[Building.Mine];
+          const beforeOccupied = player.data.occupied.length;
+
+          moveChooseArtifactToken(
+            engine,
+            availableArtifactTokenCommand(engine, PlayerEnum.Player1),
+            PlayerEnum.Player1,
+            token
+          );
+
+          const expectedKnowledge = beforeKnowledge + (hasPi && existingColony === "none" ? 3 : 0);
+          expect(player.data.knowledge).to.equal(expectedKnowledge);
+          expect(player.data.victoryPoints).to.equal(beforeVp + 7);
+          expect(player.data.buildings[Building.Mine]).to.equal(beforeMines);
+          expect(player.data.occupied).to.have.length(beforeOccupied);
+
+          if (existingColony !== "mine") {
+            // Acquiring the artifact before the PI must also prevent a later real mine's bonus.
+            // Restore first to verify the colonization survives saving and loading a game.
+            const restored = Engine.fromData(JSON.parse(JSON.stringify(engine)));
+            const restoredPlayer = restored.player(PlayerEnum.Player1);
+            restoredPlayer.data.buildings[Building.PlanetaryInstitute] = 1;
+            const restoredHex = [...restored.map.grid.values()].find((hex) => hex.data.planet === planet);
+            restoredPlayer.build(Building.Mine, restoredHex, [], restored.map);
+            expect(restoredPlayer.data.knowledge).to.equal(expectedKnowledge);
+          }
+        });
+      }
+    }
+
+    it(`${token}: does not grant Geodens knowledge to another faction with a PI`, () => {
+      const engine = createLostFleetRoundMoveEngine(2);
+      const player = engine.player(PlayerEnum.Player1);
+      player.data.buildings[Building.PlanetaryInstitute] = 1;
+      engine.tiles.artifacts = [token];
+      const beforeKnowledge = player.data.knowledge;
+      moveChooseArtifactToken(
+        engine,
+        availableArtifactTokenCommand(engine, PlayerEnum.Player1),
+        PlayerEnum.Player1,
+        token
+      );
+      expect(player.data.knowledge).to.equal(beforeKnowledge);
+    });
+
     it(`${token}: triggers mine-building round and advanced-tech bonuses without placing a mine`, () => {
       const engine = createLostFleetRoundMoveEngine(3);
       const player = engine.player(PlayerEnum.Player1);
