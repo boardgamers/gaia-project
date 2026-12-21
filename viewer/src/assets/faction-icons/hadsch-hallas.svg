@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Hadsch Hallas</title>
+<g transform="scale(.25)" stroke="#202039" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ba3344" d="M26 53L25 71L14 76L11 84Q48 96 79 83L69 68L64 48Z"/>
+  <path fill="#ffe1a3" d="M28 56L64 54L69 69Q51 78 24 73Z"/>
+  <path fill="#fccd44" d="M52 88Q58 66 74 65Q88 67 91 80Q74 89 52 88Z"/>
+  <path fill="#e05230" stroke="none" d="M59 85Q65 75 84 76L87 79Q78 83 59 85"/>
+  <path fill="#c52637" d="M26 40L24 15L37 26L43 5L50 21L64 6L63 23L83 13L75 32L91 30L80 49L87 51Q77 64 62 63Q44 60 26 40Z"/>
+  <path fill="#fff1d2" stroke="none" d="M34 33L27 23L32 36ZM40 26L43 12L47 23L46 32ZM53 23L61 14L57 30L52 34ZM67 25L77 20L71 31L59 39Z"/>
+  <path fill="#627aca" stroke="none" d="M86 33L76 45L61 47L72 37ZM81 53L72 60L60 57Z"/>
+  <path fill="#ff5933" d="M20 41Q25 24 43 26Q60 26 69 49L57 47L68 62L54 59L57 74Q38 68 32 55Z"/>
+  <path fill="#ffc650" stroke-width="3" d="M16 38L28 25L37 30L58 26L44 43L32 48Z"/>
+  <path fill="#fff7a4" stroke-width="2.5" d="M32 37L52 33Q43 51 32 37Z"/>
+  <path stroke-width="4" d="M40 37v2"/>
+  <path fill="#687dbd" d="M31 41C12 39 5 50 9 73Q20 59 38 59Q39 48 31 41Z"/>
+  <path fill="#bccce9" stroke="none" d="M12 61C12 50 18 44 29 45L33 50Q17 49 12 61"/>
+  <path fill="#2f3c73" stroke-width="3" d="M17 62Q26 68 35 65L38 58Q27 56 17 62Z"/>
+  <path fill="none" stroke="#fff0cb" stroke-width="3" d="M45 48L53 52M41 54L48 60"/>
+</g>
+</svg>

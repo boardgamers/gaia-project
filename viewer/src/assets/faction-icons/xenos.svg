@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Xenos</title>
+<g transform="scale(.25)" stroke="#1b2032" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#c99330" d="M35 61L16 71L14 82L48 91L82 82L80 71L61 61Z"/>
+  <path fill="#fee88c" d="M35 63L16 71L14 82L38 88L48 78L58 88L82 82L80 71L61 63Z"/>
+  <path fill="#efbb34" d="M24 30C15 26 10 18 4 11Q4 38 11 45L23 53ZM72 30C81 26 86 18 92 11Q92 38 85 45L73 53Z"/>
+  <path fill="none" stroke="#a15723" stroke-width="3" d="M11 28L17 39M85 28L79 39"/>
+  <path fill="#f3bd35" d="M48 8C32 8 21 13 16 28L14 41Q14 53 28 58L34 69Q48 83 62 69L68 58Q82 53 82 41L80 28C75 13 64 8 48 8Z"/>
+  <path fill="#bc721e" stroke="none" d="M63 14Q67 27 54 37L58 56L50 64L38 69Q49 77 60 68L67 56Q82 50 80 38Q79 21 63 14Z"/>
+  <path fill="#ffe67d" d="M21 21Q30 5 48 7Q66 5 75 21Q58 20 48 33Q38 20 21 21Z"/>
+  <path fill="none" stroke="#8e5724" stroke-width="3" d="M34 14Q41 14 48 20Q55 14 62 14M48 20V28M25 54L30 53M66 53L71 54"/>
+  <path fill="#ff8e25" d="M17 33Q33 27 41 44Q20 54 17 33ZM79 33Q63 27 55 44Q76 54 79 33Z"/>
+  <path fill="#fff4a8" stroke="none" d="M20 35Q26 32 33 36L30 44Q22 43 20 35M76 35Q70 32 63 36L66 44Q74 43 76 35"/>
+  <path fill="#15213a" stroke="none" d="M30 32Q24 38 30 46Q36 38 30 32M66 32Q60 38 66 46Q72 38 66 32"/>
+  <path fill="none" d="M18 29L27 27L39 34M78 29L69 27L57 34"/>
+  <path fill="#ffda65" stroke-width="3" d="M31 61Q33 52 41 50L48 46L55 50Q63 52 65 61L59 64Q48 61 37 64Z"/>
+  <path stroke-width="3" d="M42 54L45 56M54 54L51 56M42 68L54 68"/>
+</g>
+</svg>

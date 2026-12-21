@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Darkanians</title>
+<g transform="scale(.25)" stroke="#171a34" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#81509f" d="M35 44L5 30L15 66L6 81L28 85L48 91L68 85L90 81L81 66L91 30L61 44Z"/>
+  <path fill="#393654" d="M40 49L21 60L15 81L48 91L81 81L75 60L56 49Z"/>
+  <path fill="#e555aa" stroke="none" d="M10 36L24 49L17 48L19 59ZM86 36L72 49L79 48L77 59ZM18 78L34 68L23 78ZM78 78L62 68L73 78Z"/>
+  <path fill="#f9bd59" stroke-width="3" d="M27 59L48 68L69 59L65 67L48 75L31 67Z"/>
+  <path fill="#df457c" stroke-width="3" d="M48 65L57 76L48 88L39 76Z"/>
+  <path fill="#fff1bc" stroke="none" d="M48 70L52 76L48 80L45 76Z"/>
+  <path fill="#8f639f" d="M24 24L16 9L36 17L48 5L60 17L80 9L72 24L76 34L63 53L48 64L33 53L20 34Z"/>
+  <path fill="#d1afda" stroke="none" d="M20 13L38 22L32 32ZM76 13L58 22L64 32Z"/>
+  <path fill="#f7e5df" d="M25 34L37 26L48 37L59 26L71 34L63 51L48 64L33 51Z"/>
+  <path fill="#b280aa" stroke="none" d="M48 40L57 47L62 48L48 61L42 55L49 53Z"/>
+  <path fill="#ef60af" stroke-width="3" d="M28 33L44 39L42 46L33 43ZM68 33L52 39L54 46L63 43Z"/>
+  <path fill="#f1b851" stroke-width="3" d="M48 9L58 22L48 38L38 22Z"/>
+  <path fill="#8b345f" stroke="none" d="M48 15L53 22L48 30L43 22Z"/>
+  <path stroke="#ffd6ff" stroke-width="3" d="M35 39L39 41M61 39L57 41"/>
+  <path stroke-width="2.5" d="M44 54H52"/>
+</g>
+</svg>

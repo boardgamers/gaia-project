@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Nevlas</title>
+<g transform="scale(.25)" stroke="#19203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#9dacca" d="M37 58L33 74L51 86L62 74L58 57Z"/>
+  <path fill="#f3f6ff" d="M16 79L33 69L51 84L62 70L77 76L82 87Q48 95 12 86Z"/>
+  <path fill="#e8a877" d="M25 35L13 24L20 50L28 55L33 63L47 73L60 65L66 54L75 47L78 22L67 34L56 21L31 24Z"/>
+  <path fill="#ffdeb4" stroke="none" d="M25 32L39 27L57 34L51 46L57 52L48 68L38 64L32 55L31 42Z"/>
+  <path fill="#fdf2d9" stroke="none" d="M26 41L37 29L47 38L42 43L36 39ZM32 53L40 55L40 60Z"/>
+  <path fill="#955aff" stroke-width="3" d="M26 43L42 47L40 53Q29 55 26 43ZM65 43L50 47L52 53Q63 55 65 43Z"/>
+  <path stroke="#fff4ff" stroke-width="4" d="M32 48L38 50M59 48L54 50"/>
+  <path fill="none" stroke="#985865" stroke-width="2.5" d="M46 51L43 56L47 57M41 62L49 62"/>
+  <path fill="#2661bf" d="M46 37C33 35 25 26 27 9L34 16Q38 6 49 4L48 11Q56 5 66 8L61 13Q75 23 62 37L60 29Z"/>
+  <path fill="#69cdfc" stroke="none" d="M42 32Q28 21 41 11Q38 22 42 32M45 32Q41 16 56 12Q49 21 45 32M49 32Q55 17 61 19L57 26Z"/>
+  <path fill="#e354c6" stroke-width="3" d="M78 52L82 64L93 65L85 72L86 83L77 77L67 83L68 72L59 66L73 64Z"/>
+  <path fill="#fff5ff" stroke="none" d="M78 61L80 67L86 69L79 71L77 77L75 71L68 69L75 67Z"/>
+</g>
+</svg>

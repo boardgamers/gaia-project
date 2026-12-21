@@ -1,6 +1,7 @@
 import Engine, { Faction, Phase } from "@gaia-project/engine";
 import { render } from "@testing-library/vue";
 import { expect } from "chai";
+import { factionIcons } from "../data/faction-icons";
 import { makeStore } from "../store";
 import TurnOrder from "./TurnOrder.vue";
 
@@ -29,6 +30,22 @@ describe("TurnOrder presence dots", () => {
 
     expect(container.querySelectorAll(".presence-dot").length).to.equal(0);
     expect(container.querySelectorAll(".player-circle__name").length).to.equal(2);
+  });
+
+  it("renders the SVG faction icon inside each turn-order circle", () => {
+    const engine = engineWithTwoPlayers();
+    engine.phase = Phase.RoundMove;
+    engine.round = 1;
+    engine.turnOrder = [0, 1];
+    const store = makeStore();
+    store.commit("receiveData", engine);
+
+    const { container } = render(TurnOrder, { store });
+
+    const images = container.querySelectorAll("image");
+    expect(images.length).to.equal(2);
+    expect(images[0].getAttribute("href")).to.equal(factionIcons[Faction.Terrans]);
+    expect(images[1].getAttribute("href")).to.equal(factionIcons[Faction.Lantids]);
   });
 
   it("shows green for a seat actively focused on this exact game, grey for a seat with no presence at all", () => {

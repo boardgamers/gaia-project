@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Taklons</title>
+<g transform="scale(.25)" stroke="#211c2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#925741" d="M23 60L9 72L8 85L37 90H61L83 81L81 69L69 56Z"/>
+  <path fill="#66403b" d="M23 62Q6 58 5 38L17 42Q11 30 14 17L29 29L30 8L44 20L54 4L59 22L74 11L71 32L89 25Q89 40 77 48L90 47Q87 61 68 64Z"/>
+  <path fill="#cf8650" stroke="none" d="M10 44L23 49L20 55ZM17 24L33 38L23 37ZM33 16L45 25L36 27ZM53 11L54 26L45 25ZM70 18L67 35L59 28ZM83 32L77 44L69 40ZM84 52L71 59L74 53Z"/>
+  <path fill="#492f2d" d="M19 48L25 37L43 32L63 37L71 53L64 71L44 76L25 70Z"/>
+  <path fill="#f3d09d" stroke-width="3" d="M26 56C19 63 18 76 25 83Q25 72 35 65ZM60 58C70 65 67 79 56 85Q60 76 52 67Z"/>
+  <path fill="#ff8828" d="M20 46Q32 42 38 55Q22 65 20 46ZM69 46Q56 42 50 55Q67 65 69 46Z"/>
+  <path stroke="#fff195" stroke-width="5" d="M28 52h.1M60 52h.1"/>
+  <path fill="#a56440" d="M17 43C21 31 30 25 45 26Q66 27 74 43Q56 40 47 52L40 52Q34 42 17 43Z"/>
+  <path fill="#e6a558" stroke="none" d="M24 39Q32 29 44 29L36 40ZM48 29Q58 29 65 38L56 40Z"/>
+  <path fill="none" stroke="#573633" stroke-width="3" d="M34 34L38 42M44 31V44M54 34L50 42"/>
+  <path fill="#b5794b" d="M43 46Q28 51 35 68C39 78 38 85 29 90C51 91 56 76 52 64Q49 55 54 52Z"/>
+  <path fill="none" stroke="#ffce87" stroke-width="3" d="M41 54Q36 58 42 71"/>
+  <path stroke="#623a31" stroke-width="3" d="M43 62L50 60M44 70L52 69M45 79L50 78"/>
+</g>
+</svg>

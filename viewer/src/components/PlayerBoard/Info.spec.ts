@@ -1,9 +1,10 @@
-import Engine, { Building, Faction, GaiaHex, Planet } from "@gaia-project/engine";
+import Engine, { Building, Expansion, Faction, GaiaHex, Planet } from "@gaia-project/engine";
 import { fireEvent, render } from "@testing-library/vue";
 import BootstrapVue from "bootstrap-vue";
 import { expect } from "chai";
 import Vue from "vue";
 import { MapModeType } from "../../data/actions";
+import { factionIcons } from "../../data/faction-icons";
 import { makeStore } from "../../store";
 import PlayerBoardInfo from "./Info.vue";
 
@@ -119,5 +120,20 @@ describe("PlayerBoardInfo Lost Fleet stats", () => {
     });
     expect(container.querySelector(".remaining-count").textContent.trim()).to.equal("3");
     expect(container.querySelector('[data-board-stat="deep-space-sectors"]')).not.to.equal(null);
+  });
+
+  it("renders a faction icon next to the faction name for every base and Lost Fleet faction", () => {
+    for (const faction of Faction.values(Expansion.All)) {
+      expect(factionIcons[faction], `missing icon for ${faction}`).to.be.a("string").and.not.equal("");
+    }
+    const { props, store } = setup(true, Faction.HadschHallas);
+    const { container } = render(PlayerBoardInfo, { props, store });
+    const icon = container.querySelector(".faction-header .faction-icon");
+    const name = container.querySelector(".faction-header text.faction-name");
+    expect(icon).not.to.equal(null);
+    expect(icon.getAttribute("href")).to.equal(factionIcons[Faction.HadschHallas]);
+    expect(Number(name.getAttribute("x"))).to.be.greaterThan(
+      Number(icon.getAttribute("x")) + Number(icon.getAttribute("width"))
+    );
   });
 });

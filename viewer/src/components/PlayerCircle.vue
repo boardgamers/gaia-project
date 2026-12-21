@@ -4,17 +4,17 @@
     <title v-if="presenceTooltip">{{ presenceTooltip }}</title>
     <circle :r="1" :style="stroke()" :class="['player-token', 'planet-fill', planet()]" />
     <defs v-if="portrait && artwork"
-      ><clipPath :id="portraitId"><circle r="0.91" /></clipPath
+      ><clipPath :id="portraitId"><circle r="0.89" /></clipPath
     ></defs>
+    <circle v-if="portrait && artwork" :r="0.89" fill="#ffffff44" pointer-events="none" />
     <image
       v-if="portrait && artwork"
       :href="artwork"
-      x="-1.06"
-      y="-0.94"
-      width="4.4"
-      height="1.88"
+      x="-0.82"
+      y="-0.82"
+      width="1.64"
+      height="1.64"
       :clip-path="`url(#${portraitId})`"
-      preserveAspectRatio="none"
       ><title>{{ portraitFaction }}</title></image
     >
     <text
@@ -54,7 +54,7 @@
 import Engine, { AuctionVariant, Phase, Planet, Player, PlayerEnum } from "@gaia-project/engine";
 import { chargeDecisionSeats, chargeFor, hasConcurrentCharges } from "@gaia-project/engine/src/pending-charges";
 import { Component, Prop, Vue } from "vue-property-decorator";
-import { factionArt } from "../data/faction-art";
+import { factionIcons } from "../data/faction-icons";
 import { factionPiecePlanet } from "../graphics/utils";
 import type { PresenceStatus } from "../logic/presence";
 import { phaseBeforeSetupBuilding } from "../logic/utils";
@@ -69,7 +69,7 @@ export default class PlayerCircle extends Vue {
     return this.phaseBeforeSetupBuilding() ? this.gameData.setup[this.index] : this.player?.faction;
   }
   get artwork(): string | undefined {
-    return factionArt[this.portraitFaction];
+    return factionIcons[this.portraitFaction];
   }
 
   @Prop()

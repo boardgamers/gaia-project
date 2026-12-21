@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Space Giants</title>
+<g transform="scale(.25)" stroke="#16223d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#4a7190" d="M41 54L18 64L15 79L48 89H69L81 85L91 81L87 64L69 56Z"/>
+  <path fill="#b6ffff" d="M39 54L24 62L34 85L47 89L56 75L68 89L81 85L89 62L72 54Z"/>
+  <path fill="none" stroke="#f7be45" stroke-width="4" d="M31 63L37 80M83 64L78 81"/>
+  <path fill="#edb749" d="M36 31Q25 26 26 40L30 50L38 52ZM76 31Q87 26 86 40L82 50L74 52Z"/>
+  <path fill="#7296b8" d="M32 34C31 15 42 5 55 5Q79 5 80 32L73 50L56 62L37 50Z"/>
+  <path fill="#b0deef" stroke="none" d="M34 31Q35 8 55 7Q63 7 67 11L57 29L55 43L46 50L37 43Z"/>
+  <path fill="#ebfffc" stroke="none" d="M37 24Q42 8 60 10L47 17Z"/>
+  <path fill="#41648c" d="M33 39L44 46L55 42L67 46L78 38Q82 68 58 91L54 81L49 87Q30 68 33 39Z"/>
+  <path fill="#6ba6c7" stroke="none" d="M37 48L45 55L47 79L39 66ZM59 51L66 60L59 84Z"/>
+  <path fill="#d8eff1" stroke-width="3" d="M55 43L43 44L36 59L55 53L73 59L66 44Z"/>
+  <path fill="none" stroke="#bceffb" stroke-width="3" d="M51 61L54 74M73 63L68 72"/>
+  <path fill="#f3ffff" stroke-width="3" d="M35 28L50 34Q38 44 35 28ZM75 28L60 34Q72 44 75 28Z"/>
+  <path fill="#88b9d1" stroke-width="3" d="M53 33L48 44L55 47L61 44L57 33"/>
+  <circle cx="19" cy="65" r="15" fill="#36d6e4"/>
+  <circle cx="19" cy="65" r="9" stroke="#b6ffff" stroke-width="3" fill="#334772"/>
+  <path fill="none" stroke="#fff" stroke-width="3" d="M7 64Q8 56 17 53"/>
+  <path fill="#729ac3" stroke-width="3" d="M10 80L16 86L33 87L34 78L23 80L16 76Z"/>
+</g>
+</svg>

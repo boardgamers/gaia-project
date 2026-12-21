@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Moweyd</title>
+<g transform="scale(.25)" stroke="#19213b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#42becc" d="M22 60L9 72L7 81Q24 91 48 90Q72 91 89 81L87 72L74 60Z"/>
+  <path fill="#eafffc" d="M25 57L37 74L22 87L6 81L10 69ZM71 57L59 74L74 87L90 81L86 69Z"/>
+  <path fill="#3c70a1" d="M18 57L5 67L14 47L4 48L19 32L5 34L22 20L14 17Q30 8 48 14Q66 8 82 17L74 20L91 34L77 32L92 48L82 47L91 67L78 57Z"/>
+  <path fill="#8deafa" stroke="none" d="M16 28L34 16L38 19ZM12 44L30 26L26 38ZM80 28L62 16L58 19ZM84 44L66 26L70 38Z"/>
+  <path fill="#94455c" d="M24 49L16 32L28 35Q34 25 36 15Q48 -3 60 15Q62 25 68 35L80 32L72 49L66 56H30Z"/>
+  <path fill="#ca7481" stroke="none" d="M40 14Q48 5 54 14L47 33L33 38Z"/>
+  <path fill="#d78580" d="M40 50C26 49 25 62 25 69Q25 76 16 73Q25 88 34 78C41 72 35 64 42 61M56 50C70 49 71 62 71 69Q71 76 80 73Q71 88 62 78C55 72 61 64 54 61"/>
+  <path fill="#b35966" d="M48 43Q29 49 40 65Q44 74 35 83C50 85 52 72 48 59Q57 64 54 73Q50 84 61 91C58 78 71 71 61 55Q59 48 48 43Z"/>
+  <path fill="none" stroke="#f59a81" stroke-width="3" d="M43 54Q40 58 45 67M54 55Q64 65 58 72"/>
+  <path fill="#fff1bc" stroke-width="3" d="M24 39L40 42Q28 56 24 39ZM72 39L56 42Q68 56 72 39Z"/>
+  <path stroke-width="4" d="M31 43v2M65 43v2"/>
+  <ellipse cx="48" cy="36" rx="8" ry="10" fill="#ffce73" stroke-width="3"/>
+  <ellipse cx="48" cy="36" rx="3" ry="6" fill="#3e283b" stroke="none"/>
+  <path stroke="#fff1bd" stroke-width="3" d="M45 32h.1"/>
+</g>
+</svg>

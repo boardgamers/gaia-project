@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Tinkeroids</title>
+<g transform="scale(.25)" stroke="#182439" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#526477" d="M38 52L72 45L70 68L83 81L74 88H45L37 81L47 72Z"/>
+  <path fill="#eda847" stroke-width="3" d="M49 63L56 59L61 74L53 76Z"/>
+  <path fill="#ce365b" d="M19 30C19 13 39 5 57 7C76 9 82 22 79 42L68 54Q46 69 29 60Z"/>
+  <path fill="#ff7380" stroke="none" d="M26 23Q35 10 54 11L47 19Z"/>
+  <path fill="#deebed" stroke-width="3" d="M27 15L35 11L48 31L40 36ZM44 27L51 7L59 8L52 32Z"/>
+  <path fill="none" stroke="#6b354f" stroke-width="3" d="M63 13Q74 19 74 30"/>
+  <path fill="#f8ffff" d="M16 41C15 26 27 19 40 22C56 25 65 51 51 62C36 75 18 63 16 41Z"/>
+  <ellipse cx="36" cy="44" rx="14" ry="18" transform="rotate(-25 36 44)" fill="#39ccb7" stroke-width="3"/>
+  <path fill="#a0ffe9" stroke="none" d="M27 35Q33 23 44 38Q49 47 44 56L37 56Z"/>
+  <path fill="none" stroke="#effffb" stroke-width="4" d="M32 33Q37 33 41 41"/>
+  <circle cx="69" cy="39" r="10" fill="#fdc444"/>
+  <circle cx="69" cy="39" r="4" fill="#654342" stroke="none"/>
+  <path fill="#e6f3f5" d="M65 70Q69 49 85 53Q96 58 88 78L79 90L63 84Z"/>
+  <path fill="#df4966" stroke-width="3" d="M64 72L88 78L83 85L63 80Z"/>
+  <circle cx="80" cy="63" r="5" fill="#ffc143" stroke-width="3"/>
+  <path fill="#71f6d2" stroke-width="3" d="M17 65L22 74L33 75L24 81L23 92L16 84L6 86L11 77L6 70L15 72Z"/>
+  <path stroke="#f4ffff" d="M17 78h.1"/>
+</g>
+</svg>

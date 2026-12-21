@@ -11,12 +11,6 @@
       stroke="black"
       stroke-width="0.07"
     />
-    <g transform="translate(0, 0.5)">
-      <text class="faction-name">
-        <tspan v-if="player.isAutoma">{{ factionName }}</tspan>
-        <tspan v-else class="faction-name" v-b-modal.modal-center="faction" role="button">{{ factionName }}</tspan>
-      </text>
-    </g>
     <!-- Resources / Income -->
     <g transform="translate(0, 3)">
       <g>
@@ -210,6 +204,36 @@
         </text>
       </g>
     </g>
+    <g v-if="player.isAutoma" class="faction-header">
+      <image
+        v-if="factionIcon"
+        :href="factionIcon"
+        class="faction-icon"
+        x="-0.2"
+        y="-0.35"
+        width="2"
+        height="2"
+        aria-hidden="true"
+      />
+      <text class="faction-name" :x="factionIcon ? 2.15 : 0" y="0.65">
+        <tspan>{{ factionName }}</tspan>
+      </text>
+    </g>
+    <g v-else class="faction-header" v-b-modal.modal-center="faction" role="button">
+      <image
+        v-if="factionIcon"
+        :href="factionIcon"
+        class="faction-icon"
+        x="-0.2"
+        y="-0.35"
+        width="2"
+        height="2"
+        aria-hidden="true"
+      />
+      <text class="faction-name" :x="factionIcon ? 2.15 : 0" y="0.65">
+        <tspan class="faction-name">{{ factionName }}</tspan>
+      </text>
+    </g>
   </g>
 </template>
 
@@ -228,6 +252,7 @@ import Vue from "vue";
 import { Component, Prop } from "vue-property-decorator";
 import type { FastConversionEvent, MapMode } from "../../data/actions";
 import { MapModeType } from "../../data/actions";
+import { factionIcons } from "../../data/faction-icons";
 import { effectivePreviewPlayer } from "../../data/faction-preview";
 import { factionName } from "../../data/factions";
 import { researchColor, researchData } from "../../data/research";
@@ -292,6 +317,10 @@ export default class PlayerBoardInfo extends Vue {
 
   get factionName(): string {
     return factionName(this.faction);
+  }
+
+  get factionIcon(): string | undefined {
+    return factionIcons[this.faction];
   }
 
   convert(resource: ResourceEnum) {
@@ -380,6 +409,11 @@ export default class PlayerBoardInfo extends Vue {
 .board-info {
   g.resource {
     opacity: 1;
+  }
+
+  .faction-header[role="button"] {
+    cursor: pointer;
+    outline: 0;
   }
 }
 

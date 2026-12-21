@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Terrans</title>
+<g transform="scale(.25)" stroke="#15213a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <path fill="#3155a5" d="M22 55C13 61 8 68 7 79L29 90H67L89 79C88 68 83 61 74 55Z"/>
+  <path fill="#ff8931" d="M26 56C19 56 15 61 14 67L25 87L37 89L33 59ZM70 56C77 56 81 61 82 67L71 87L59 89L63 59Z"/>
+  <path stroke="#ffda77" stroke-width="3" d="M20 66L26 64M24 74L30 72M76 66L70 64M72 74L66 72"/>
+  <path fill="#3485ec" d="M13 46C13 37 25 30 48 30S83 37 83 46L79 63C75 76 63 81 48 81S21 76 17 63Z"/>
+  <ellipse cx="48" cy="48" rx="34" ry="17" fill="#192d58"/>
+  <path fill="none" stroke="#9cdfff" stroke-width="3" d="M18 57Q23 70 40 71M77 57Q73 67 63 69"/>
+  <path fill="#a15135" d="M25 35C16 30 17 48 26 49L28 55L39 66Q48 71 57 66L68 55L70 49C79 48 80 30 71 35L69 19H26Z"/>
+  <path fill="#d98048" stroke="none" d="M25 29L32 20L57 21L63 30L60 42L64 45L61 53L51 62L42 63L31 54Z"/>
+  <path fill="#ffb965" stroke="none" d="M28 34L34 24L44 25L40 29ZM29 44L38 46L33 50Z"/>
+  <path fill="#28314a" d="M24 36C16 19 29 5 48 5S80 19 72 36L67 37L62 23C51 26 42 21 34 22Q29 24 28 36Z"/>
+  <path fill="none" stroke="#6b5060" stroke-width="3" d="M24 25Q25 16 33 12M31 19Q35 11 41 10M41 18L47 10M51 18L55 11M61 18L63 14"/>
+  <path fill="none" stroke-width="3.5" d="M30 33Q34 31 42 34M53 34Q61 30 65 32"/>
+  <path fill="#fff4e3" stroke="none" d="M30 39Q36 35 43 40Q36 44 30 39M53 40Q60 35 66 39Q61 44 53 40"/>
+  <path stroke-width="5.6" d="M38 39h.1M58 39h.1"/>
+  <path fill="none" stroke="#7d392e" stroke-width="2.6" d="M47 40L44 48L50 49"/>
+  <path fill="none" stroke-width="3" d="M40 55Q48 58 56 54"/>
+  <path fill="#d3eaff" d="M37 73H59L57 88H39Z"/>
+  <path stroke="#4678ae" stroke-width="3" d="M44 80H52"/>
+</g>
+</svg>

@@ -1,0 +1,60 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Add SVG faction icons next to each faction name on player boards and replace the cropped JPG portraits in turn-order circles with the new transparent SVG icons over each faction's planet color.",
+  "versions": {
+    "engine": "4.17.18 (unchanged)",
+    "viewer": "5.22.54",
+    "alternate": "1.2.50 (unchanged)"
+  },
+  "dependencyLockfile": "Unchanged: pnpm-lock.yaml uses workspace link:../engine and link:../viewer, with no package-version entries for these local importers.",
+  "localBundles": [
+    {
+      "viewer": "primary",
+      "directory": "viewer/dist/package",
+      "uploadableFileCount": 36,
+      "entry": {
+        "name": "viewer.umd.js",
+        "bytes": 1225081,
+        "sha256": "623f50cdf04aa120676e47b8b104ebd5efa0037aae8043362ec43681de47b2b0"
+      },
+      "stylesheet": {
+        "name": "viewer.css",
+        "bytes": 333269,
+        "sha256": "71ab199b8603a31e33f60e27b65e04508b797efbda996a70dfb38a14963c44eb",
+        "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-cc72060468c03b80fb7a/viewer.css"
+      },
+      "version": "5.22.54",
+      "bundle": "split-cc72060468c03b80fb7a",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-50f3a9a81323da8a1676/viewer.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-cc72060468c03b80fb7a/viewer.umd.js",
+      "uploadedFilesVerified": 36
+    }
+  ],
+  "verification": {
+    "engineTests": "passed",
+    "viewerTests": "106 files, 1177 passing",
+    "lintAndFormatting": "Viewer lint passed; Prettier check passed",
+    "browserSmoke": "Both viewers passed protocol/chat, undo and history smoke at desktop/mobile sizes, including Lost Fleet, dark mode and French.",
+    "uploadedFilesVerified": 36,
+    "hosted": "Cold-loaded public production game page https://boardgamers.space/game/Abstract-feather-6009 as anonymous spectator in Chromium; published viewer.umd.js and viewer.css returned HTTP 200, all 4 player boards rendered .faction-icon and turn-order circles rendered cleanly, with zero page errors or failed asset requests."
+  },
+  "publication": {
+    "status": "activated",
+    "viewerMetadataPreserved": true,
+    "unrelatedGameinfoAndEngineMetadataPreserved": true,
+    "enginePublished": false,
+    "alternatePublished": false,
+    "uploadedFilesVerified": 36,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    },
+    "hostedGameUrl": "https://boardgamers.space/game/Abstract-feather-6009",
+    "gameplayModified": false
+  },
+  "verifiedAt": "2026-12-21T19:33:00.000Z"
+}

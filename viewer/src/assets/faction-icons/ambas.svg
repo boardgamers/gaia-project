@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Ambas</title>
+<g transform="scale(.25)" stroke="#261d2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#853539" d="M24 54L8 72L7 81L30 90H66L89 81L88 72L72 54Z"/>
+  <path fill="#f1ac35" d="M10 67L25 58L36 75L9 81ZM86 67L71 58L60 75L87 81Z"/>
+  <path fill="#cc8730" d="M30 50H66L63 75L48 86L33 75Z"/>
+  <path fill="none" stroke="#ffdb78" stroke-width="4" d="M39 71L48 77L57 71"/>
+  <path fill="#986344" d="M48 9C33 2 17 11 12 26Q2 54 29 74L39 49H57L67 74Q94 54 84 26C79 11 63 2 48 9Z"/>
+  <path fill="#d9a667" stroke="none" d="M29 68Q8 51 14 28Q23 8 41 13Q21 27 29 68M67 68Q88 51 82 28Q73 8 55 13Q75 27 67 68"/>
+  <path fill="none" stroke="#71432e" stroke-width="3" d="M15 27L30 30M11 45L27 40M17 57L29 50M81 27L66 30M85 45L69 40M79 57L67 50"/>
+  <path fill="none" stroke="#ffe59e" stroke-width="4" d="M19 23Q24 16 32 15M77 23Q72 16 64 15M16 38L17 34M80 38L79 34"/>
+  <path fill="#b66a40" d="M25 29Q48 16 71 29L67 52L58 65L48 70L38 65L29 52Z"/>
+  <path fill="#edae5e" stroke="none" d="M29 34L49 32L58 39L52 48L56 54L49 62H40L31 51Z"/>
+  <path fill="#b2bcd7" d="M25 23Q48 17 71 23L72 34Q48 30 24 34Z"/>
+  <path stroke="#f8f2d9" stroke-width="3" d="M29 27L36 26M60 26L67 27"/>
+  <path fill="#ad4ce8" d="M48 14L60 26L48 39L36 26Z"/>
+  <path stroke="#ffd9fc" stroke-width="4" d="M43 26L47 22"/>
+  <path fill="none" stroke-width="3" d="M32 40L42 42M64 40L54 42M48 42L44 50L50 50M41 57L55 57"/>
+  <path fill="#437868" d="M48 78L57 85L48 92L39 85Z"/>
+  <path stroke="#86e4a6" stroke-width="3" d="M48 83v2"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Bal T'aks</title>
+<g transform="scale(.25)" stroke="#291d31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#c54127" d="M39 49L36 68L16 76L14 86L41 91H70L91 84Q90 70 70 65L68 49Z"/>
+  <path fill="#ff9832" stroke="none" d="M50 67L44 77L32 75L39 70L42 61ZM75 71L86 77L69 80L57 88L67 72Z"/>
+  <path fill="#b9cad0" d="M30 34L22 35L19 49L27 57L37 50ZM74 33L85 35L88 49L77 57L69 50Z"/>
+  <path stroke-width="3" d="M22 43L27 45M85 43L80 45M22 48L27 50M85 48L80 50"/>
+  <path fill="#ee5e24" d="M29 30C29 16 40 6 54 6C70 6 79 16 78 33L74 52L61 65H46L33 52Z"/>
+  <path fill="#ff9a2c" stroke="none" d="M33 35L32 27L39 15L54 9L63 11L52 22L57 33L48 45L55 49L57 57L46 61L42 51Z"/>
+  <path fill="#ba3424" stroke="none" d="M71 19L76 30L72 50L60 63L65 49L60 40Z"/>
+  <path fill="#ffc340" stroke="none" d="M35 26Q36 14 53 10L45 23ZM36 40L42 41L44 49Z"/>
+  <path fill="none" stroke="#9e3828" stroke-width="3" d="M44 11L42 21L50 30M64 11L63 21L56 30M53 39L49 46L55 47"/>
+  <path fill="#feffc1" stroke-width="3" d="M33 31L49 35L45 40L36 38ZM72 31L56 35L60 40L69 38Z"/>
+  <path fill="none" stroke-width="3" d="M45 55L50 53H60"/>
+  <path fill="#ff7622" d="M18 90C-3 80 13 61 9 54Q19 57 19 70C25 66 27 61 26 58Q43 79 18 90Z"/>
+  <path fill="#ffea52" stroke="none" d="M19 87Q9 81 15 68Q17 74 21 75L26 69Q29 82 19 87"/>
+  <path fill="#fff6ba" stroke="none" d="M18 86L17 78L23 80L21 85Z"/>
+  <path stroke="#58f6ac" stroke-width="3" d="M24 39L26 40M83 39L81 40"/>
+</g>
+</svg>

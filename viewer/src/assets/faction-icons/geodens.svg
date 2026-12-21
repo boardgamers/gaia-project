@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Geodens</title>
+<g transform="scale(.25)" stroke="#192235" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ed7228" d="M25 50Q6 48 4 72L18 86L39 81L48 88L57 81L78 86L92 72Q90 48 71 50Z"/>
+  <path fill="none" stroke="#ffbf52" d="M10 69L15 61M86 69L81 61"/>
+  <path fill="#9ba0a2" d="M29 60H67L63 88Q48 93 33 88Z"/>
+  <path fill="none" stroke-width="3" d="M35 78H61M36 84H60"/>
+  <path fill="#f5892e" d="M17 39C17 16 31 7 48 7S79 16 79 39L72 63L62 73H34L24 63Z"/>
+  <path fill="#bb4a24" stroke="none" d="M54 10Q75 16 77 37L67 41L60 23Z"/>
+  <path fill="#ffd46a" stroke="none" d="M22 30Q25 16 39 12L37 24Z"/>
+  <path fill="#d0dce1" d="M42 6H54L57 37H39Z"/>
+  <path stroke="#f8ffff" stroke-width="3" d="M46 11L45 23"/>
+  <path fill="#677384" d="M13 38V28L48 36L83 28V38L48 50Z"/>
+  <path fill="#62d364" d="M19 38L48 45L77 38L69 56L55 65H41L27 56Z"/>
+  <path fill="#bcf956" stroke="none" d="M24 41L39 45L50 62H41L29 55ZM46 47L51 48L59 59L55 61Z"/>
+  <path stroke="#efffbb" stroke-width="3" d="M30 46L37 55"/>
+  <path fill="none" stroke-width="16" d="M15 42L18 56L27 65M81 42L78 56L69 65"/>
+  <path fill="none" stroke="#687485" stroke-width="9" d="M15 42L18 56L27 65M81 42L78 56L69 65"/>
+  <path stroke-width="3" d="M10 49L22 46M13 58L24 55M18 64L28 60M86 49L74 46M83 58L72 55M78 64L68 60"/>
+  <path fill="#ffad36" d="M34 61H62L67 67L62 74H34L29 67Z"/>
+  <path stroke-width="3" d="M41 66V70M48 66V70M55 66V70"/>
+</g>
+</svg>

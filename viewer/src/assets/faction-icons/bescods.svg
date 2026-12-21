@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Bescods</title>
+<g transform="scale(.25)" stroke="#172138" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#64728e" d="M20 61L43 65L70 61L87 77L80 84L43 89L20 85L9 77Z"/>
+  <path fill="#eff3ef" d="M16 65L36 69L43 89L20 85L9 77ZM78 60L89 75L85 84L54 89L67 66Z"/>
+  <path fill="#c69743" d="M37 46H65L60 71L49 76L39 70Z"/>
+  <path stroke-width="3.5" d="M38 61L61 64M39 67L58 70"/>
+  <path fill="#728399" d="M19 23L70 17L76 30L73 56L45 63L20 54Z"/>
+  <path fill="#e1edf0" d="M20 31L45 30V61L20 54Z"/>
+  <path fill="#15243b" d="M17 29L59 26L60 42L40 47L17 44Z"/>
+  <rect x="41" y="29" width="16" height="15" rx="2" fill="#fed263" stroke-width="2.5"/>
+  <rect x="46" y="33" width="7" height="7" rx="1" fill="#58e5b7" stroke-width="2"/>
+  <path fill="#f59b38" d="M17 31L32 33Q39 41 30 49L15 48Z"/>
+  <circle cx="15" cy="40" r="9" fill="#f25e35"/>
+  <circle cx="13" cy="38" r="4" fill="#fff1a6" stroke="none"/>
+  <path fill="#f8c645" stroke-width="3" d="M19 49L37 51L36 60L18 57Z"/>
+  <path fill="#aebed0" d="M15 25Q18 7 45 7Q72 5 80 23L68 25L50 23L35 25Z"/>
+  <path fill="#f4ffff" stroke="none" d="M19 22Q27 8 47 10L40 14L37 22ZM48 11L58 13L63 21H49Z"/>
+  <path fill="#ffcb56" stroke-width="3" d="M12 25L45 20L82 23V29L45 26L12 31Z"/>
+  <path fill="#b7c8dd" stroke-width="3" d="M58 31H72V46L58 53Z"/>
+  <path fill="none" stroke-width="3" d="M64 37V42M23 54L30 55M24 71L31 73"/>
+  <path fill="#536483" d="M73 46L84 45L86 69L74 71Z"/>
+  <rect x="71" y="38" width="17" height="17" rx="3" fill="#ffcc5d"/>
+  <path stroke="#172138" stroke-width="6" d="M79 46h.1"/>
+</g>
+</svg>

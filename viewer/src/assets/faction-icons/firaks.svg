@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Firaks</title>
+<g transform="scale(.25)" stroke="#211d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#52627a" d="M7 79Q10 59 29 57H67Q86 59 89 79L69 88H27Z"/>
+  <path fill="none" stroke="#d4e5e9" d="M15 75L21 68M81 75L75 68"/>
+  <path fill="#95a7be" d="M24 59L47 63L72 59L69 84L58 91H38L27 84Z"/>
+  <path fill="#304960" d="M23 63L21 55H75L73 63L49 82Z"/>
+  <path fill="#9c5356" d="M9 49Q8 26 24 18Q38 11 50 13Q85 12 89 48C82 55 74 58 69 57C66 65 74 70 79 67Q74 79 64 72Q57 67 60 56L53 55Q50 63 57 73Q60 82 48 86Q53 77 45 70Q39 64 42 57L35 55C37 69 28 75 17 74Q27 67 25 58Z"/>
+  <path fill="#cf8067" stroke="none" d="M12 46C14 23 32 15 52 15Q74 16 81 31L63 41L41 35L26 46Z"/>
+  <path fill="#ecaa78" stroke="none" d="M17 34Q30 15 48 18L38 26Z"/>
+  <path fill="none" stroke="#ffb38b" stroke-width="3.5" d="M47 54Q43 62 49 67M65 56L66 63M30 55L29 64"/>
+  <path fill="#713541" stroke-width="3" d="M28 48Q48 38 68 48L59 57Q48 51 37 57Z"/>
+  <path fill="none" stroke-width="8" d="M41 29L34 11M55 29L62 11M29 36L17 23M67 36L79 23"/>
+  <path fill="none" stroke="#f29978" d="M41 29L34 11M55 29L62 11M29 36L17 23M67 36L79 23"/>
+  <g fill="#c1fc70" stroke-width="3.5">
+    <circle cx="34" cy="11" r="6.5"/><circle cx="62" cy="11" r="6.5"/>
+    <circle cx="16" cy="22" r="6"/><circle cx="80" cy="22" r="6"/>
+    <ellipse cx="17" cy="47" rx="9" ry="7"/><ellipse cx="79" cy="47" rx="9" ry="7"/>
+  </g>
+  <path stroke-width="4.5" d="M35 12h.1M61 12h.1M17 23h.1M79 23h.1M19 47h.1M77 47h.1"/>
+</g>
+</svg>

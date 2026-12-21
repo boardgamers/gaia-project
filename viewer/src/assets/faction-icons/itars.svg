@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Itars</title>
+<g transform="scale(.25)" stroke="#18223a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#6278a4" d="M22 56L7 67L4 81L21 88L48 90L75 88L92 81L89 67L74 56Z"/>
+  <path fill="#d2e7f2" stroke-width="3" d="M11 68L30 58L28 77L7 81ZM85 68L66 58L68 77L89 81Z"/>
+  <path fill="#ecf8ff" d="M20 39L14 26L23 28Q24 17 36 11L34 5Q47 11 58 6L57 12Q69 11 74 28L82 26L76 39L81 55L74 54L72 68L60 80L48 90L36 81L23 71L25 61L14 60Z"/>
+  <path fill="#a2b3d1" stroke="none" d="M30 23Q35 16 45 15L38 24L53 14L47 26L63 19L68 28H28ZM76 47L71 53L67 66L56 77L59 65L48 86L38 77L39 66L28 67L26 56L69 41Z"/>
+  <path fill="#6d6470" d="M22 32Q48 24 74 32L69 51L48 61L27 51Z"/>
+  <path fill="#d6e0e9" stroke-width="3" d="M48 51Q60 43 70 60L59 58L62 64L48 60L34 64L36 58L23 60Q32 43 48 51Z"/>
+  <path fill="#fff" stroke="none" d="M31 56Q38 47 45 52ZM51 52Q58 47 65 56Z"/>
+  <path fill="#ae8790" stroke-width="3" d="M44 40L38 49L47 54L57 49L52 40Z"/>
+  <path fill="#f8c13c" d="M16 29L48 33L80 29L77 44L57 47L49 42L39 47L19 44Z"/>
+  <path fill="#144d5e" stroke-width="2.5" d="M23 35L42 37L37 42L24 40ZM73 35L54 37L59 42L72 40Z"/>
+  <path stroke="#7cfbe6" stroke-width="2.5" d="M28 37L31 39M66 37L63 39"/>
+  <path fill="none" d="M42 61L20 69L11 63"/>
+  <path fill="#edac42" stroke-width="3" d="M6 57L17 56L18 68L10 69Z"/>
+  <path fill="none" stroke="#657598" stroke-width="3" d="M46 67L48 77M55 65L53 70"/>
+</g>
+</svg>

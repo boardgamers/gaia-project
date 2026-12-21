@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<title>Ivits</title>
+<g transform="scale(.25)" stroke="#141e36" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <path fill="none" stroke-width="5" d="M39 19Q28 4 14 6M57 19Q68 4 82 6"/>
+  <path fill="none" stroke="#f96956" stroke-width="2" d="M30 10Q23 5 15 6M66 10Q73 5 81 6"/>
+  <path fill="#dd3543" d="M21 57L10 76L32 90H64L86 76L75 57Z"/>
+  <path fill="#ff6851" stroke="none" d="M30 67L39 72L41 87L29 82ZM66 67L57 72L55 87L67 82Z"/>
+  <path fill="#596681" d="M28 54Q9 55 5 74L22 83L35 64ZM68 54Q87 55 91 74L74 83L61 64Z"/>
+  <path fill="none" stroke="#9eafcd" d="M12 69L20 62M84 69L76 62"/>
+  <path fill="#ec3c3a" d="M48 10C25 10 12 25 14 47Q15 63 48 73Q81 63 82 47C84 25 71 10 48 10Z"/>
+  <path fill="#ac253b" stroke="none" d="M51 13L61 21L53 43L63 54L78 43L76 54L55 68L48 62Z"/>
+  <path fill="none" stroke="#8f2638" stroke-width="3" d="M48 11V54M35 21L48 25L61 21M37 37L48 40L59 37"/>
+  <path stroke="#ffa374" stroke-width="4" d="M36 17L43 15M40 28V32"/>
+  <path fill="#3269bb" d="M30 18C11 18 5 45 19 58Q31 67 37 52Q42 29 30 18ZM66 18C85 18 91 45 77 58Q65 67 59 52Q54 29 66 18Z"/>
+  <path fill="#6ec7ff" stroke="none" d="M17 46C14 34 21 21 29 21L33 31L30 42L24 49ZM79 46C82 34 75 21 67 21L63 31L66 42L72 49Z"/>
+  <path fill="none" stroke="#e9fdff" stroke-width="4.5" d="M20 36Q21 30 26 27M76 36Q75 30 70 27"/>
+  <path fill="#7885a2" d="M33 63L41 53H55L63 63L56 71L52 86H44L40 71Z"/>
+  <path fill="none" stroke-width="3" d="M42 61H54M43 69H53M45 77H51"/>
+</g>
+</svg>
