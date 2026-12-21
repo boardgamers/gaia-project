@@ -1,5 +1,16 @@
-import { AdvTechTile, Event, SpaceshipTechTile, TechTile } from "@gaia-project/engine";
-import type { AnyTechTile } from "@gaia-project/engine/src/enums";
+import type Engine from "@gaia-project/engine";
+import {
+  AdvTechTile,
+  Condition,
+  Event,
+  Operator,
+  PlayerEnum,
+  Resource,
+  SpaceshipTechTile,
+  TechTile,
+} from "@gaia-project/engine";
+import type { AnyTechTile, AnyTechTilePos } from "@gaia-project/engine/src/enums";
+import { techTileEventSource } from "@gaia-project/engine/src/tiles/techs";
 import { colorCodes } from "../logic/color-codes";
 
 export type TileTileData = {
@@ -83,4 +94,55 @@ const spaceshipTechDisplayEvents: { [key in SpaceshipTechTile]: string } = {
 
 export function spaceshipTechDisplayEvent(tile: SpaceshipTechTile): Event {
   return new Event(spaceshipTechDisplayEvents[tile]);
+}
+
+export type TechTileGain = {
+  type: Resource;
+  count: number;
+};
+
+/**
+ * Whether a tech tile's event grants a conditional or running reward whose total depends on board
+ * state or how many times it triggers (immediate per-condition `>`, per-pass `|`, or per-trigger `>>`).
+ * Flat one-time tiles (`o,q`, `7vp`), recurring income (`+4c`), special actions (`=> 4pw`), and
+ * passive rules (`PA->4pw`) return false.
+ */
+export function isConditionalGainEvent(event: Event | null | undefined): boolean {
+  if (!event || event.rewards.length !== 1) {
+    return false;
+  }
+  return (
+    event.operator === Operator.Trigger ||
+    event.operator === Operator.Pass ||
+    (event.operator === Operator.Once && event.condition !== Condition.None)
+  );
+}
+
+/**
+ * Total gained by `player` from a conditional/running tech tile at `pos`, summed directly from
+ * `engine.advancedLog` under `techTileEventSource(pos)`. Returns `null` when the tile is not a
+ * conditional-gain tile or has no owner.
+ */
+export function techTileGained(
+  engine: Engine | null | undefined,
+  player: PlayerEnum | undefined,
+  pos: AnyTechTilePos | undefined,
+  event: Event | null | undefined
+): TechTileGain | null {
+  if (!engine || player === undefined || !pos || !isConditionalGainEvent(event)) {
+    return null;
+  }
+  const source = techTileEventSource(pos);
+  const type = event.rewards[0].type;
+  let count = 0;
+  for (const entry of engine.advancedLog ?? []) {
+    if (entry.player !== player || !entry.changes) {
+      continue;
+    }
+    const delta = entry.changes[source]?.[type];
+    if (delta) {
+      count += delta;
+    }
+  }
+  return { type, count };
 }

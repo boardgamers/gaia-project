@@ -1,0 +1,60 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Display a live gained-total Resource icon centered on the bottom-right corner of player-owned conditional and running tech tiles (and in their tooltips), summed from engine.advancedLog.",
+  "versions": {
+    "engine": "4.17.18 (unchanged)",
+    "viewer": "5.22.55",
+    "alternate": "1.2.50 (unchanged)"
+  },
+  "dependencyLockfile": "Unchanged: pnpm-lock.yaml uses workspace link:../engine and link:../viewer, with no package-version entries for these local importers.",
+  "localBundles": [
+    {
+      "viewer": "primary",
+      "directory": "viewer/dist/package",
+      "uploadableFileCount": 36,
+      "entry": {
+        "name": "viewer.umd.js",
+        "bytes": 1226103,
+        "sha256": "336c28378ac7b3138e6206d07a82d0008e80669b0d1031b58f1afe50ef0af36b"
+      },
+      "stylesheet": {
+        "name": "viewer.css",
+        "bytes": 333369,
+        "sha256": "657fd582decf0f430de016eefeece0ced7f716f67a223fbdf7e7a0d1d579e79d",
+        "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-ad94c22b3a9e7d4fcf1c/viewer.css"
+      },
+      "version": "5.22.55",
+      "bundle": "split-ad94c22b3a9e7d4fcf1c",
+      "activated": true,
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-cc72060468c03b80fb7a/viewer.umd.js",
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-ad94c22b3a9e7d4fcf1c/viewer.umd.js",
+      "uploadedFilesVerified": 36
+    }
+  ],
+  "verification": {
+    "engineTests": "passed",
+    "viewerTests": "107 files, 1181 passing",
+    "lintAndFormatting": "Viewer lint passed; Prettier check passed",
+    "browserSmoke": "Both viewers passed protocol/chat, undo and history smoke at desktop/mobile sizes, including Lost Fleet, dark mode and French.",
+    "uploadedFilesVerified": 36,
+    "hosted": "Cold-loaded public production game page https://boardgamers.space/game/Abstract-feather-6009 as anonymous spectator in Chromium; published viewer.umd.js and viewer.css returned HTTP 200, 6 conditional tech tiles across 4 player boards rendered live gained totals (4k, 12vp, 6k, 4vp, 5k, 27vp), with zero page errors or failed asset requests."
+  },
+  "publication": {
+    "status": "activated",
+    "viewerMetadataPreserved": true,
+    "unrelatedGameinfoAndEngineMetadataPreserved": true,
+    "enginePublished": false,
+    "alternatePublished": false,
+    "uploadedFilesVerified": 36,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    },
+    "hostedGameUrl": "https://boardgamers.space/game/Abstract-feather-6009",
+    "gameplayModified": false
+  },
+  "verifiedAt": "2026-12-21T22:28:00.000Z"
+}

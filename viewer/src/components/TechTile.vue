@@ -42,6 +42,16 @@
         style="pointer-events: none"
       />
     </g>
+    <g
+      v-if="gained"
+      :class="['tech-tile-gained', { 'tech-tile-gained--zero': gained.count === 0 }]"
+      :transform="`translate(${gainedCorner}, ${gainedCorner}) scale(1.15)`"
+      :data-gained="gained.count"
+      :data-gained-type="gained.type"
+      filter="url(#shadow-1)"
+    >
+      <Resource :kind="gained.type" :count="gained.count" />
+    </g>
   </svg>
 </template>
 
@@ -53,6 +63,7 @@ import Engine, {
   Expansion,
   Operator,
   PlayerEnum,
+  Reward,
   Spaceship,
   SpaceshipTechTile,
   TechTile as TechTileEnum,
@@ -64,7 +75,9 @@ import Vue from "vue";
 import { Component, Prop } from "vue-property-decorator";
 import type { ButtonData } from "../data";
 import { eventDesc } from "../data/event";
-import { spaceshipTechDisplayEvent, techTileData } from "../data/tech-tiles";
+import { translateResources } from "../data/resources";
+import type { TechTileGain } from "../data/tech-tiles";
+import { spaceshipTechDisplayEvent, techTileData, techTileGained } from "../data/tech-tiles";
 import { prependShortcut } from "../logic/buttons/shortcuts";
 import { tooltipTriggerConfig } from "../logic/tooltip";
 import Building from "./Building.vue";
@@ -208,6 +221,17 @@ export default class TechTile extends Vue {
     return this.$store.state.data;
   }
 
+  get gained(): TechTileGain | null {
+    if (this.player === undefined || this.commandOverride || this.tileOverride || this.isSpaceshipPos(this.pos)) {
+      return null;
+    }
+    return techTileGained(this.engine, this.player, this.pos, this.event);
+  }
+
+  get gainedCorner(): number {
+    return this.isAdvanced ? 25 : 27;
+  }
+
   get tooltip() {
     if (this.disableTooltip) {
       return null;
@@ -221,7 +245,12 @@ export default class TechTile extends Vue {
       ? spaceshipTechSpec[this.tile]
       : eventDesc(this.event, this.engine.expansions);
     const s = techTileData(this.tile).shortcut;
-    return this.shortcut && s.length == 1 ? prependShortcut(s, desc) : desc;
+    const base = this.shortcut && s.length == 1 ? prependShortcut(s, desc) : desc;
+    if (!this.gained) {
+      return base;
+    }
+    const gainedText = translateResources([new Reward(this.gained.count, this.gained.type)], true);
+    return `${base}<br>Gained: <strong>${gainedText}</strong>`;
   }
 
   isSpaceshipPos(pos: TechTilePos | AdvTechTilePos | Spaceship): pos is Spaceship {
@@ -314,6 +343,14 @@ svg {
 
     &.covered {
       opacity: 0.5;
+    }
+
+    .tech-tile-gained {
+      pointer-events: none;
+
+      &--zero {
+        opacity: 0.65;
+      }
     }
   }
 }
