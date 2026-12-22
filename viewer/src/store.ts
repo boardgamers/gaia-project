@@ -66,7 +66,14 @@ export type LoadFromJson = {
   stopMove?: string;
 };
 
+export type AiHint = {
+  key: string;
+  model?: string;
+  data: { mode: "silent" | "preference-split"; unit?: string; budget?: number; bids: Record<string, number> };
+};
+
 export type State = {
+  aiHint: AiHint | null;
   data: Engine;
   context: GameContext;
   preferences: {
@@ -213,9 +220,13 @@ const gaiaViewer = {
       analysisMode: false,
       sealedBidBackend: null,
       sealedBidStatus: null,
+      aiHint: null,
     } as State;
   },
   mutations: {
+    setAiHint(state: State, hint: AiHint | null) {
+      state.aiHint = hint;
+    },
     highlightMove(state: State, move: string | null) {
       state.highlightedMove = move;
     },

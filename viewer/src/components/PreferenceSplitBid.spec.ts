@@ -76,6 +76,28 @@ function roster(container: Element): string[] {
 }
 
 describe("PreferenceSplitBid", () => {
+  it("shows public AI points and fills a legal exact-budget split without submitting", async () => {
+    const { store } = biddingStore({ seat: 0 });
+    store.commit("setAiHint", {
+      key: "preference-split:itars,taklons,xenos,terrans:40",
+      data: { mode: "preference-split", budget: 40, bids: { itars: 29, taklons: 9, xenos: 2, terrans: 1 } },
+    });
+    const { container, getByText, emitted } = render(PreferenceSplitBid, { store });
+    expect(container.textContent).includes("AI: 29");
+    await fireEvent.click(getByText("Fill AI bids"));
+    const values = inputs(container).map((field) => Number(field.value));
+    expect(values.reduce((sum, value) => sum + value, 0)).equals(40);
+    expect(values.every((value) => Number.isInteger(value) && value >= 0)).equals(true);
+    expect(submitButton(container).disabled).equals(false);
+    expect(emitted().command).equals(undefined);
+    store.commit("setAiHint", {
+      key: "wrong",
+      data: { mode: "silent", bids: { itars: 9, taklons: 9, xenos: 9, terrans: 9 } },
+    });
+    await Vue.nextTick();
+    expect(container.textContent).not.includes("Fill AI bids");
+  });
+
   it("reopens its saved choice, lets the player cancel or revise, and hides it after resolution", async () => {
     const { store } = biddingStore({ seat: 0, extraMoves: ["p1 preferenceBid itars 20 taklons 12 xenos 6 terrans 2"] });
     const { container, getByText, emitted } = render(PreferenceSplitBid, { store });

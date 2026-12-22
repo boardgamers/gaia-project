@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { set } from "lodash";
+import { range, set } from "lodash";
 import { refreshSilentBidCommands } from "./src/available/setup";
 import Engine, { EngineOptions } from "./src/engine";
 import { Command, Phase, Round } from "./src/enums";
@@ -135,6 +135,7 @@ export function move(engine: Engine, move: string | PremoveCommand, player: numb
   }
 
   if (typeof move === "string") {
+    if (engine.phase === Phase.SetupHandicap && /^setHandicap\b/.test(move.trim())) move = `p1 ${move.trim()}`;
     const command = move.trim().split(/\s+/)[1];
     // Engine.move also reconstructs historical games containing resumeCharges.
     // Reject new cancellations here, before touching history, resources or automation.
@@ -542,4 +543,103 @@ export function analysisView(data: Engine, options: { player: number; start?: nu
       availableMoves: copy.availableCommands,
     },
   };
+}
+
+/** A public AI valuation request: preserve the entire real board, only replace the bid interface. */
+function syntheticSilentBid(data: Engine, factions: string[]): Engine {
+  const state = stripSecret(data, 0);
+  state.phase = Phase.SetupSilentBid;
+  state.setup = factions as typeof state.setup;
+  state.availableCommands = [
+    {
+      name: Command.SilentBid,
+      player: 0,
+      data: {
+        maxBid: 100,
+        factions: state.setup,
+        bids: state.setup.map((faction) => ({ faction, bid: range(0, 101) })),
+      },
+    },
+  ];
+  return state;
+}
+
+export function pendingAiAction(data: Engine) {
+  const engine = data instanceof Engine ? data : Engine.fromData(data);
+  const factions = [...engine.setup];
+  if (engine.phase === Phase.SetupHandicap) {
+    return {
+      kind: "apply" as const,
+      key: `handicap:${factions.join(",")}`,
+      state: syntheticSilentBid(data, factions),
+      player: 0,
+    };
+  }
+  if (engine.phase === Phase.SetupSilentBid) {
+    return { kind: "hint" as const, key: `silent:${factions.join(",")}`, state: stripSecret(data, 0), player: 0 };
+  }
+  if (engine.phase === Phase.SetupPreferenceBid) {
+    return {
+      kind: "hint" as const,
+      key: `preference-split:${factions.join(",")}:${engine.preferenceSplitBudget}`,
+      state: stripSecret(data, 0),
+      player: 0,
+    };
+  }
+  if (engine.phase === Phase.SetupAuction && factions.length === engine.players.length) {
+    return {
+      kind: "hint" as const,
+      key: `silent:${factions.join(",")}`,
+      state: syntheticSilentBid(data, factions),
+      player: 0,
+    };
+  }
+  return null;
+}
+
+function parseBidLines(lines: string[], command: string, factions: string[]): Record<string, number> | null {
+  for (const line of lines) {
+    const tokens = line.trim().split(/\s+/);
+    if (/^p\d+$/.test(tokens[0])) tokens.shift();
+    if (tokens.shift() !== command || tokens.length !== factions.length * 2) continue;
+    const bids: Record<string, number> = {};
+    let valid = true;
+    for (let i = 0; i < tokens.length; i += 2) {
+      if (
+        !factions.includes(tokens[i]) ||
+        Object.prototype.hasOwnProperty.call(bids, tokens[i]) ||
+        !/^\d+$/.test(tokens[i + 1]) ||
+        !Number.isSafeInteger(Number(tokens[i + 1]))
+      ) {
+        valid = false;
+        break;
+      }
+      bids[tokens[i]] = Number(tokens[i + 1]);
+    }
+    if (valid) return bids;
+  }
+  return null;
+}
+
+export function applyAiAction(data: Engine, lines: string[]): Engine | null {
+  const engine = data instanceof Engine ? data : Engine.fromData(data);
+  if (engine.phase !== Phase.SetupHandicap) return null;
+  const bids = parseBidLines(lines, Command.SilentBid, engine.setup);
+  if (!bids) return null;
+  const minimum = Math.min(...Object.values(bids));
+  const pairs = engine.setup.map((faction) => `${faction} ${Math.min(100, Math.max(0, bids[faction] - minimum))}`);
+  return move(engine, `p1 ${Command.SetHandicap} ${pairs.join(" ")}`, 0);
+}
+
+export function parseAiHint(data: Engine, lines: string[]) {
+  const engine = data instanceof Engine ? data : Engine.fromData(data);
+  const factions = engine.setup;
+  if (engine.phase === Phase.SetupPreferenceBid) {
+    const bids = parseBidLines(lines, Command.PreferenceBid, factions);
+    return bids
+      ? { mode: "preference-split" as const, unit: "points", budget: engine.preferenceSplitBudget, bids }
+      : null;
+  }
+  const bids = parseBidLines(lines, Command.SilentBid, factions);
+  return bids ? { mode: "silent" as const, unit: "vp", bids } : null;
 }

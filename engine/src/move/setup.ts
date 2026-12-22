@@ -212,6 +212,32 @@ function executeBid(engine: Engine, player: PlayerEnum, faction: string, bid: nu
   engine.players[player].data.bid = +bid;
 }
 
+/** One auditable, replayable handicap decision for every assigned faction. */
+export function moveSetHandicap(
+  engine: Engine,
+  command: AvailableCommand<Command.SetHandicap>,
+  player: PlayerEnum,
+  ...params: string[]
+) {
+  assert(params.length === engine.setup.length * 2, "Provide one handicap for every assigned faction");
+  const bids = new Map<string, number>();
+  for (let i = 0; i < params.length; i += 2) {
+    const faction = params[i];
+    const value = params[i + 1];
+    assert(engine.setup.includes(faction as Faction) && !bids.has(faction), "Unknown or duplicate handicap faction");
+    assert(/^\d+$/.test(value) && Number(value) <= 100, "Handicaps must be whole VP from 0 to 100");
+    bids.set(faction, Number(value));
+  }
+  for (const pl of engine.players) {
+    assert(bids.has(pl.faction), "Missing handicap for assigned faction");
+    pl.data.bid = bids.get(pl.faction);
+  }
+  (engine as any).messages = [
+    ...((engine as any).messages ?? []),
+    "AI handicaps: " + engine.setup.map((f) => `${f} ${bids.get(f)} VP`).join(", "),
+  ];
+}
+
 export function moveBanFaction(
   engine: Engine,
   command: AvailableCommand<Command.BanFaction>,

@@ -125,6 +125,8 @@ export function generate(engine: Engine, subPhase: SubPhase = null, data?: any):
       return possibleSilentBids(engine, player);
     case Phase.SetupPreferenceBid:
       return possiblePreferenceBids(engine, player);
+    case Phase.SetupHandicap:
+      return [{ name: Command.SetHandicap, player: 0, data: { factions: [...engine.setup] } }];
     case Phase.SetupBuilding: {
       const planet = engine.player(player).planet;
       const faction = engine.player(player).faction;

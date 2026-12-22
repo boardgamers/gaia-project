@@ -35,6 +35,7 @@
           :aria-label="`Your bid for ${factionLabel(faction)}`"
           class="silent-auction-bid__input"
         />
+        <small v-if="aiBids" class="text-muted ml-2">AI: {{ aiBid(faction) }} VP</small>
       </div>
 
       <div v-if="submissionError" class="small text-danger mb-2">{{ submissionError }}</div>
@@ -49,6 +50,7 @@
       >
         {{ busy ? "Submitting…" : "Submit my bids" }}
       </b-btn>
+      <b-btn v-if="aiBids" variant="outline-secondary" size="sm" class="ml-2" @click="fillAiBids">Fill AI bids</b-btn>
       <b-btn v-if="editing" variant="link" @click="editing = false">Cancel</b-btn>
     </template>
 
@@ -126,6 +128,13 @@ export default class SilentAuctionBid extends SealedBidPanel {
 
   /** The ceiling on any single bid. From the available command when the engine offers one, from
    * the server's status otherwise (a seat the turn pointer is not on has no command of its own). */
+  fillAiBids() {
+    if (!this.aiBids) return;
+    this.values = Object.fromEntries(
+      this.factions.map((f) => [f, Math.min(this.maxBid, Math.max(0, Math.round(this.aiBid(f))))])
+    );
+  }
+
   get maxBid(): number {
     return this.command?.data?.maxBid ?? this.status?.maxBid ?? MAX_SILENT_BID;
   }

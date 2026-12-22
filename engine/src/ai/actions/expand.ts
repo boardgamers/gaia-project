@@ -727,6 +727,7 @@ function expandCommand(
     case Command.Bid:
     case Command.Init:
     case Command.PreferenceBid:
+    case Command.SetHandicap:
     case Command.RotateSectors:
     case Command.Setup:
     case Command.SilentBid:

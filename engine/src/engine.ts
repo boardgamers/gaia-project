@@ -65,6 +65,7 @@ import {
   phaseSetupBuilding,
   phaseSetupFaction,
   phaseSetupFactionBan,
+  phaseSetupHandicap,
   phaseSetupInit,
   phaseSetupPreferenceBid,
   phaseSetupSilentBid,
@@ -77,6 +78,7 @@ import {
   moveChooseFaction,
   movePreferenceBid,
   moveRotateSectors,
+  moveSetHandicap,
   moveSetup,
   moveSilentBid,
   repairBannedRandomFactions,
@@ -129,6 +131,7 @@ export enum AuctionVariant {
    * algorithms/preference-split-auction.ts.
    */
   PreferenceSplit = "preference-split",
+  AiHandicap = "ai-handicap",
 }
 
 export type FactionVariant =
@@ -559,6 +562,8 @@ export default class Engine {
   }
 
   move(_move: string, allowIncomplete = true) {
+    // The setup handicap may be entered as a bare command (the AI adapter uses p1 explicitly).
+    if (this.phase === Phase.SetupHandicap && /^setHandicap\b/.test(_move.trim())) _move = `p1 ${_move.trim()}`;
     // Validate wait controls before pendingMove, log entries or any other state changes.
     const [slug, command] = _move.trim().split(/\s+/);
     if (command === Command.ResumeCharges) {
@@ -1289,6 +1294,7 @@ export default class Engine {
       [Phase.SetupAuction]: phaseSetupAuction,
       [Phase.SetupSilentBid]: phaseSetupSilentBid,
       [Phase.SetupPreferenceBid]: phaseSetupPreferenceBid,
+      [Phase.SetupHandicap]: phaseSetupHandicap,
       [Phase.SetupBuilding]: phaseSetupBuilding,
       [Phase.SetupBooster]: phaseSetupBooster,
       [Phase.RoundIncome]: phaseRoundIncome,
@@ -1386,6 +1392,7 @@ export default class Engine {
       [Command.Bid]: moveBid,
       [Command.SilentBid]: moveSilentBid,
       [Command.PreferenceBid]: movePreferenceBid,
+      [Command.SetHandicap]: moveSetHandicap,
       [Command.Build]: moveBuild,
       [Command.PlaceLostPlanet]: moveLostPlanet,
       [Command.Special]: moveSpecial,

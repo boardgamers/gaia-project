@@ -26,7 +26,10 @@ export function chooseFactionOrBid(
 export function choosableFactions(engine: Engine) {
   let factions: Faction[];
   if (engine.randomFactions) {
-    if (engine.options.auction && engine.options.auction !== AuctionVariant.ChooseBid) {
+    if (
+      engine.options.auction &&
+      ![AuctionVariant.ChooseBid, AuctionVariant.AiHandicap].includes(engine.options.auction)
+    ) {
       // In auction the player can pick from the pool of random factions
       factions = difference(engine.randomFactions, engine.setup);
     } else {

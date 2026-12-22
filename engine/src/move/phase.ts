@@ -75,12 +75,19 @@ export function phaseSetupFaction(engine: Engine, move: string) {
       beginSetupSilentBidPhase(engine);
     } else if (engine.options.auction === AuctionVariant.PreferenceSplit) {
       beginSetupPreferenceBidPhase(engine);
+    } else if (engine.options.auction === AuctionVariant.AiHandicap) {
+      beginSetupHandicapPhase(engine);
     } else if (engine.options.auction) {
       beginSetupAuctionPhase(engine);
     } else {
       endSetupFactionPhase(engine);
     }
   }
+}
+
+export function phaseSetupHandicap(engine: Engine, move: string) {
+  engine.loadTurnMoves(move, { split: false, processFirst: true });
+  endSetupFactionPhase(engine);
 }
 
 export function phaseSetupAuction(engine: Engine, move: string) {
@@ -366,7 +373,23 @@ function beginSetupPreferenceBidPhase(engine: Engine) {
   engine.moveToNextPlayer(engine.turnOrder, { loop: false });
 }
 
+function beginSetupHandicapPhase(engine: Engine) {
+  engine.changePhase(Phase.SetupHandicap);
+  engine.turnOrder = [0];
+  engine.moveToNextPlayer(engine.turnOrder, { loop: false });
+}
+
 function beginSetupFactionPhase(engine: Engine) {
+  if (engine.options.auction === AuctionVariant.AiHandicap && engine.options.randomFactions) {
+    if (!engine.randomFactions) drawRandomFactions(engine);
+    engine.setup = [...engine.randomFactions];
+    engine.players.forEach((pl, seat) => {
+      pl.faction = engine.setup[seat];
+      pl.data.bid = 0;
+    });
+    beginSetupHandicapPhase(engine);
+    return;
+  }
   if (randomFactionsAfterBans(engine) && !engine.randomFactions) {
     drawRandomFactions(engine);
   }

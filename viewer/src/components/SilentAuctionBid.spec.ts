@@ -83,6 +83,23 @@ function roster(container: Element): string[] {
 }
 
 describe("SilentAuctionBid", () => {
+  it("shows complete public AI valuations and fills but never submits them", async () => {
+    const { store } = biddingStore({ seat: 0 });
+    store.commit("setAiHint", {
+      key: "silent:itars,xenos,taklons",
+      data: { mode: "silent", bids: { itars: 4, xenos: 0, taklons: 13 } },
+    });
+    const { container, getByText, emitted } = render(SilentAuctionBid, { store });
+    expect(container.textContent).includes("AI: 4 VP");
+    expect(container.textContent).includes("AI: 0 VP");
+    await fireEvent.click(getByText("Fill AI bids"));
+    expect(inputs(container).map((field) => field.value)).deep.equals(["4", "0", "13"]);
+    expect(emitted().command).equals(undefined);
+    store.commit("setAiHint", { key: "incomplete", data: { mode: "silent", bids: { itars: 4 } } });
+    await Vue.nextTick();
+    expect(container.textContent).not.includes("Fill AI bids");
+  });
+
   it("reopens its saved choice, lets the player cancel or revise, and hides it after resolution", async () => {
     const { store } = biddingStore({ seat: 0, extraMoves: ["p1 silentBid itars 15 xenos 0 taklons 10"] });
     const { container, getByText, emitted } = render(SilentAuctionBid, { store });

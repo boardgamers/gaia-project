@@ -313,6 +313,7 @@
           </div>
         </div>
         <div v-else-if="!init" class="d-flex flex-wrap align-content-stretch">
+          <div v-if="classicAiFairValue" class="small text-muted mb-1 w-100">{{ classicAiFairValue }}</div>
           <MoveButton
             v-for="(button, i) in buttons"
             :class="{ 'd-none': button.hide, shown: !button.hide, disabled: button.disabled }"
@@ -902,6 +903,15 @@ export default class Commands extends Vue implements CommandController {
 
   get command(): AvailableCommand {
     return this.availableCommands ? this.availableCommands[0] : null;
+  }
+
+  get classicAiFairValue(): string {
+    if (!this.availableCommands?.some((command) => command.name === Command.Bid)) return "";
+    const hint = this.$store.state.aiHint;
+    if (hint?.data?.mode !== "silent") return "";
+    const factions = this.gameData.setup;
+    if (!factions.length || !factions.every((f) => Number.isFinite(hint.data.bids?.[f]))) return "";
+    return "AI fair value: " + factions.map((f) => `${factionName(f)} ${hint.data.bids[f]} VP`).join(" · ");
   }
 
   get factionsToChoose(): AvailableCommand {

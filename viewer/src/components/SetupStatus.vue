@@ -80,10 +80,13 @@ export default class SetupStatus extends Vue {
   get showClassicAuctionInfo(): boolean {
     const auction = this.gameData.options.auction;
     return (
-      (auction === AuctionVariant.ChooseBid || auction === AuctionVariant.BidWhileChoosing) &&
+      (auction === AuctionVariant.ChooseBid ||
+        auction === AuctionVariant.BidWhileChoosing ||
+        auction === AuctionVariant.AiHandicap) &&
       (this.gameData.phase === Phase.SetupFactionBan ||
         this.gameData.phase === Phase.SetupFaction ||
-        this.gameData.phase === Phase.SetupAuction)
+        this.gameData.phase === Phase.SetupAuction ||
+        this.gameData.phase === Phase.SetupHandicap)
     );
   }
 
@@ -106,6 +109,8 @@ export default class SetupStatus extends Vue {
         return "the Silent Auction";
       case AuctionVariant.PreferenceSplit:
         return "the Preference Split Auction";
+      case AuctionVariant.AiHandicap:
+        return "AI Handicap";
       case AuctionVariant.ChooseBid:
         return "Choose, Then Bid";
       case AuctionVariant.BidWhileChoosing:
@@ -116,6 +121,9 @@ export default class SetupStatus extends Vue {
   }
 
   get classicAuctionDescription(): string {
+    if (this.gameData.options.auction === AuctionVariant.AiHandicap) {
+      return "Each player receives a faction (picked in order or assigned randomly). The AI then sets a public Victory Point handicap for each faction before starting mine placement.";
+    }
     if (this.gameData.options.auction === AuctionVariant.ChooseBid) {
       return (
         "Each player first picks a faction in turn order. Once every faction is picked, players take turns " +

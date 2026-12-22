@@ -202,6 +202,12 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
       updateUndo(state.available, state.expiresAt);
     }
   });
+  // Older protocol versions do not declare ai:hint in eventSchemas; postMessage still works.
+  const onAiHintMessage = (event: MessageEvent) => {
+    if (event.data?.type === "ai:hint") store.commit("setAiHint", event.data.hint ?? null);
+  };
+  window.addEventListener("message", onAiHintMessage);
+  viewer.emitter.on("ai:hint", (hint) => store.commit("setAiHint", hint ?? null));
   const removeUndoMessages = listenPlatformUndoMessages(window, updateUndo);
   for (const event of ["seatUsers", "seatLastActive", "presence"]) {
     item.on(event, (data) => store.commit(event, data));
@@ -215,6 +221,7 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
     thumbnail.destroy();
     removeChat();
     removeUndoMessages();
+    window.removeEventListener("message", onAiHintMessage);
     if (undoTimer) clearTimeout(undoTimer);
     clearTimeout(planTimer);
     viewer.destroy();

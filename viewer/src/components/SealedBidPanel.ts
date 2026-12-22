@@ -230,6 +230,23 @@ export default class SealedBidPanel extends Vue {
     return (this.command?.data?.factions ?? this.gameData?.setup ?? []) as Faction[];
   }
 
+  /** Hints are public valuations, never another human's private bid. Require a complete vector. */
+  get aiBids(): Record<string, number> | null {
+    const hint = this.$store.state.aiHint;
+    if (hint?.data?.mode !== this.variant || !hint.data.bids || !this.factions.length) return null;
+    const bids = hint.data.bids;
+    return this.factions.every((f) => Number.isFinite(bids[f]) && bids[f] >= 0) ? bids : null;
+  }
+
+  aiBid(faction: Faction): number {
+    return this.aiBids?.[faction] ?? 0;
+  }
+
+  fillAiBids() {
+    if (!this.aiBids) return;
+    this.values = Object.fromEntries(this.factions.map((f) => [f, Math.round(this.aiBid(f))]));
+  }
+
   get playerCount(): number {
     return this.status?.playerCount ?? this.gameData?.players?.length ?? 0;
   }

@@ -30,6 +30,7 @@
           :aria-label="`Your bid for ${factionLabel(faction)}`"
           class="preference-split-bid__input"
         />
+        <small v-if="aiBids" class="text-muted ml-2">AI: {{ aiBid(faction) }}</small>
       </div>
 
       <div class="preference-split-bid__tally" :class="{ 'preference-split-bid__tally--ok': valid }">
@@ -51,6 +52,7 @@
       >
         {{ busy ? "Submitting…" : "Submit my split" }}
       </b-btn>
+      <b-btn v-if="aiBids" variant="outline-secondary" size="sm" class="ml-2" @click="fillAiBids">Fill AI bids</b-btn>
       <b-btn v-if="editing" variant="link" @click="editing = false">Cancel</b-btn>
     </template>
 
@@ -121,6 +123,21 @@ export default class PreferenceSplitBid extends SealedBidPanel {
    * play keeps the submissions server-side until the reveal, so this stays empty there). */
   get engineSubmittedSeats(): number[] {
     return (this.gameData?.preferenceSplitBids ?? []).map((bid) => bid.player as number);
+  }
+
+  /** Allocate the exact integer budget by largest remainder, even for rounded/noisy AI hints. */
+  fillAiBids() {
+    if (!this.aiBids || !Number.isInteger(this.budget) || this.budget < 0) return;
+    const weights = this.factions.map((f) => Math.max(0, this.aiBid(f)));
+    const total = weights.reduce((sum, value) => sum + value, 0);
+    const shares = weights.map((weight) => (total ? (weight * this.budget) / total : this.budget / weights.length));
+    const values = shares.map(Math.floor);
+    const remaining = this.budget - values.reduce((sum, value) => sum + value, 0);
+    const order = shares
+      .map((share, index) => index)
+      .sort((a, b) => shares[b] - values[b] - (shares[a] - values[a]) || a - b);
+    for (let i = 0; i < remaining; i++) values[order[i]]++;
+    this.values = Object.fromEntries(this.factions.map((f, index) => [f, values[index]]));
   }
 
   get budget(): number {
