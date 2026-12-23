@@ -185,7 +185,7 @@
                 <td v-else-if="event.phase === 'endGame'" colspan="3" class="phase-change">End scoring</td>
                 <td v-else-if="j === 1" :rowspan="rowSpan(event)" class="move border-left">
                   <!-- Engine command notation has no contextual translations. -->
-                  <div translate="no">{{ event.move }}</div>
+                  <div translate="no">{{ formatMove(event.move) }}</div>
                 </td>
                 <td v-if="event.changes.length > 0" :class="[j === 1 ? 'first-change' : 'changes', 'border-left']">
                   {{ event.changes[j - 1].source }}
@@ -321,6 +321,10 @@ export default class AdvancedLog extends Vue {
 
   get isHidden(): boolean {
     return !!this.hideLog;
+  }
+
+  formatMove(move?: string): string {
+    return move ? move.replace(/\.\s*endturn(?=\s*(?:\([^)]*\))?$)/i, ".") : "";
   }
 
   toggleLog() {

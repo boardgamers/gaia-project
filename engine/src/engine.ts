@@ -635,6 +635,9 @@ export default class Engine {
       if (replacementIndex < 0) this.log(actingPlayer, undefined, 0, undefined);
       // Secret-log masking identifies sealed bids by seat, even when a caller used a faction alias.
       if (isSealedBid) moveToShow = move.replace(/^\S+/, `p${actingPlayer + 1}`);
+      // Bots often emit an explicit ". endturn" whereas viewer moves end with "." (parseMove("")
+      // already maps to Command.EndTurn). Normalize so bot logs match human turns cleanly.
+      moveToShow = moveToShow.replace(/\.\s*endturn\s*$/i, ".");
       if (this.player(actingPlayer).isAutoma && /^\S+ automa /.test(moveToShow)) execute();
       else moveToShow = createMoveToShow(moveToShow, this.player(actingPlayer), this.map, execute);
     } else {

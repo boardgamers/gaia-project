@@ -230,5 +230,12 @@ describe("AdvancedLog theme surfaces", () => {
       backgroundColor: "#f4cccc",
       color: "#412020",
     });
+    expect(vm.formatMove("firaks special 4pw. endturn (0/4/2/0 ⇒ 0/0/6/0)")).to.equal(
+      "firaks special 4pw. (0/4/2/0 ⇒ 0/0/6/0)"
+    );
+    expect(vm.formatMove("terrans up nav. endturn")).to.equal("terrans up nav.");
+    expect(vm.formatMove("ivits action power6. build m 1A5. (1/0/5/0 ⇒ 4/0/2/0)")).to.equal(
+      "ivits action power6. build m 1A5. (1/0/5/0 ⇒ 4/0/2/0)"
+    );
   });
 });

@@ -146,4 +146,28 @@ describe("AI faction handicaps", () => {
     });
     expect(parseAiHint(game, ["preferenceBid itars 20"])).equals(null);
   });
+
+  it("normalizes redundant trailing endturn in recorded moveHistory and replays identically", () => {
+    const game = new Engine(["init 2 endturn-log-test", "p1 faction terrans", "p2 faction xenos"]);
+    while (game.phase !== Phase.RoundMove) {
+      game.generateAvailableCommandsIfNeeded();
+      const cmd = game.availableCommands[0];
+      const actor = game.player(game.playerToMove).faction ?? `p${game.playerToMove + 1}`;
+      if (cmd.name === Command.Build) {
+        game.move(`${actor} build ${cmd.data.buildings[0].building} ${cmd.data.buildings[0].coordinates}`);
+      } else if (cmd.name === Command.ChooseRoundBooster) {
+        game.move(`${actor} booster ${cmd.data.boosters[0]}`);
+      } else {
+        throw new Error(`Unexpected setup command ${cmd.name}`);
+      }
+    }
+    const before = game.moveHistory.length;
+    game.move("terrans up nav. endturn");
+    const recorded = game.moveHistory[before];
+    expect(recorded).not.includes("endturn");
+    expect(recorded).to.match(/\.$/);
+    const replayed = new Engine(game.moveHistory, game.options);
+    expect(replayed.moveHistory).deep.equals(game.moveHistory);
+    expect(replayed.playerToMove).equals(game.playerToMove);
+  });
 });
