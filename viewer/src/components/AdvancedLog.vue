@@ -188,7 +188,7 @@
                   <div translate="no">{{ formatMove(event.move) }}</div>
                 </td>
                 <td v-if="event.changes.length > 0" :class="[j === 1 ? 'first-change' : 'changes', 'border-left']">
-                  {{ event.changes[j - 1].source }}
+                  {{ formatSource(event.changes[j - 1].source) }}
                 </td>
                 <td v-else-if="event.phase == null" class="border-left" />
                 <td v-if="event.changes.length > 0" :class="[j === 1 ? 'first-change' : 'changes']">
@@ -258,7 +258,7 @@
   </div>
 </template>
 <script lang="ts">
-import Engine, { Phase } from "@gaia-project/engine";
+import Engine, { formatLogSource, formatMoveNotation, Phase } from "@gaia-project/engine";
 import type { PlayerColumn } from "src/logic/table/types";
 import Vue from "vue";
 import { Component, Prop } from "vue-property-decorator";
@@ -324,7 +324,11 @@ export default class AdvancedLog extends Vue {
   }
 
   formatMove(move?: string): string {
-    return move ? move.replace(/\.\s*endturn(?=\s*(?:\([^)]*\))?$)/i, ".") : "";
+    return move ? formatMoveNotation(move, this.engine) : "";
+  }
+
+  formatSource(source?: string): string {
+    return source ? formatLogSource(source, this.engine) : "";
   }
 
   toggleLog() {

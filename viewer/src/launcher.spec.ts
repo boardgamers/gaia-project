@@ -109,6 +109,28 @@ describe("launcher's store-to-emitter bridge", () => {
     item.store.dispatch("updatePlayerSetting", { name: "autoCharge", value: "4" });
     expect(received).to.deep.equal({ name: "autoCharge", value: "4" });
     expect(item.store.state.playerSettings.autoCharge).to.equal("3");
+
+    let formatted: unknown;
+    item.on("move:formatted", (reply) => {
+      formatted = reply;
+    });
+    item.emit("move:format", {
+      requestId: "r-1",
+      items: [
+        { id: "a", label: "pass booster-lostfleet-deep" },
+        { id: "b", label: "spaceshipAction eclipse credit at IS7" },
+        { id: "c", label: "action power1" },
+      ],
+    });
+    expect(formatted).to.deep.equal({
+      requestId: "r-1",
+      labels: {
+        a: "pass (3c/ds→2vp)",
+        b: "Eclipse (6c>ast m) at IS7",
+        c: "action 7pw>3k",
+      },
+    });
+
     item.app.$destroy();
     container.remove();
   });

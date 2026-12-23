@@ -30,6 +30,19 @@ export { MAX_SILENT_BID, resolveSilentAuction, silentAuctionBidError } from "./s
 export type { SilentAuctionBid, SilentAuctionResult, SilentAuctionStep } from "./src/algorithms/silent-auction";
 export { conversionToFreeAction } from "./src/available/actions";
 export { canResearchField, canTakeAdvancedTechTile } from "./src/available/research";
+export {
+  ARTIFACT_SHORT_LABELS,
+  BOARD_ACTION_SHORT_LABELS,
+  BOOSTER_SHORT_LABELS,
+  FEDERATION_SHORT_LABELS,
+  formatLogSource,
+  formatMoveNotation,
+  SPACESHIP_ACTION_SHORT_LABELS,
+  SPACESHIP_SHORT_NAMES,
+  TECH_TILE_SHORT_LABELS,
+  TINKERING_SHORT_LABELS,
+} from "./src/notation";
+export type { NotationBoardContext } from "./src/notation";
 // BrainstoneWarning is an enum (runtime value); everything else in this block is type-only, so
 // it must re-export via `export type` for per-file ESM transformers (vite dev / rolldown).
 export { BrainstoneWarning } from "./src/available/types";
@@ -81,6 +94,7 @@ export {
   TechPos,
   TechTile,
   TechTilePos,
+  TinkeringTile,
 } from "./src/enums";
 export { FactionBoard, factionBoard, factionVariantBoard } from "./src/faction-boards";
 export { factionPlanet } from "./src/factions";

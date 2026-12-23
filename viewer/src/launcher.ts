@@ -1,6 +1,7 @@
 import type { EventName } from "@boardgamers/protocol";
 import { downlinkSchemas, uplinkSchemas } from "@boardgamers/protocol";
 import { createViewer } from "@boardgamers/protocol/viewer";
+import { formatMoveNotation } from "@gaia-project/engine";
 import type { PremoveCommand } from "@gaia-project/engine/src/premove-types";
 import BootstrapVue from "bootstrap-vue";
 import { EventEmitter } from "events";
@@ -208,6 +209,17 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
   };
   window.addEventListener("message", onAiHintMessage);
   viewer.emitter.on("ai:hint", (hint) => store.commit("setAiHint", hint ?? null));
+  item.on("move:format", (request: { requestId?: string; items?: Array<{ id: string; label: string }> }) => {
+    if (!request || typeof request.requestId !== "string" || !Array.isArray(request.items)) return;
+    const ctx = store.state.data;
+    const labels: Record<string, string> = {};
+    for (const entry of request.items) {
+      if (entry && typeof entry.id === "string" && typeof entry.label === "string") {
+        labels[entry.id] = formatMoveNotation(entry.label, ctx);
+      }
+    }
+    item.emit("move:formatted", { requestId: request.requestId, labels });
+  });
   const removeUndoMessages = listenPlatformUndoMessages(window, updateUndo);
   for (const event of ["seatUsers", "seatLastActive", "presence"]) {
     item.on(event, (data) => store.commit(event, data));

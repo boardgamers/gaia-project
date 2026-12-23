@@ -235,7 +235,11 @@ describe("AdvancedLog theme surfaces", () => {
     );
     expect(vm.formatMove("terrans up nav. endturn")).to.equal("terrans up nav.");
     expect(vm.formatMove("ivits action power6. build m 1A5. (1/0/5/0 ⇒ 4/0/2/0)")).to.equal(
-      "ivits action power6. build m 1A5. (1/0/5/0 ⇒ 4/0/2/0)"
+      "ivits action 3pw>1step. build m 1A5. (1/0/5/0 ⇒ 4/0/2/0)"
     );
+    expect(vm.formatMove("xenos pass booster-lostfleet-deep")).to.equal("xenos pass (3c/ds→2vp)");
+    expect(vm.formatMove("xenos spaceshipAction eclipse credit at IS7")).to.equal("xenos Eclipse (6c>ast m) at IS7");
+    expect(vm.formatSource("power1")).to.equal("7pw>3k");
+    expect(vm.formatSource("booster-lostfleet-instant")).to.equal("2pw/=>gaia");
   });
 });
