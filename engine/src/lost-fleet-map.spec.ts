@@ -116,6 +116,40 @@ describe("Lost Fleet map layout", () => {
         }
       }
     });
+
+    it("should order every notch clockwise in screen coordinates so chiral tiles are never mirrored", () => {
+      const vSpacing = Math.sqrt(3) / 2;
+      const toScreen = (h: CubeCoordinates) => ({ x: h.r * 1.5, y: -(2 * h.q + h.r) * vSpacing });
+      const cross = (a: { x: number; y: number }, b: { x: number; y: number }, c: { x: number; y: number }) =>
+        (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+
+      for (const nbPlayers of [2, 3, 4]) {
+        const notches = findDeepSpaceNotches(lostFleetSectorCenters(nbPlayers));
+        notches.forEach((notch, idx) => {
+          const [p0, p1, p2] = notch.map(toScreen);
+          // SVG screen coordinates (x right, y down): positive cross product means clockwise.
+          expect(cross(p0, p1, p2), `${nbPlayers}p notch ${idx} should be clockwise`).to.be.greaterThan(0);
+        });
+      }
+    });
+
+    it("should keep legacy wrap-around ordering available for pre-4.18.3 replay compatibility", () => {
+      for (const nbPlayers of [2, 3, 4]) {
+        const centers = lostFleetSectorCenters(nbPlayers);
+        const fixed = findDeepSpaceNotches(centers);
+        const legacy = findDeepSpaceNotches(centers, true);
+        expect(legacy).to.have.length(fixed.length);
+        fixed.forEach((notch, idx) => {
+          expect(notch[0], `${nbPlayers}p notch ${idx} seed`).to.deep.equal(legacy[idx][0]);
+          expect(new Set(notch.map(key))).to.deep.equal(new Set(legacy[idx].map(key)));
+        });
+      }
+      // 2p notch 5 is the d=5 -> d=0 wrap-around notch; legacy swaps [1] and [2].
+      const fixed2p = findDeepSpaceNotches(lostFleetSectorCenters(2));
+      const legacy2p = findDeepSpaceNotches(lostFleetSectorCenters(2), true);
+      expect(fixed2p[5][1]).to.deep.equal(legacy2p[5][2]);
+      expect(fixed2p[5][2]).to.deep.equal(legacy2p[5][1]);
+    });
   });
 
   describe("Deep Space tile data (§H2)", () => {

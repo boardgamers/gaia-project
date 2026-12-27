@@ -39,7 +39,8 @@ export default class SetupDeepSpaceTile extends Vue {
   }
 
   get cells() {
-    const notch = findDeepSpaceNotches(lostFleetSectorCenters(this.$store.state.data.players.length))[
+    const data = this.$store.state.data;
+    const notch = findDeepSpaceNotches(lostFleetSectorCenters(data.players.length), !data.isVersionOrLater("4.18.3"))[
       this.position - 1
     ];
     const points = notch.map((cell) => hexCenter(cell));

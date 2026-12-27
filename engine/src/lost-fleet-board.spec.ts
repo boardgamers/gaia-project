@@ -1,8 +1,15 @@
 import { expect } from "chai";
 import { CubeCoordinates } from "hexagrid";
+import Engine from "./engine";
 import { Planet, Spaceship } from "./enums";
 import { generateLostFleetBoard } from "./lost-fleet-board";
-import { classifySectorId, deepSpaceTileCount, interspaceSet, LostFleetSectorType } from "./lost-fleet-map";
+import {
+  classifySectorId,
+  DEEP_SPACE_TILES,
+  deepSpaceTileCount,
+  interspaceSet,
+  LostFleetSectorType,
+} from "./lost-fleet-map";
 
 function key(c: CubeCoordinates): string {
   return `${c.q}x${c.r}`;
@@ -192,6 +199,52 @@ describe("Lost Fleet board assembly", () => {
           }
         }
       }
+    });
+
+    it("should preserve physical clockwise chirality on every Deep Space tile including wrap-around notches", () => {
+      const vSpacing = Math.sqrt(3) / 2;
+      const toScreen = (h: CubeCoordinates) => ({ x: h.r * 1.5, y: -(2 * h.q + h.r) * vSpacing });
+      const isCyclicMatch = (actual: Planet[], expected: Planet[]) =>
+        [0, 1, 2].some((shift) => actual.every((planet, i) => planet === expected[(i + shift) % 3]));
+
+      for (const nbPlayers of [2, 3, 4]) {
+        for (let seedIdx = 0; seedIdx < 20; seedIdx++) {
+          const { grid } = generateLostFleetBoard(nbPlayers, `chirality-${nbPlayers}-${seedIdx}`);
+          const byTile = new Map<number, Array<{ q: number; r: number; s: number; planet: Planet }>>();
+          for (const hex of grid.values()) {
+            const match = /^DS(\d+)_([0-2])$/.exec(hex.data.sector);
+            if (!match) continue;
+            const id = Number(match[1]);
+            const list = byTile.get(id) ?? [];
+            list.push({ q: hex.q, r: hex.r, s: hex.s, planet: hex.data.planet });
+            byTile.set(id, list);
+          }
+
+          for (const [id, cells] of byTile.entries()) {
+            expect(cells).to.have.length(3);
+            const pts = cells.map((c) => ({ ...c, ...toScreen(c) }));
+            const cx = pts.reduce((sum, p) => sum + p.x, 0) / 3;
+            const cy = pts.reduce((sum, p) => sum + p.y, 0) / 3;
+            // In SVG screen coords (x right, y down), ascending atan2(y - cy, x - cx) walks clockwise.
+            pts.sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+            const cwPlanets = pts.map((p) => p.planet);
+            const tile = DEEP_SPACE_TILES.find((t) => t.id === id);
+            expect(
+              isCyclicMatch(cwPlanets, tile.a) || isCyclicMatch(cwPlanets, tile.b),
+              `${nbPlayers}p seed ${seedIdx} tile ${id} CW planets [${cwPlanets.join(",")}] must match a physical face`
+            ).to.be.true;
+          }
+        }
+      }
+    });
+
+    it("should keep pre-4.18.3 Lost Fleet boards replayable with legacy Deep Space placement", () => {
+      const legacy = new Engine(["init 3 legacy-ds-replay"], { lostFleet: true }, "4.18.2");
+      const expected = generateLostFleetBoard(3, "legacy-ds-replay", false, true);
+      expect([...legacy.map.grid.values()].map((h) => h.toJSON())).to.deep.equal(
+        [...expected.grid.values()].map((h) => h.toJSON())
+      );
+      expect(legacy.replayedTo().map.toJSON()).to.deep.equal(legacy.map.toJSON());
     });
   });
 });

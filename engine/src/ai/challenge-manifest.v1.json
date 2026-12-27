@@ -64,7 +64,7 @@
   "map": {
     "hexes": [
       {
-        "adjacent": ["1A1", "1A11", "1B0", "DS13_0", "DS13_2"],
+        "adjacent": ["1A1", "1A11", "1B0", "DS13_0", "DS13_1"],
         "hasPlanet": true,
         "id": "1A0",
         "planet": "o",
@@ -1325,7 +1325,7 @@
         "spaceship": null
       },
       {
-        "adjacent": ["6A11", "6A9", "6B5", "DS13_1"],
+        "adjacent": ["6A11", "6A9", "6B5", "DS13_2"],
         "hasPlanet": false,
         "id": "6A10",
         "planet": "e",
@@ -1442,7 +1442,7 @@
         "spaceship": null
       },
       {
-        "adjacent": ["6A10", "6A8", "6B4", "6B5", "DS13_0", "DS13_1"],
+        "adjacent": ["6A10", "6A8", "6B4", "6B5", "DS13_0", "DS13_2"],
         "hasPlanet": false,
         "id": "6A9",
         "planet": "e",
@@ -1884,26 +1884,26 @@
         "spaceship": null
       },
       {
-        "adjacent": ["6A10", "6A9", "DS13_0", "DS13_2"],
+        "adjacent": ["1A0", "DS13_0", "DS13_2"],
         "hasPlanet": false,
         "id": "DS13_1",
         "planet": "e",
         "q": 7,
-        "r": -4,
-        "s": -3,
+        "r": -5,
+        "s": -2,
         "sectorId": "DS13_1",
         "sectorKey": "DS13",
         "sectorType": "deepSpace",
         "spaceship": null
       },
       {
-        "adjacent": ["1A0", "DS13_0", "DS13_1"],
+        "adjacent": ["6A10", "6A9", "DS13_0", "DS13_1"],
         "hasPlanet": true,
         "id": "DS13_2",
         "planet": "a",
         "q": 7,
-        "r": -5,
-        "s": -2,
+        "r": -4,
+        "s": -3,
         "sectorId": "DS13_2",
         "sectorKey": "DS13",
         "sectorType": "deepSpace",

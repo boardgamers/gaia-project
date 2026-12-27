@@ -48,7 +48,7 @@ function rebuildMap(engine: Engine) {
       })
     );
   });
-  const notches = findDeepSpaceNotches(centers);
+  const notches = findDeepSpaceNotches(centers, !engine.isVersionOrLater("4.18.3"));
   draft.deepSpace.forEach((choice, i) => {
     const face = deepSpaceSetupFace(choice);
     notches[i].forEach((cell, j) =>
@@ -106,7 +106,9 @@ function interspaceOptions(engine: Engine): string[] {
 
 function deepSpaceOptions(engine: Engine): string[] {
   const draft = engine.lostFleetMapSetup.deepSpace;
-  const notch = findDeepSpaceNotches(lostFleetSectorCenters(engine.players.length))[draft.length];
+  const notch = findDeepSpaceNotches(lostFleetSectorCenters(engine.players.length), !engine.isVersionOrLater("4.18.3"))[
+    draft.length
+  ];
   return DEEP_SPACE_TILES.filter(
     (tile) =>
       (engine.players.length > 2 || DEEP_SPACE_TILES_2P.includes(tile.id)) &&

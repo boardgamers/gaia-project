@@ -143,7 +143,8 @@ export default class SpaceMap {
     mirror?: boolean,
     layout: EngineOptions["layout"] = "standard",
     lostFleet = false,
-    officialCenterSectors = false
+    officialCenterSectors = false,
+    legacyDeepSpace = false
   ) {
     if (nbPlayers === undefined) {
       return;
@@ -159,7 +160,7 @@ export default class SpaceMap {
       // Variable Gameboard Layout: shifted sectors + Interspace + Deep Space, with its own
       // German-rules reroll loop -- bypasses the random-tile-shuffle/isValid() machinery below,
       // which assumes the base game's fixed sector lattice.
-      const board = generateLostFleetBoard(nbPlayers, seed, officialCenterSectors);
+      const board = generateLostFleetBoard(nbPlayers, seed, officialCenterSectors, legacyDeepSpace);
       this.grid = board.grid;
       this.placement = { sectors: board.sectors, mirror: false };
       return;

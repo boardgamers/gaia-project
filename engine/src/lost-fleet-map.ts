@@ -180,10 +180,16 @@ export function findInterspaceHoles(centers: CubeCoordinates[]): CubeCoordinates
 
 /**
  * The Deep Space notches (3-hex triangle slots) around the outside edge: each sits in the perimeter
- * wedge between an adjacent pair of outer sectors. Returns one triangle (3 coordinates) per notch.
+ * wedge between an adjacent pair of outer sectors. Returns one triangle (3 coordinates) per notch,
+ * ordered clockwise (`[seed, dir(d), dir((d + 1) % 6)]`) so chiral Deep Space tiles keep their
+ * physical handedness on every notch.
+ *
+ * Pass `legacyNotchOrder = true` only when replaying games created before engine 4.18.3, whose
+ * index-ordered scan reversed the `d=5 -> d=0` wrap-around notches.
+ *
  * The count equals the number of Deep Space tiles physically placed (6 / 8 / 8 for 2 / 3 / 4 players).
  */
-export function findDeepSpaceNotches(centers: CubeCoordinates[]): CubeCoordinates[][] {
+export function findDeepSpaceNotches(centers: CubeCoordinates[], legacyNotchOrder = false): CubeCoordinates[][] {
   const { touch, cells } = buildHalo(centers);
   const haloKeys = new Set(touch.keys());
   const comps = components(haloKeys, cells);
@@ -193,13 +199,25 @@ export function findDeepSpaceNotches(centers: CubeCoordinates[]): CubeCoordinate
 
   return seeds.map((seedKey) => {
     const seed = cells.get(seedKey);
-    const outerNeighbours = neighbours(seed).filter((n) => outer.has(key(n)));
-    // complete the triangle: two outer neighbours of the seed that are also adjacent to each other
-    for (let i = 0; i < outerNeighbours.length; i++) {
-      for (let j = i + 1; j < outerNeighbours.length; j++) {
-        if (neighbours(outerNeighbours[i]).some((n) => key(n) === key(outerNeighbours[j]))) {
-          return [seed, outerNeighbours[i], outerNeighbours[j]];
+    if (legacyNotchOrder) {
+      const outerNeighbours = neighbours(seed).filter((n) => outer.has(key(n)));
+      for (let i = 0; i < outerNeighbours.length; i++) {
+        for (let j = i + 1; j < outerNeighbours.length; j++) {
+          if (neighbours(outerNeighbours[i]).some((n) => key(n) === key(outerNeighbours[j]))) {
+            return [seed, outerNeighbours[i], outerNeighbours[j]];
+          }
         }
+      }
+      return [seed];
+    }
+    const dirs = neighbours(seed);
+    // Walk consecutive clockwise direction pairs cyclically so the d=5 -> d=0 wrap-around keeps
+    // the same clockwise chirality as every other notch.
+    for (let d = 0; d < 6; d++) {
+      const a = dirs[d];
+      const b = dirs[(d + 1) % 6];
+      if (outer.has(key(a)) && outer.has(key(b))) {
+        return [seed, a, b];
       }
     }
     return [seed];

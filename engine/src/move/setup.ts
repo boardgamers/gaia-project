@@ -45,7 +45,8 @@ export function moveInit(engine: Engine, players: number, seed: string) {
     engine.options.map?.mirror ?? false,
     engine.options.layout,
     engine.options.lostFleet,
-    engine.options.officialCenterSectors
+    engine.options.officialCenterSectors,
+    !engine.isVersionOrLater("4.18.3")
   );
 
   if (engine.options.map?.sectors) {

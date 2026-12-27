@@ -168,9 +168,9 @@ function placeInterspaceTiles(grid: Grid<GaiaHex>, nbPlayers: number, rng: seedr
 }
 
 /** Step 3 (placement): fill the Deep Space notches with randomized tile faces. */
-function placeDeepSpaceTiles(grid: Grid<GaiaHex>, nbPlayers: number, rng: seedrandom.prng) {
+function placeDeepSpaceTiles(grid: Grid<GaiaHex>, nbPlayers: number, rng: seedrandom.prng, legacyDeepSpace = false) {
   const centers = lostFleetSectorCenters(nbPlayers);
-  const notches = findDeepSpaceNotches(centers);
+  const notches = findDeepSpaceNotches(centers, legacyDeepSpace);
   const tilePool =
     nbPlayers <= 2 ? DEEP_SPACE_TILES.filter((t) => DEEP_SPACE_TILES_2P.includes(t.id)) : DEEP_SPACE_TILES;
   const tiles = shuffleSeed.shuffle(tilePool, rng());
@@ -228,12 +228,17 @@ const MAX_LAYOUT_ATTEMPTS = 50;
  * Rerolls (re-deriving the RNG from the seed) until the German-rules adjacency check passes, the same
  * guarantee the base game's `SpaceMap` constructor provides via its own `isValid()` retry loop.
  */
-export function generateLostFleetBoard(nbPlayers: number, seed: string, officialCenterSectors = false): LostFleetBoard {
+export function generateLostFleetBoard(
+  nbPlayers: number,
+  seed: string,
+  officialCenterSectors = false,
+  legacyDeepSpace = false
+): LostFleetBoard {
   for (let attempt = 0; attempt < MAX_LAYOUT_ATTEMPTS; attempt++) {
     const rng = seedrandom(attempt === 0 ? seed : `${seed}-retry${attempt}`);
     const { grid, sectors } = generateSectorGrid(nbPlayers, rng, officialCenterSectors);
     placeInterspaceTiles(grid, nbPlayers, rng);
-    placeDeepSpaceTiles(grid, nbPlayers, rng);
+    placeDeepSpaceTiles(grid, nbPlayers, rng, legacyDeepSpace);
 
     if (isValidBoard(grid)) {
       return { grid, adjacentNotchPairs: findAdjacentNotchPairs(lostFleetSectorCenters(nbPlayers)), sectors };
