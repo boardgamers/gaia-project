@@ -1,21 +1,42 @@
 <template>
   <g>
-    <!-- The flat planet disc - every consumer (map, faction wheel, condition icons, player board)
-         shows this same flat fill. Owner decision: planets are always flat. -->
+    <!-- The original flat disc is the default; the illustrated option replaces it only
+         where the supplied sheet has artwork for this planet type. -->
     <circle
+      v-if="!illustratedArt"
       :r="radius"
       :class="['planet-fill', 'planet-disc', planet, { 'flat-pref': flatBuildings }].concat(...(classes || []))"
       style="pointer-events: none"
     />
-    <circle :r="radius" :class="['planet-fill', 'faction-fill', fill]" v-if="faction" style="pointer-events: none" />
+    <circle
+      :r="radius"
+      :class="['planet-fill', 'faction-fill', fill]"
+      v-if="faction && !illustratedArt"
+      style="pointer-events: none"
+    />
     <!-- The old sphere-gradient disc, kept in the template but permanently hidden by CSS (planets
          are flat now). Harmless to leave; easy to fully remove later. -->
     <circle
+      v-if="!illustratedArt"
       :r="radius"
       :class="['planet-sphere', planet, { 'flat-pref': flatBuildings }]"
       style="pointer-events: none"
     />
-    <circle :r="radius" :class="['planet', planet].concat(...(classes || []))" />
+    <image
+      v-if="illustratedArt"
+      :href="illustratedArt"
+      :x="-radius"
+      :y="-radius"
+      :width="radius * 2"
+      :height="radius * 2"
+      preserveAspectRatio="xMidYMid meet"
+      pointer-events="none"
+      class="illustrated-planet"
+    />
+    <circle
+      :r="radius"
+      :class="['planet', planet, { 'illustrated-planet-outline': !!illustratedArt }].concat(...(classes || []))"
+    />
   </g>
 </template>
 
@@ -24,6 +45,7 @@ import { Faction, Planet as PlanetEnum } from "@gaia-project/engine";
 import Vue from "vue";
 import { Component, Prop } from "vue-property-decorator";
 import planets from "../data/planets";
+import { planetArtUrl } from "../graphics/planet-art";
 import { factionPiecePlanet } from "../graphics/utils";
 
 @Component
@@ -37,10 +59,16 @@ export default class Planet extends Vue {
   @Prop({ default: () => [] })
   classes: string[];
 
-  /** Owner decision (2026-09): planets render FLAT always - treated as if the "flat buildings"
-   * preference were on for planets specifically (buildings keep their own separate preference).
-   * This drives the `.flat-pref` class on the disc/sphere, which keeps the disc's flat fill and
-   * leaves the (already-hidden) sphere off. */
+  /** The parent supplies the account's flat/illustrated planet preference. */
+  @Prop({ default: false })
+  illustrated: boolean;
+
+  get illustratedArt(): string | undefined {
+    return this.illustrated ? planetArtUrl(this.planet) : undefined;
+  }
+
+  /** The fallback disc remains flat regardless of the separate flatBuildings preference.
+   * This also covers unsupported Lost Planet / Lost Fleet types in illustrated mode. */
   get flatBuildings(): boolean {
     return true;
   }
@@ -167,6 +195,28 @@ svg {
     // lost planet
     &.l {
       stroke: var(--lost);
+    }
+  }
+
+  // Leave the illustrated discs unobscured, but retain a subdued circle around volcanic
+  // (and the stronger game-state highlights below).
+  .planet.illustrated-planet-outline {
+    stroke: none;
+
+    &.v {
+      stroke: #9da6b1;
+      stroke-width: 0.045;
+    }
+
+    &.warn {
+      stroke: #e44747;
+      stroke-width: 0.1;
+    }
+
+    &.highlighted,
+    &.planet-type-highlighted {
+      stroke: white;
+      stroke-width: 0.1;
     }
   }
 

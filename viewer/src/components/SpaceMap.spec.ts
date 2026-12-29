@@ -430,12 +430,12 @@ describe("SpaceMap", () => {
       expect(scaleMatch, "expected a scale(...) in the wheel transform").to.not.equal(null);
       const wheelScale = Number(scaleMatch[1]);
       const wheelBox = {
-        left: wheelOrigin.x - 4 * wheelScale,
+        left: wheelOrigin.x - 4.25 * wheelScale,
         // Lost Fleet's Asteroid/Protoplanet column sits to the right of the ring (FactionWheel.vue's
         // extraPlanetSlots), reaching local x = 6.1 - wider than the base-game ring alone.
         right: wheelOrigin.x + 6.1 * wheelScale,
         top: wheelOrigin.y - 4 * wheelScale,
-        bottom: wheelOrigin.y + 7.6 * wheelScale,
+        bottom: wheelOrigin.y + 8.1 * wheelScale,
       };
       for (const p of hexPoints) {
         const overlapsX = p.x + 1 > wheelBox.left && p.x - 1 < wheelBox.right;

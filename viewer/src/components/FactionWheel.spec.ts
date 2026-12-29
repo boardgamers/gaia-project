@@ -1,10 +1,36 @@
 import Engine, { Planet } from "@gaia-project/engine";
-import { render } from "@testing-library/vue";
+import { fireEvent, render } from "@testing-library/vue";
 import { expect } from "chai";
+import Vue from "vue";
 import { makeStore } from "../store";
 import FactionWheel from "./FactionWheel.vue";
 
 describe("FactionWheel", () => {
+  beforeEach(() => window.localStorage.removeItem("gaia-illustrated-planets"));
+  afterEach(() => window.localStorage.removeItem("gaia-illustrated-planets"));
+
+  it("switches flat and illustrated planet art at the wheel, keeping unsupported planets flat", async () => {
+    const store = makeStore();
+    store.commit("receiveData", new Engine(["init 2 faction-wheel-toggle"], { lostFleet: true }));
+    const { container } = render(FactionWheel, { store });
+    const flat = container.querySelector('[aria-label="Flat planets"]') as Element;
+    const illustrated = container.querySelector('[aria-label="Illustrated planets"]') as Element;
+    expect(flat.getAttribute("aria-checked")).to.equal("true");
+    expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(0);
+
+    await fireEvent.click(illustrated);
+    expect(store.state.preferences.illustratedPlanets).to.equal(true);
+    expect(illustrated.getAttribute("aria-checked")).to.equal("true");
+    expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(9);
+    for (const planet of [Planet.Asteroid, Planet.Protoplanet]) {
+      expect(container.querySelector(`[data-planet="${planet}"] circle.planet-fill`)).to.not.equal(null);
+    }
+
+    await fireEvent.keyDown(flat, { key: "Enter", code: "Enter" });
+    await Vue.nextTick();
+    expect(store.state.preferences.illustratedPlanets).to.equal(false);
+    expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(0);
+  });
   it("keeps the base game wheel to nine planets", () => {
     const store = makeStore();
     store.commit("receiveData", new Engine(["init 2 faction-wheel-base"]));

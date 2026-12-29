@@ -98,6 +98,7 @@
         :planet="hex.data.planet"
         :faction="faction(hex.data.player)"
         :classes="planetClasses(hex)"
+        :illustrated="$store.state.preferences.illustratedPlanets === true"
       />
       <Building
         style="stroke-width: 10"

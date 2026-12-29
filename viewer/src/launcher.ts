@@ -148,7 +148,12 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
         return;
       }
 
-      store.commit("preferences", data);
+      // BGS's declared checkbox is authoritative when hosted; an undeclared/missing key
+      // must not accidentally pick up the browser's offline-only remembered choice.
+      store.commit("preferences", {
+        ...data,
+        illustratedPlanets: typeof data.illustratedPlanets === "boolean" ? data.illustratedPlanets : false,
+      });
     },
     onPlayer(data) {
       store.commit("player", data);
@@ -246,6 +251,11 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
 
   const unsub1 = store.subscribeAction(({ type, payload }) => {
     // console.log("spy action", type, payload);
+
+    if (type === "updatePlanetArtwork") {
+      viewer.updatePreference("illustratedPlanets", payload);
+      return;
+    }
 
     if (type === "updatePlayerSetting") {
       viewer.updateSetting(payload.name, payload.value);

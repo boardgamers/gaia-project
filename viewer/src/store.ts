@@ -36,6 +36,7 @@ type Preference =
   | "colorBlind"
   | "noFactionFill"
   | "flatBuildings"
+  | "illustratedPlanets"
   | "highlightRecentActions"
   | "logPlacement"
   | "extendedLog"
@@ -45,8 +46,17 @@ type Preference =
   | "autoChargePower"
   | "autoChargeMaxPassedRoundLeech";
 
+const ILLUSTRATED_PLANETS_STORAGE_KEY = "gaia-illustrated-planets";
 const AUTO_CHARGE_POWER_STORAGE_KEY = "autoChargePower";
 const AUTO_CHARGE_MAX_PASSED_ROUND_LEECH_STORAGE_KEY = "autoChargeMaxPassedRoundLeech";
+
+function storedIllustratedPlanets(): boolean {
+  try {
+    return typeof window !== "undefined" && window.localStorage.getItem(ILLUSTRATED_PLANETS_STORAGE_KEY) === "true";
+  } catch (_) {
+    return false;
+  }
+}
 
 export enum UiMode {
   graphical = "graphical",
@@ -180,6 +190,7 @@ const gaiaViewer = {
         colorBlind: !!process.env.VUE_APP_colorBlind,
         noFactionFill: !!process.env.VUE_APP_noFactionFill,
         flatBuildings: !!process.env.VUE_APP_flatBuildings,
+        illustratedPlanets: storedIllustratedPlanets(),
         highlightRecentActions: !!process.env.VUE_APP_highlightRecentActions,
         autoClick: process.env.VUE_APP_autoClick ?? "smart",
         logPlacement: process.env.VUE_APP_logPlacement ?? "bottom",
@@ -323,6 +334,13 @@ const gaiaViewer = {
         ...state.preferences,
         ...preferences,
       };
+      if ("illustratedPlanets" in preferences && typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem(ILLUSTRATED_PLANETS_STORAGE_KEY, String(preferences.illustratedPlanets === true));
+        } catch (_) {
+          // Hosted iframes may deny storage; BGS still persists this preference via the protocol.
+        }
+      }
       if ("autoChargePower" in preferences && typeof localStorage !== "undefined") {
         localStorage.setItem(AUTO_CHARGE_POWER_STORAGE_KEY, String(preferences.autoChargePower));
       }
@@ -416,6 +434,9 @@ const gaiaViewer = {
   },
   actions: {
     updatePlayerSetting(_context, _payload: { name: string; value: string }) {},
+    updatePlanetArtwork({ commit }, illustrated: boolean) {
+      commit("preferences", { illustratedPlanets: illustrated });
+    },
     // No body, used for signalling with store.subscribeAction
     hexClick(context: any, hex: GaiaHex, highlight?: HighlightHex) {},
     researchClick(context: any, field: ResearchField) {},

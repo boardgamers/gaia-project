@@ -27,8 +27,16 @@
          newsector combo below) - the map itself keeps the dark navy fill for realism, but tile/
          condition iconography (round scoring, adv tech tiles, ...) should read the same as Sector. -->
     <DeepSpaceSector v-else-if="condition === 'ds'" :white="true" transform="scale(1.3)" />
-    <!-- Gaia planet (gaiaforming) - a plain flat gaia disc now that planets render flat always
-         (owner decision 2026-09); the old spherical planet.svg image is gone. -->
+    <!-- Gaia is the same illustrated planet on final-scoring and Gaia research tiles. -->
+    <image
+      v-else-if="condition === 'g' && illustratedPlanets"
+      :href="gaiaArtUrl"
+      x="-10.2"
+      y="-10.2"
+      width="20.4"
+      height="20.4"
+      class="illustrated-gaia-condition"
+    />
     <circle v-else-if="condition === 'g'" r="12" :class="['planet-fill', 'g']" transform="scale(0.85)" />
     <Resource v-else-if="condition === 'step'" kind="step" />
     <Resource v-else-if="condition === 'tt'" kind="tech" />
@@ -106,8 +114,9 @@
   </g>
 </template>
 <script lang="ts">
-import { Building as BuildingEnum, Condition as ConditionEnum } from "@gaia-project/engine";
+import { Building as BuildingEnum, Condition as ConditionEnum, Planet as PlanetEnum } from "@gaia-project/engine";
 import { Component, Prop, Vue } from "vue-property-decorator";
+import { planetArtUrl } from "../graphics/planet-art";
 import Building from "./Building.vue";
 import DeepSpaceSector from "./Conditions/DeepSpaceSector.vue";
 import PlanetType from "./Conditions/PlanetType.vue";
@@ -130,6 +139,14 @@ import Resource from "./Resource.vue";
 export default class Condition extends Vue {
   @Prop()
   condition!: ConditionEnum;
+
+  get gaiaArtUrl(): string | undefined {
+    return planetArtUrl(PlanetEnum.Gaia);
+  }
+
+  get illustratedPlanets(): boolean {
+    return this.$store?.state.preferences.illustratedPlanets === true;
+  }
 
   // Optional override for the "a" (AdvanceResearch/ResearchLevels) icon's track-segment lines, so
   // tiles tied to one specific research track can be told apart from track-agnostic ones.

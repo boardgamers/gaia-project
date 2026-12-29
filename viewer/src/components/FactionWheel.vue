@@ -10,8 +10,18 @@
       :data-planet="ringPlanet(i)"
       :transform="translate(r, i)"
     >
-      <circle :r="1" :class="['planet-fill', ringPlanet(i)]" :style="`stroke-width: ${strokeWidth(ringPlanet(i))}`" />
+      <circle
+        v-if="!artUrl(ringPlanet(i))"
+        :r="1"
+        :class="['planet-fill', ringPlanet(i)]"
+        :style="`stroke-width: ${strokeWidth(ringPlanet(i))}`"
+      />
+      <template v-else>
+        <image class="wheel-planet-art" :href="artUrl(ringPlanet(i))" x="-1" y="-1" width="2" height="2" />
+        <circle class="wheel-art-outline" r="1" fill="none" :style="`stroke-width: ${strokeWidth(ringPlanet(i))}`" />
+      </template>
       <text
+        :class="{ 'wheel-art-count': !!artUrl(ringPlanet(i)) }"
         :style="`font-size: 1.2px; text-anchor: middle; dominant-baseline: central; fill: ${planetFill(ringPlanet(i))}`"
       >
         {{ remainingPlanets(ringPlanet(i)) }}
@@ -30,13 +40,41 @@
       :data-planet="slot.planet"
       :transform="`translate(${slot.x}, ${slot.y})`"
     >
-      <circle :r="1" :class="['planet-fill', slot.planet]" :style="`stroke-width: ${strokeWidth(slot.planet)}`" />
+      <circle
+        v-if="!artUrl(slot.planet)"
+        :r="1"
+        :class="['planet-fill', slot.planet]"
+        :style="`stroke-width: ${strokeWidth(slot.planet)}`"
+      />
+      <template v-else>
+        <image class="wheel-planet-art" :href="artUrl(slot.planet)" x="-1" y="-1" width="2" height="2" />
+        <circle class="wheel-art-outline" r="1" fill="none" :style="`stroke-width: ${strokeWidth(slot.planet)}`" />
+      </template>
       <text
+        :class="{ 'wheel-art-count': !!artUrl(slot.planet) }"
         :style="`font-size: 1.1px; text-anchor: middle; dominant-baseline: central; fill: ${planetFill(slot.planet)}`"
       >
         {{ remainingPlanets(slot.planet) }}
       </text>
       <circle :r="1" style="cursor: pointer; opacity: 0" @click="togglePlanetHighlight(slot.planet)" />
+    </g>
+    <g class="planet-art-control" transform="translate(-4.2, 6.85)" role="radiogroup" aria-label="Planet artwork">
+      <g
+        v-for="(mode, index) in planetStyles"
+        :key="mode.label"
+        class="planet-art-choice"
+        :transform="`translate(${index * 4.3}, 0)`"
+        role="radio"
+        tabindex="0"
+        :aria-label="`${mode.label} planets`"
+        :aria-checked="illustratedPlanets === mode.illustrated ? 'true' : 'false'"
+        @click="setPlanetArtwork(mode.illustrated)"
+        @keydown.enter.prevent="setPlanetArtwork(mode.illustrated)"
+        @keydown.space.prevent="setPlanetArtwork(mode.illustrated)"
+      >
+        <rect width="4.1" height="1.1" rx="0.28" :class="{ selected: illustratedPlanets === mode.illustrated }" />
+        <text x="2.05" y="0.55" text-anchor="middle" dominant-baseline="central">{{ mode.label }}</text>
+      </g>
     </g>
   </g>
 </template>
@@ -47,6 +85,7 @@ import Vue from "vue";
 import { Component } from "vue-property-decorator";
 import type { MapMode } from "../data/actions";
 import { remainingPlanets } from "../data/planets";
+import { planetArtUrl } from "../graphics/planet-art";
 import { planetFill } from "../graphics/utils";
 import { radiusTranslate } from "../logic/utils";
 
@@ -79,6 +118,25 @@ export default class FactionWheel extends Vue {
 
   get gameData(): Engine {
     return this.$store.state.data;
+  }
+
+  get illustratedPlanets(): boolean {
+    return this.$store.state.preferences.illustratedPlanets === true;
+  }
+
+  get planetStyles(): Array<{ label: string; illustrated: boolean }> {
+    return [
+      { label: "Flat", illustrated: false },
+      { label: "Illustrated", illustrated: true },
+    ];
+  }
+
+  artUrl(planet: Planet): string | undefined {
+    return this.illustratedPlanets ? planetArtUrl(planet) : undefined;
+  }
+
+  setPlanetArtwork(illustrated: boolean) {
+    if (this.illustratedPlanets !== illustrated) void this.$store.dispatch("updatePlanetArtwork", illustrated);
   }
 
   remainingPlanets(planet: Planet) {
@@ -146,8 +204,8 @@ export default class FactionWheel extends Vue {
     return ringPlanets[pos];
   }
 
-  planetFill(planet: string) {
-    return planetFill(planet);
+  planetFill(planet: Planet) {
+    return this.artUrl(planet) ? "white" : planetFill(planet);
   }
 
   togglePlanetHighlight(planet: Planet) {
@@ -164,5 +222,39 @@ circle {
 .rules-button {
   cursor: pointer;
   opacity: 0;
+}
+
+.wheel-art-count {
+  paint-order: stroke;
+  stroke: #162133;
+  stroke-width: 0.23px;
+  pointer-events: none;
+}
+
+.planet-art-choice {
+  cursor: pointer;
+
+  rect {
+    fill: #242d42;
+    stroke: #b7c1d3;
+    stroke-width: 0.09px;
+  }
+
+  rect.selected {
+    fill: #355a96;
+    stroke: #ffffff;
+    stroke-width: 0.13px;
+  }
+
+  text {
+    fill: white;
+    font-size: 0.79px;
+    pointer-events: none;
+  }
+
+  &:focus-visible rect {
+    stroke: #ffd970;
+    stroke-width: 0.18px;
+  }
 }
 </style>

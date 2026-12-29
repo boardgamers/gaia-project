@@ -135,6 +135,32 @@ describe("launcher's store-to-emitter bridge", () => {
     container.remove();
   });
 
+  it("sends planet artwork changes through BGS protocol and accepts the host's canonical preference", async () => {
+    const container = document.createElement("div");
+    container.id = "launcher-planet-art";
+    document.body.appendChild(container);
+    const item = launch("#launcher-planet-art", Vue.extend({ render: (h) => h("div") }));
+    const sent: unknown[] = [];
+    item.on("update:preference", (payload) => sent.push(payload));
+    try {
+      item.emit("preferences", { illustratedPlanets: true });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(item.store.state.preferences.illustratedPlanets).to.equal(true);
+      await item.store.dispatch("updatePlanetArtwork", false);
+      expect(sent).to.deep.equal([{ name: "illustratedPlanets", value: false }]);
+      item.emit("preferences", { illustratedPlanets: true });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(item.store.state.preferences.illustratedPlanets).to.equal(true);
+      item.emit("preferences", {});
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(item.store.state.preferences.illustratedPlanets).to.equal(false);
+    } finally {
+      item.app.$destroy();
+      container.remove();
+      window.localStorage.removeItem("gaia-illustrated-planets");
+    }
+  });
+
   it("receives and clears optional Supporter seats without adding faction colour overrides", () => {
     const container = document.createElement("div");
     container.id = "launcher-supporters";
