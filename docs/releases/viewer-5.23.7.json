@@ -1,0 +1,74 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Lost Planet artwork from the updated supplied SVG follows the illustrated-planets preference on the map, player-board counter, and unclaimed navigation-level-5 reward. All twelve planet types now have illustrations.",
+  "versions": {
+    "engine": "4.18.3 (unchanged)",
+    "viewer": "5.23.7",
+    "alternate": "unchanged"
+  },
+  "sourceCommit": "781dddef7423d95c4a0329b5d6bc9d3f55ddc2fc",
+  "dependencyLockfile": "Unchanged: local workspace importers have no package-version entries.",
+  "publication": {
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-e95a0584763fb0102965/viewer.umd.js",
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-9e1d1f1bbe53cc1ccc26/viewer.umd.js",
+    "bundle": "split-e95a0584763fb0102965",
+    "scriptBytes": 1402493,
+    "uploadedFilesVerified": 36,
+    "enginePublished": false,
+    "alternatePublished": false,
+    "preferencesPreserved": true,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    }
+  },
+  "verification": {
+    "engineTests": "1127 passing; 4 pending",
+    "viewerTests": "108 files; 1191 passing",
+    "lint": "Viewer clean; engine 0 errors (252 warnings)",
+    "formatting": "Prettier, lint-staged and git diff --check passed",
+    "build": "Engine and viewer builds passed",
+    "browserSmoke": "Protocol/chat passed for base and Lost Fleet, both UIs, desktop and mobile. Built IIFE with CDN Vue 2.7.16 verified Lost Planet reward before claim; map and counter after claim (recorded fixture move 352); reward hidden after claim; flat/illustrated round trip; no page errors or failed requests.",
+    "hosted": {
+      "url": "https://boardgamers.space/game/Abstract-feather-6009",
+      "mode": "anonymous spectator",
+      "art": 41,
+      "lostMap": 1,
+      "lostMapImages": 1,
+      "lostCounters": 1,
+      "lostCount": ["1"],
+      "lostReward": 0,
+      "volcanicStroke": "rgb(255, 149, 0)",
+      "countsPreserved": true,
+      "counterClickTogglesCorrectMapMode": true,
+      "roundTrip": "flat → illustrated → flat",
+      "assets": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-e95a0584763fb0102965/viewer.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-e95a0584763fb0102965/viewer.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-e95a0584763fb0102965/viewer.umd.js",
+          "status": 200
+        }
+      ],
+      "locale": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-e95a0584763fb0102965/fr.json",
+          "status": 200
+        }
+      ],
+      "errors": [],
+      "failed": [],
+      "gameplayModified": false
+    }
+  },
+  "verifiedAt": "2026-12-29T23:24:50.369Z"
+}
