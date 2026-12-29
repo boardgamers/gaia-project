@@ -180,6 +180,44 @@ for (const component of [PlayerInfo, AlternatePlayerInfo]) {
 }
 
 describe("PlayerInfo terraforming strip", () => {
+  it("uses the shared artwork preference for terraforming and Lost Fleet counters, preserving counts and clicks", async () => {
+    const engine = new Engine(["init 2 illustrated-counters", "p1 faction terrans", "p2 faction hadsch-hallas"], {
+      lostFleet: true,
+    });
+    const player = engine.players[0];
+    player.data.artifactPlanetTypes = [Planet.Asteroid, Planet.Protoplanet];
+    const store = makeStore();
+    store.commit("receiveData", engine);
+    store.commit("preferences", { illustratedPlanets: true });
+    try {
+      const { container } = render(PlayerInfo, { props: { player }, store });
+      const markers = container.querySelectorAll("[data-terraforming-step], [data-planet-counter]");
+      expect(markers.length).to.equal(10);
+      for (const marker of markers) {
+        const planet = marker.getAttribute("data-planet") ?? marker.getAttribute("data-planet-counter");
+        expect(marker.querySelector("image.player-planet-art")?.getAttribute("href")).to.match(
+          /^data:image\/svg\+xml,/
+        );
+        expect(marker.querySelector("circle.planet-fill")).to.equal(null);
+        expect(marker.querySelector("text")?.textContent.trim()).to.equal(
+          String(player.ownedPlanetsCount[planet] ?? "")
+        );
+        expect(marker.querySelector("text")?.classList.contains("player-planet-art-count")).to.equal(true);
+        await fireEvent.click(marker.querySelector('circle[style*="cursor: pointer"]'));
+        expect(store.state.context.mapModes).to.deep.equal([{ type: "planetType", planet }]);
+        await fireEvent.click(marker.querySelector('circle[style*="cursor: pointer"]'));
+        expect(store.state.context.mapModes).to.deep.equal([]);
+      }
+      expect(container.querySelector("[data-planet='v'] .player-volcanic-outline")).to.not.equal(null);
+      store.commit("preferences", { illustratedPlanets: false });
+      await Vue.nextTick();
+      expect(container.querySelectorAll("image.player-planet-art").length).to.equal(0);
+      for (const marker of markers) expect(marker.querySelector("circle.planet-fill")).to.not.equal(null);
+    } finally {
+      window.localStorage.removeItem("gaia-illustrated-planets");
+    }
+  });
+
   it("keeps the default full-size markers for base factions", () => {
     const engine = new Engine(["init 2 player-info-base", "p1 faction terrans", "p2 faction hadsch-hallas"]);
     const store = makeStore();

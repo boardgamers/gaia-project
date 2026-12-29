@@ -211,12 +211,29 @@
               :data-radius="marker.radius"
               :transform="`translate(${marker.x}, ${marker.y})`"
             >
+              <image
+                v-if="planetArt(marker.planet)"
+                :href="planetArt(marker.planet)"
+                :x="-marker.radius"
+                :y="-marker.radius"
+                :width="marker.radius * 2"
+                :height="marker.radius * 2"
+                class="player-planet-art"
+                pointer-events="none"
+              />
               <circle
+                v-else
                 :r="marker.radius"
                 style="stroke-width: 0.06px !important"
                 :class="['player-token', 'planet-fill', marker.planet]"
               />
+              <circle
+                v-if="planetArt(marker.planet) && marker.planet === 'v'"
+                :r="marker.radius"
+                class="player-volcanic-outline"
+              />
               <text
+                :class="{ 'player-planet-art-count': !!planetArt(marker.planet) }"
                 :style="`font-size: ${
                   marker.fontSize
                 }px; text-anchor: middle; dominant-baseline: central; fill: ${planetFill(marker.planet)}`"
@@ -231,13 +248,30 @@
             </g>
             <line x1="1.9" x2="1.9" y1="-2.3" y2="2.3" stroke-width="0.06" stroke="black" />
           </g>
-          <g v-for="entry in planetCounters" :key="entry.planet" :transform="`translate(7.6, ${entry.y})`">
+          <g
+            v-for="entry in planetCounters"
+            :key="entry.planet"
+            :data-planet-counter="entry.planet"
+            :transform="`translate(7.6, ${entry.y})`"
+          >
+            <image
+              v-if="planetArt(entry.planet)"
+              :href="planetArt(entry.planet)"
+              :x="-planetCounterRadius"
+              :y="-planetCounterRadius"
+              :width="planetCounterRadius * 2"
+              :height="planetCounterRadius * 2"
+              class="player-planet-art"
+              pointer-events="none"
+            />
             <circle
+              v-else
               :r="planetCounterRadius"
               style="stroke-width: 0.06px !important"
               :class="['player-token', 'planet-fill', entry.planet]"
             />
             <text
+              :class="{ 'player-planet-art-count': !!planetArt(entry.planet) }"
               :style="`font-size: ${planetCounterFontSize}px; text-anchor: middle; dominant-baseline: central; fill: ${planetFill(
                 entry.planet
               )}`"
@@ -346,6 +380,7 @@ import { effectivePreviewPlayer } from "../data/faction-preview";
 import { factionData, factionName, planetsWithSteps } from "../data/factions";
 import { spaceshipFederationDisplayRewards } from "../data/federations";
 import { mapModeTypeOptions } from "../data/stats";
+import { planetArtUrl } from "../graphics/planet-art";
 import { factionColor } from "../graphics/utils";
 import { gameSeed } from "../logic/utils";
 import ArtifactIcon from "./ArtifactIcon.vue";
@@ -531,8 +566,15 @@ export default class PlayerInfo extends Vue {
     return this.$store.getters.recentOpponentArtifacts.get(this.faction)?.has(artifact) ?? false;
   }
 
+  planetArt(planet: string): string | undefined {
+    return this.$store.state.preferences.illustratedPlanets === true ? planetArtUrl(planet as Planet) : undefined;
+  }
+
   planetFill(planet: string) {
-    if ([Planet.Titanium, Planet.Swamp, Planet.Gaia, Planet.Lost].includes(planet as Planet)) {
+    if (
+      this.planetArt(planet) ||
+      [Planet.Titanium, Planet.Swamp, Planet.Gaia, Planet.Lost].includes(planet as Planet)
+    ) {
       return "white";
     }
     return "black";
@@ -771,6 +813,21 @@ export default class PlayerInfo extends Vue {
 </script>
 
 <style lang="scss">
+.player-planet-art-count {
+  paint-order: stroke;
+  stroke: #162133;
+  stroke-width: 0.23px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.player-volcanic-outline {
+  fill: none;
+  stroke: var(--volcanic);
+  stroke-width: 0.045px;
+  pointer-events: none;
+}
+
 .popover {
   max-width: 674px !important;
 }
