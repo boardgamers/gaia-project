@@ -153,6 +153,7 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
       store.commit("preferences", {
         ...data,
         illustratedPlanets: typeof data.illustratedPlanets === "boolean" ? data.illustratedPlanets : false,
+        hideLog: typeof data.hideLog === "boolean" ? data.hideLog : false,
       });
     },
     onPlayer(data) {
@@ -254,6 +255,11 @@ function launch(selector: string, component: VueConstructor<Vue> = Game) {
 
     if (type === "updatePlanetArtwork") {
       viewer.updatePreference("illustratedPlanets", payload);
+      return;
+    }
+
+    if (type === "updateHideLog") {
+      viewer.updatePreference("hideLog", payload);
       return;
     }
 

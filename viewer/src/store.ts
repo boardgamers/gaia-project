@@ -39,6 +39,7 @@ type Preference =
   | "illustratedPlanets"
   | "highlightRecentActions"
   | "logPlacement"
+  | "hideLog"
   | "extendedLog"
   | "warnings"
   | "autoClick"
@@ -47,12 +48,13 @@ type Preference =
   | "autoChargeMaxPassedRoundLeech";
 
 const ILLUSTRATED_PLANETS_STORAGE_KEY = "gaia-illustrated-planets";
+const HIDE_LOG_STORAGE_KEY = "gaia-hide-log";
 const AUTO_CHARGE_POWER_STORAGE_KEY = "autoChargePower";
 const AUTO_CHARGE_MAX_PASSED_ROUND_LEECH_STORAGE_KEY = "autoChargeMaxPassedRoundLeech";
 
-function storedIllustratedPlanets(): boolean {
+function storedBooleanPreference(key: string): boolean {
   try {
-    return typeof window !== "undefined" && window.localStorage.getItem(ILLUSTRATED_PLANETS_STORAGE_KEY) === "true";
+    return typeof window !== "undefined" && window.localStorage.getItem(key) === "true";
   } catch (_) {
     return false;
   }
@@ -190,7 +192,8 @@ const gaiaViewer = {
         colorBlind: !!process.env.VUE_APP_colorBlind,
         noFactionFill: !!process.env.VUE_APP_noFactionFill,
         flatBuildings: !!process.env.VUE_APP_flatBuildings,
-        illustratedPlanets: storedIllustratedPlanets(),
+        illustratedPlanets: storedBooleanPreference(ILLUSTRATED_PLANETS_STORAGE_KEY),
+        hideLog: storedBooleanPreference(HIDE_LOG_STORAGE_KEY),
         highlightRecentActions: !!process.env.VUE_APP_highlightRecentActions,
         autoClick: process.env.VUE_APP_autoClick ?? "smart",
         logPlacement: process.env.VUE_APP_logPlacement ?? "bottom",
@@ -334,11 +337,16 @@ const gaiaViewer = {
         ...state.preferences,
         ...preferences,
       };
-      if ("illustratedPlanets" in preferences && typeof window !== "undefined") {
-        try {
-          window.localStorage.setItem(ILLUSTRATED_PLANETS_STORAGE_KEY, String(preferences.illustratedPlanets === true));
-        } catch (_) {
-          // Hosted iframes may deny storage; BGS still persists this preference via the protocol.
+      for (const [name, key] of [
+        ["illustratedPlanets", ILLUSTRATED_PLANETS_STORAGE_KEY],
+        ["hideLog", HIDE_LOG_STORAGE_KEY],
+      ] as const) {
+        if (name in preferences && typeof window !== "undefined") {
+          try {
+            window.localStorage.setItem(key, String(preferences[name] === true));
+          } catch (_) {
+            // Hosted iframes may deny storage; BGS still persists these preferences via the protocol.
+          }
         }
       }
       if ("autoChargePower" in preferences && typeof localStorage !== "undefined") {
@@ -436,6 +444,9 @@ const gaiaViewer = {
     updatePlayerSetting(_context, _payload: { name: string; value: string }) {},
     updatePlanetArtwork({ commit }, illustrated: boolean) {
       commit("preferences", { illustratedPlanets: illustrated });
+    },
+    updateHideLog({ commit }, hidden: boolean) {
+      commit("preferences", { hideLog: hidden });
     },
     // No body, used for signalling with store.subscribeAction
     hexClick(context: any, hex: GaiaHex, highlight?: HighlightHex) {},

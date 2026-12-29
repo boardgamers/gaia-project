@@ -94,6 +94,8 @@ try {
       await page.evaluate(
         ({ state, dark }) => {
           window.host = window.gaiaViewer.launch("#app");
+          window.preferenceUpdates = [];
+          host.on("update:preference", (value) => window.preferenceUpdates.push(value));
           host.emit("preferences", { sound: false });
           host.emit("theme", { dark });
           host.emit("player", { index: 1 });
@@ -135,6 +137,10 @@ try {
       assert.equal((await scopeLabel.innerText()).trim(), "Last turn");
       await panel.locator('[data-testid="history-collapse"]').click();
       assert.equal((await scopeLabel.innerText()).trim(), "Log");
+      assert.deepEqual(await page.evaluate(() => preferenceUpdates.at(-1)), { name: "hideLog", value: true });
+      await page.evaluate((state) => host.emit("state", state), submittedState);
+      assert.equal((await scopeLabel.innerText()).trim(), "Log", "a new-turn refresh must not reopen the log");
+      assert.equal(await panel.locator(".history-table-scroll").count(), 0);
       const hiddenHeight = await panel.evaluate((node) => node.getBoundingClientRect().height);
       assert.ok(hiddenHeight <= 52, `hidden log bar stays compact (got ${hiddenHeight}px)`);
       if (process.env.HISTORY_SCREENSHOTS && variant === "viewer" && width === 390) {
@@ -142,6 +148,7 @@ try {
       }
       await panel.locator('[data-testid="history-toggle"]').click();
       assert.equal((await scopeLabel.innerText()).trim(), "Last turn");
+      assert.deepEqual(await page.evaluate(() => preferenceUpdates.at(-1)), { name: "hideLog", value: false });
 
       // Expand to Last submission, then exercise compact filters.
       await panel.locator('[data-testid="history-expand"]').click();

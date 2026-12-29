@@ -30,13 +30,34 @@ The log uses a compact progressive expand/collapse ladder so mobile and finished
   (when the engine's saved `automation.lastSubmittedMove` checkpoint precedes automated moves/premoves),
   then the current round, then each earlier round, and finally **Entire game** (including setup).
 - Stepping **−** collapses back along the exact same ladder all the way to hiding the log; clicking
-  the header toggle hides or restores the log in one tap (and automatically unhides on the next turn).
+  the header toggle hides or restores the log in one tap. Visibility is remembered: new turns and
+  incoming game updates never reopen a collapsed log. Opening it explicitly saves the open state.
+  Only visibility is persisted, not filters or expansion depth.
 
 The `automation.lastSubmittedMove` checkpoint lives in server game state and advances only on manual
 turn or plan submissions, not on premoves, bot turns, automatic charging, refreshes or reopening.
 Toggle **Filter** in the header bar to combine players/factions, round, turn, action and building
 type while preserving original turn numbers, resource totals and click-to-replay targets. `Y` toggles
 between the default view and the entire game, and `H` toggles log visibility; inputs keep their own keys.
+
+### Persisted log visibility on BGS
+
+`hideLog` is a boolean preference (default `false`). All show/hide controls dispatch
+`updateHideLog`; the launcher sends `viewer.updatePreference("hideLog", value)` via the BGS protocol.
+Incoming host preference snapshots are authoritative, with a missing/nonboolean value defaulting
+to open. Standalone previews use the guarded local-storage key `gaia-hide-log` instead.
+
+**Release requirement:** before publishing this preference, register the following checkbox in
+Gaia Project GameInfo version 3's existing complete `preferences` array (read fresh, preserve every
+existing entry, then PUT only `{ preferences: ... }`):
+
+```json
+{ "name": "hideLog", "label": "Collapse move log", "type": "checkbox", "default": false }
+```
+
+BGS only saves declared preferences. Signed-in accounts retain the choice across visits; guests use
+BGS's session preference state. Registration is required for account persistence and is separate
+from the viewer build. The same preference applies to both viewer layouts.
 
 Both the engine and viewer changes must be released to enable submission-based history on BGS;
 the viewer alone still provides the filters and last-turn fallback. The alternate viewer inherits

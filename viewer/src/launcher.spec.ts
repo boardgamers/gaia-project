@@ -161,6 +161,46 @@ describe("launcher's store-to-emitter bridge", () => {
     }
   });
 
+  it("syncs move-log visibility with BGS without echoing host preference snapshots", async () => {
+    window.localStorage.setItem("gaia-hide-log", "true");
+    const container = document.createElement("div");
+    container.id = "launcher-hide-log";
+    document.body.appendChild(container);
+    const item = launch("#launcher-hide-log", Vue.extend({ render: (h) => h("div") }));
+    const sent: unknown[] = [];
+    item.on("update:preference", (payload) => sent.push(payload));
+    const preferences = async (data) => {
+      item.emit("preferences", data);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    };
+    try {
+      await preferences({ hideLog: true });
+      expect(item.store.state.preferences.hideLog).to.equal(true);
+      expect(sent).to.deep.equal([]);
+      await item.store.dispatch("updateHideLog", false);
+      await item.store.dispatch("updateHideLog", true);
+      expect(sent).to.deep.equal([
+        { name: "hideLog", value: false },
+        { name: "hideLog", value: true },
+      ]);
+      await preferences({ hideLog: false });
+      expect(item.store.state.preferences.hideLog).to.equal(false);
+      await preferences({ hideLog: true, sound: false });
+      expect(item.store.state.preferences.hideLog).to.equal(true);
+      // Host snapshots are canonical, including the default for an unset/invalid checkbox.
+      await preferences({ hideLog: "true" });
+      expect(item.store.state.preferences.hideLog).to.equal(false);
+      await preferences({ hideLog: true });
+      await preferences({});
+      expect(item.store.state.preferences.hideLog).to.equal(false);
+      expect(sent).to.have.length(2);
+    } finally {
+      item.app.$destroy();
+      container.remove();
+      window.localStorage.removeItem("gaia-hide-log");
+    }
+  });
+
   it("receives and clears optional Supporter seats without adding faction colour overrides", () => {
     const container = document.createElement("div");
     container.id = "launcher-supporters";

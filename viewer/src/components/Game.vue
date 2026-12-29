@@ -523,7 +523,13 @@ function continuesHistory(shown: string[], next: string[]): boolean {
 })
 export default class Game extends Vue {
   public currentMove = "";
-  public hideLog = false;
+  get hideLog(): boolean {
+    return this.$store.state.preferences.hideLog === true;
+  }
+
+  set hideLog(hidden: boolean) {
+    if (hidden !== this.hideLog) void this.$store.dispatch("updateHideLog", hidden);
+  }
   isDesktopViewport = isDesktopViewport();
   clearCurrentMove = false;
   // Mirrors Commands.vue's own measured mobile sticky-bar height (see its `hide-spacer` prop /
@@ -2053,7 +2059,6 @@ export default class Game extends Vue {
     // before the render rather than triggering a second reactive update afterwards.
     if (data.newTurn) {
       this.currentMove = "";
-      this.hideLog = false;
       this.setAutoClick([]);
     } else {
       this.currentMove = data.pendingMove || data.moveHistory[data.moveHistory.length - 1] || "";

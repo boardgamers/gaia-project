@@ -20,6 +20,41 @@ describe("Game", () => {
       element.remove();
     }
   });
+  it("keeps the move log collapsed across new-turn updates and remounts until explicitly reopened", async () => {
+    window.localStorage.removeItem("gaia-hide-log");
+    const createState = () => new Engine(["init 2 hide-log", "p1 faction terrans", "p2 faction hadsch-hallas"]);
+    const store = makeStore();
+    const vm = new (Vue.extend(Game as any))({ store }) as any;
+    try {
+      vm.handleData(createState());
+      vm.$mount();
+      document.body.appendChild(vm.$el);
+      const toggle = () => vm.$el.querySelector('[data-testid="history-toggle"]');
+      expect(toggle().getAttribute("aria-expanded")).to.equal("true");
+      await fireEvent.click(toggle());
+      expect(store.state.preferences.hideLog).to.equal(true);
+      const next = createState();
+      expect(next.newTurn).to.equal(true);
+      vm.handleData(next);
+      await Vue.nextTick();
+      expect(toggle().getAttribute("aria-expanded")).to.equal("false");
+      expect(vm.$el.querySelector(".history-table-scroll")).to.equal(null);
+      expect(makeStore().state.preferences.hideLog).to.equal(true);
+      // Moving the log remounts AdvancedLog, without overriding its saved visibility.
+      store.commit("preferences", { logPlacement: "top" });
+      await Vue.nextTick();
+      expect(toggle().getAttribute("aria-expanded")).to.equal("false");
+      await fireEvent.click(toggle());
+      expect(store.state.preferences.hideLog).to.equal(false);
+      expect(makeStore().state.preferences.hideLog).to.equal(false);
+      expect(toggle().getAttribute("aria-expanded")).to.equal("true");
+    } finally {
+      vm.$destroy();
+      vm.$el?.remove();
+      window.localStorage.removeItem("gaia-hide-log");
+    }
+  });
+
   function createMoweydsPiUpgradeState(withLeech = false) {
     const persisted = new Engine(["init 2 lf-moweyds-pi-endturn"], { lostFleet: true });
 
