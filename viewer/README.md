@@ -59,6 +59,11 @@ BGS only saves declared preferences. Signed-in accounts retain the choice across
 BGS's session preference state. Registration is required for account persistence and is separate
 from the viewer build. The same preference applies to both viewer layouts.
 
+Registered and verified on Gaia v3 (38 preferences) with viewer **5.23.8** and alternate viewer
+**1.2.52**. Hosted spectator checks verified that collapsing survives replay updates, viewer-layout
+switches and locale changes; reopening also carries across viewer-layout switches. Account-save
+persistence uses BGS's declared-preference mechanism; a signed-in save/reload was not exercised.
+
 Both the engine and viewer changes must be released to enable submission-based history on BGS;
 the viewer alone still provides the filters and last-turn fallback. The alternate viewer inherits
 the same history controls. After building the engine and packaging both viewers,

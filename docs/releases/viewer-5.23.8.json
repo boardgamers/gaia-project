@@ -1,0 +1,127 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Move-log visibility is a persisted BGS preference shared by both viewers. New-turn updates no longer automatically reopen collapsed logs; explicit reopening saves the open state.",
+  "versions": {
+    "engine": "4.18.3 (unchanged)",
+    "viewer": "5.23.8",
+    "alternate": "1.2.52"
+  },
+  "sourceCommit": "8cdcc2b0e9ec576dd33849c0559faaf958b90b56",
+  "publication": {
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-835db7299fd186e25208/viewer.umd.js",
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-e95a0584763fb0102965/viewer.umd.js",
+    "bundle": "split-835db7299fd186e25208",
+    "scriptBytes": 1402827,
+    "uploadedFilesVerified": 36,
+    "alternate": {
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-8fc4e524fe78ccc6900e/old-ui.umd.js",
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-f2d087e98b558bfca14c/old-ui.umd.js",
+      "bundle": "split-8fc4e524fe78ccc6900e",
+      "scriptBytes": 1398239,
+      "uploadedFilesVerified": 36
+    },
+    "enginePublished": false,
+    "existingPreferencesPreserved": true,
+    "viewerFlagsAndScriptDependenciesPreserved": true,
+    "preferenceRegistration": {
+      "beforeCount": 37,
+      "afterCount": 38,
+      "preference": {
+        "label": "Collapse move log",
+        "type": "checkbox",
+        "default": false,
+        "name": "hideLog"
+      },
+      "viewerUnchanged": true,
+      "engineUnchanged": true,
+      "registeredAt": "2026-12-29T23:54:17.355Z"
+    },
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    }
+  },
+  "verification": {
+    "engineTests": "1127 passing; 4 pending",
+    "viewerTests": "109 files; 1196 passing",
+    "alternateTests": "3 files; 46 passing",
+    "lint": "Viewer clean; engine 0 errors (252 warnings)",
+    "formatting": "Prettier, lint-staged and git diff --check passed",
+    "build": "Engine and both viewer builds passed",
+    "browserSmoke": "History and protocol/chat passed for both viewers, desktop/mobile; base and Lost Fleet protocol checks; dark-mode/French history checks.",
+    "cdnVue": [
+      {
+        "variant": "viewer",
+        "cdnVue": "2.7.16",
+        "newTurnStaysHidden": true,
+        "restoresHostPreferenceAfterReload": true,
+        "openingPersists": true,
+        "errors": [],
+        "failed": []
+      },
+      {
+        "variant": "old-ui",
+        "cdnVue": "2.7.16",
+        "newTurnStaysHidden": true,
+        "restoresHostPreferenceAfterReload": true,
+        "openingPersists": true,
+        "errors": [],
+        "failed": []
+      }
+    ],
+    "hosted": {
+      "url": "https://boardgamers.space/game/Abstract-feather-6009?move=450",
+      "mode": "anonymous spectator",
+      "mainCollapsed": true,
+      "replayUpdateStaysHidden": true,
+      "alternateMountRestoresHidden": true,
+      "localeChangeStaysHidden": true,
+      "alternateReopens": true,
+      "accountSaveRoundTripTested": false,
+      "gameplayModified": false,
+      "assets": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-835db7299fd186e25208/viewer.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-835db7299fd186e25208/viewer.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-835db7299fd186e25208/viewer.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-8fc4e524fe78ccc6900e/old-ui.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-8fc4e524fe78ccc6900e/old-ui.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-8fc4e524fe78ccc6900e/old-ui.umd.js",
+          "status": 200
+        }
+      ],
+      "locales": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-8fc4e524fe78ccc6900e/fr.json",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-835db7299fd186e25208/fr.json",
+          "status": 200
+        }
+      ],
+      "errors": [],
+      "failed": [],
+      "mainRemountRestoresOpen": true
+    }
+  },
+  "verifiedAt": "2026-12-29T23:56:26.736Z"
+}
