@@ -9,27 +9,35 @@ describe("FactionWheel", () => {
   beforeEach(() => window.localStorage.removeItem("gaia-illustrated-planets"));
   afterEach(() => window.localStorage.removeItem("gaia-illustrated-planets"));
 
-  it("switches flat and illustrated planet art at the wheel, keeping unsupported planets flat", async () => {
+  it("swaps the two planet icons and switches all eleven wheel planets with click or keyboard", async () => {
     const store = makeStore();
     store.commit("receiveData", new Engine(["init 2 faction-wheel-toggle"], { lostFleet: true }));
     const { container } = render(FactionWheel, { store });
-    const flat = container.querySelector('[aria-label="Flat planets"]') as Element;
-    const illustrated = container.querySelector('[aria-label="Illustrated planets"]') as Element;
-    expect(flat.getAttribute("aria-checked")).to.equal("true");
+    const toggle = container.querySelector('.planet-art-control[role="button"]') as Element;
+    expect(toggle.getAttribute("aria-pressed")).to.equal("false");
+    expect(toggle.querySelector("text")).to.equal(null);
+    expect(toggle.querySelector(".planet-art-current circle.planet-fill.g")).to.not.equal(null);
+    expect(toggle.querySelector(".planet-art-alternative image")).to.not.equal(null);
     expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(0);
 
-    await fireEvent.click(illustrated);
+    await fireEvent.click(toggle);
     expect(store.state.preferences.illustratedPlanets).to.equal(true);
-    expect(illustrated.getAttribute("aria-checked")).to.equal("true");
-    expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(9);
+    expect(toggle.getAttribute("aria-pressed")).to.equal("true");
+    expect(toggle.querySelector(".planet-art-current image")).to.not.equal(null);
+    expect(toggle.querySelector(".planet-art-alternative circle.planet-fill.g")).to.not.equal(null);
+    expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(11);
     for (const planet of [Planet.Asteroid, Planet.Protoplanet]) {
-      expect(container.querySelector(`[data-planet="${planet}"] circle.planet-fill`)).to.not.equal(null);
+      expect(container.querySelector(`[data-planet="${planet}"] image.wheel-planet-art`)).to.not.equal(null);
+      expect(container.querySelector(`[data-planet="${planet}"] circle.planet-fill`)).to.equal(null);
     }
 
-    await fireEvent.keyDown(flat, { key: "Enter", code: "Enter" });
+    await fireEvent.keyDown(toggle, { key: "Enter", code: "Enter" });
     await Vue.nextTick();
     expect(store.state.preferences.illustratedPlanets).to.equal(false);
     expect(container.querySelectorAll("image.wheel-planet-art").length).to.equal(0);
+    await fireEvent.keyDown(toggle, { key: " ", code: "Space" });
+    expect(store.state.preferences.illustratedPlanets).to.equal(true);
+    expect(toggle.querySelector("title")?.textContent).to.equal("Switch to flat planets");
   });
   it("keeps the base game wheel to nine planets", () => {
     const store = makeStore();

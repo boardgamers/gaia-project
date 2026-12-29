@@ -1,8 +1,10 @@
 import { Planet } from "@gaia-project/engine";
+import asteroid from "../assets/planets/asteroid.svg?inline";
 import desert from "../assets/planets/desert.svg?inline";
 import gaia from "../assets/planets/gaia.svg?inline";
 import ice from "../assets/planets/ice.svg?inline";
 import oxide from "../assets/planets/oxide.svg?inline";
+import protoplanet from "../assets/planets/protoplanet.svg?inline";
 import swamp from "../assets/planets/swamp.svg?inline";
 import terra from "../assets/planets/terra.svg?inline";
 import titanium from "../assets/planets/titanium.svg?inline";
@@ -21,6 +23,8 @@ const art: Partial<Record<Planet, string>> = {
   [Planet.Volcanic]: volcanic,
   [Planet.Gaia]: gaia,
   [Planet.Transdim]: transdim,
+  [Planet.Asteroid]: asteroid,
+  [Planet.Protoplanet]: protoplanet,
 };
 
 export function planetArtUrl(planet: Planet): string | undefined {

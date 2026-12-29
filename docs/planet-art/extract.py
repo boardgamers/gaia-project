@@ -1,9 +1,11 @@
-"""Extract the nine illustrations in the user-supplied Gaia Planets.svg.
+"""Extract illustrations from the user-supplied Gaia planet sheets.
 
-Usage: python3 docs/planet-art/extract.py '/path/to/Gaia Planets.svg'
-The measured view boxes belong to this particular supplied sheet, not arbitrary SVGs.
+Original nine: python3 docs/planet-art/extract.py '/path/to/Gaia Planets.svg'
+New two only: python3 docs/planet-art/extract.py --new-planets '/path/to/Gaia Planets w asteroids proto.svg'
+The measured view boxes belong to these particular supplied sheets, not arbitrary SVGs.
 """
 
+import argparse
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
@@ -25,6 +27,15 @@ PLANETS = [
 ]
 
 
+# Visually verified in Gaia Planets w asteroids proto.svg: group 10 is the
+# cluster of pink asteroids; group 11 is the slate-blue protoplanet with cyan
+# wisps. Bounds measured with browser SVG getBBox(); padding also covers strokes.
+NEW_PLANETS = [
+    (10, "asteroid", (334.29, 144.16, 80.77, 86.55)),
+    (11, "protoplanet", (326.76, 271.39, 84.82, 92.59)),
+]
+
+
 def square_viewbox(bounds):
     x, y, width, height = bounds
     size = max(width, height) + 6  # 3 units of transparent breathing room
@@ -32,15 +43,22 @@ def square_viewbox(bounds):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    source = ET.parse(sys.argv[1]).getroot()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", help="Path to the supplied SVG sheet")
+    parser.add_argument(
+        "--new-planets", action="store_true",
+        help="Extract only Asteroid and Protoplanet from the newer 11-drawing sheet",
+    )
+    args = parser.parse_args()
+    source = ET.parse(args.source).getroot()
     groups = source.findall(f"{{{SVG}}}g")
-    if len(groups) != len(PLANETS):
-        sys.exit(f"Expected 9 top-level drawings, found {len(groups)}")
+    drawings = NEW_PLANETS if args.new_planets else PLANETS
+    expected_groups = 11 if args.new_planets else 9
+    if len(groups) != expected_groups:
+        sys.exit(f"Expected {expected_groups} top-level drawings, found {len(groups)}")
     dest = Path(__file__).resolve().parents[2] / "viewer" / "src" / "assets" / "planets"
     dest.mkdir(exist_ok=True)
-    for number, name, bounds in PLANETS:
+    for number, name, bounds in drawings:
         output = ET.Element(f"{{{SVG}}}svg", {
             "viewBox": square_viewbox(bounds),
             "role": "img",

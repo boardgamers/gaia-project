@@ -23,10 +23,12 @@ describe("illustrated map planets", () => {
     expect(makeStore().state.preferences.illustratedPlanets).to.equal(false);
   });
 
-  it("maps titanium to the dark disc and transdim to the purple world from the supplied sheet", () => {
+  it("bundles the correctly mapped base and Lost Fleet artwork from the supplied sheets", () => {
     for (const [planet, name] of [
       [PlanetEnum.Titanium, "titanium"],
       [PlanetEnum.Transdim, "transdim"],
+      [PlanetEnum.Asteroid, "asteroid"],
+      [PlanetEnum.Protoplanet, "protoplanet"],
     ] as const) {
       const { container } = render(Planet, { props: { planet, illustrated: true } });
       const image = container.querySelector("image.illustrated-planet");
@@ -56,10 +58,12 @@ describe("illustrated map planets", () => {
     expect(container.querySelector("circle.planet-fill.g")).to.not.equal(null);
   });
 
-  it("keeps default planets and unsupported Lost Fleet types unchanged", () => {
+  it("keeps flat mode unchanged and uses a flat fallback only for the missing Lost Planet", () => {
     for (const [planet, illustrated] of [
       [PlanetEnum.Terra, false],
-      [PlanetEnum.Asteroid, true],
+      [PlanetEnum.Asteroid, false],
+      [PlanetEnum.Protoplanet, false],
+      [PlanetEnum.Lost, true],
     ] as const) {
       const { container } = render(Planet, { props: { planet, illustrated } });
       expect(container.querySelector("circle.planet-disc")).to.not.equal(null);

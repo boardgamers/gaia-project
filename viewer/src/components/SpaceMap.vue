@@ -159,7 +159,7 @@ const WHEEL_HEIGHT = 8.3;
 // Protoplanet column pushes the right edge to 6.1 (ring radius 3 + margin 2.1 + circle radius 1);
 // the bottom keeps a small margin below the Gaia/Transdim row. Used by `wheelScale` to grow the
 // rendered wheel until it just fills the frame's reserved top-left pocket without overlapping a hex.
-// Includes the Flat / Illustrated selector (x -4.2..4.2, y 6.85..7.95).
+// Includes the overlapping planet-art toggle (hit area x -1.6..1.6, y 6.15..8.1).
 const WHEEL_LOCAL = { left: -4.25, right: 6.1, top: -4, bottom: 8.1 };
 // Matches the template's `translate(bounds.left + WHEEL_ANCHOR_OFFSET * ratio, ...)` origin offset.
 const WHEEL_ANCHOR_OFFSET = 2.9;

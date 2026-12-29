@@ -18,7 +18,13 @@
       />
       <template v-else>
         <image class="wheel-planet-art" :href="artUrl(ringPlanet(i))" x="-1" y="-1" width="2" height="2" />
-        <circle class="wheel-art-outline" r="1" fill="none" :style="`stroke-width: ${strokeWidth(ringPlanet(i))}`" />
+        <circle
+          class="wheel-art-outline"
+          :class="ringPlanet(i)"
+          r="1"
+          fill="none"
+          :style="`stroke-width: ${strokeWidth(ringPlanet(i))}`"
+        />
       </template>
       <text
         :class="{ 'wheel-art-count': !!artUrl(ringPlanet(i)) }"
@@ -58,22 +64,32 @@
       </text>
       <circle :r="1" style="cursor: pointer; opacity: 0" @click="togglePlanetHighlight(slot.planet)" />
     </g>
-    <g class="planet-art-control" transform="translate(-4.2, 6.85)" role="radiogroup" aria-label="Planet artwork">
+    <g
+      class="planet-art-control"
+      transform="translate(0, 7.15)"
+      role="button"
+      tabindex="0"
+      aria-label="Illustrated planets"
+      :aria-pressed="illustratedPlanets ? 'true' : 'false'"
+      @click="setPlanetArtwork(!illustratedPlanets)"
+      @keydown.enter.prevent="setPlanetArtwork(!illustratedPlanets)"
+      @keydown.space.prevent="setPlanetArtwork(!illustratedPlanets)"
+    >
+      <title>{{ illustratedPlanets ? "Switch to flat planets" : "Switch to illustrated planets" }}</title>
+      <rect class="planet-art-hit-area" x="-1.6" y="-1" width="3.2" height="1.95" rx="0.4" />
+      <!-- Draw the alternative behind the larger current style. Both form one toggle. -->
       <g
-        v-for="(mode, index) in planetStyles"
-        :key="mode.label"
-        class="planet-art-choice"
-        :transform="`translate(${index * 4.3}, 0)`"
-        role="radio"
-        tabindex="0"
-        :aria-label="`${mode.label} planets`"
-        :aria-checked="illustratedPlanets === mode.illustrated ? 'true' : 'false'"
-        @click="setPlanetArtwork(mode.illustrated)"
-        @keydown.enter.prevent="setPlanetArtwork(mode.illustrated)"
-        @keydown.space.prevent="setPlanetArtwork(mode.illustrated)"
+        v-for="(illustrated, index) in [!illustratedPlanets, illustratedPlanets]"
+        :key="index"
+        :class="index === 1 ? 'planet-art-current' : 'planet-art-alternative'"
+        :transform="index === 1 ? 'translate(-0.3, 0.05) scale(0.85)' : 'translate(0.75, -0.35) scale(0.55)'"
+        aria-hidden="true"
+        pointer-events="none"
       >
-        <rect width="4.1" height="1.1" rx="0.28" :class="{ selected: illustratedPlanets === mode.illustrated }" />
-        <text x="2.05" y="0.55" text-anchor="middle" dominant-baseline="central">{{ mode.label }}</text>
+        <circle class="planet-art-backing" r="1" />
+        <image v-if="illustrated" :href="gaiaArtUrl" x="-1" y="-1" width="2" height="2" />
+        <circle v-else class="planet-fill g" r="0.93" />
+        <circle class="planet-art-rim" r="1" />
       </g>
     </g>
   </g>
@@ -124,11 +140,8 @@ export default class FactionWheel extends Vue {
     return this.$store.state.preferences.illustratedPlanets === true;
   }
 
-  get planetStyles(): Array<{ label: string; illustrated: boolean }> {
-    return [
-      { label: "Flat", illustrated: false },
-      { label: "Illustrated", illustrated: true },
-    ];
+  get gaiaArtUrl(): string | undefined {
+    return planetArtUrl(Planet.Gaia);
   }
 
   artUrl(planet: Planet): string | undefined {
@@ -224,6 +237,10 @@ circle {
   opacity: 0;
 }
 
+.wheel-art-outline.v {
+  stroke: var(--volcanic);
+}
+
 .wheel-art-count {
   paint-order: stroke;
   stroke: #162133;
@@ -231,30 +248,46 @@ circle {
   pointer-events: none;
 }
 
-.planet-art-choice {
+.planet-art-control {
   cursor: pointer;
-
-  rect {
-    fill: #242d42;
-    stroke: #b7c1d3;
-    stroke-width: 0.09px;
+  // The global 3px HTML focus outline scales into several planet diameters in SVG.
+  // Use the local-unit focus ring on the hit area below instead.
+  &:focus,
+  &:focus-visible {
+    outline: none !important;
   }
 
-  rect.selected {
-    fill: #355a96;
-    stroke: #ffffff;
-    stroke-width: 0.13px;
+  .planet-art-hit-area {
+    fill: transparent;
+    stroke: none;
+    pointer-events: all;
   }
 
-  text {
-    fill: white;
-    font-size: 0.79px;
-    pointer-events: none;
+  .planet-art-backing {
+    fill: #162133;
+    stroke: none;
   }
 
-  &:focus-visible rect {
+  .planet-art-rim {
+    fill: none;
+    stroke: #a7b3c5;
+    stroke-width: 0.07px;
+  }
+
+  .planet-art-current .planet-art-rim {
+    stroke: #e5edf7;
+    stroke-width: 0.1px;
+  }
+
+  &:hover .planet-art-current .planet-art-rim,
+  &:focus-visible .planet-art-current .planet-art-rim {
     stroke: #ffd970;
-    stroke-width: 0.18px;
+    stroke-width: 0.16px;
+  }
+
+  &:focus-visible .planet-art-hit-area {
+    stroke: #ffd970;
+    stroke-width: 0.08px;
   }
 }
 </style>

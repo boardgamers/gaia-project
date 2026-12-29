@@ -1,13 +1,15 @@
 # Planet artwork preview
 
-Nine standalone, transparent SVGs in [`viewer/src/assets/planets/`](../../viewer/src/assets/planets/) were extracted from the user-supplied `Gaia Planets.svg`. They correspond to Ice, Terra, Desert, Titanium, Swamp, Oxide, Volcanic, Gaia and Transdim. **The dark circular artwork is Titanium and the purple artwork is Transdim** (corrected after the initial preview). The source sheet is **not** included here.
+Eleven standalone, transparent SVGs in [`viewer/src/assets/planets/`](../../viewer/src/assets/planets/) were extracted from the user-supplied sheets. `Gaia Planets.svg` supplies Ice, Terra, Desert, Titanium, Swamp, Oxide, Volcanic, Gaia and Transdim. `Gaia Planets w asteroids proto.svg` adds Asteroid (pink asteroid cluster) and Protoplanet (slate-blue sphere with cyan wisps). **The dark circular artwork is Titanium and the purple artwork is Transdim** (corrected after the initial preview). The source sheets are **not** included here.
 
-[`preview.png`](preview.png) shows the **actual Vue viewer** in a four-player round-4 game with the red Hadsch Hallas faction on turn. The game is replayed through move 214 of the checked-in `viewer/src/logic/charts/testdata/adv-tech-game-ended/test-case.json` fixture. The **Flat / Illustrated** control below the faction wheel switches the map, wheel, and Gaia scoring/research icons together. Flat is the default. The nine SVGs are inlined into the published IIFE so they work on BGS without any `public/` asset paths. Lost Planet and Lost Fleet-only planet types retain their original rendering in either mode. [`gaia-scoring.png`](gaia-scoring.png) separately shows the updated Gaia research level 5 and Gaia final-scoring icons on a viewer setup that includes that final tile.
+[`preview.png`](preview.png) shows the **actual Vue viewer** in a four-player round-4 game with the red Hadsch Hallas faction on turn. The game is replayed through move 214 of the checked-in `viewer/src/logic/charts/testdata/adv-tech-game-ended/test-case.json` fixture. The **overlapping Gaia planets** below the faction wheel switch the map, wheel, and Gaia scoring/research icons together. The current style is larger in front; click or press Enter/Space to swap it with the smaller alternative behind. There are no visible text labels, but an accessible label and tooltip describe the control. Flat is the default. The eleven SVGs are inlined into the IIFE so they work on BGS without any `public/` asset paths. Only Lost Planet lacks supplied artwork and retains its flat rendering. The volcanic illustration keeps an orange circular outline. [`gaia-scoring.png`](gaia-scoring.png) separately shows the updated Gaia research level 5 and Gaia final-scoring icons on a viewer setup that includes that final tile.
 
 To regenerate the standalone assets from the original sheet:
 
 ```bash
 python3 docs/planet-art/extract.py '/path/to/Gaia Planets.svg'
+# Add only the two Lost Fleet illustrations, leaving the original nine unchanged:
+python3 docs/planet-art/extract.py --new-planets '/path/to/Gaia Planets w asteroids proto.svg'
 ```
 
 To view the real midgame position locally:

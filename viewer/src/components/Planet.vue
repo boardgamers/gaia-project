@@ -68,7 +68,7 @@ export default class Planet extends Vue {
   }
 
   /** The fallback disc remains flat regardless of the separate flatBuildings preference.
-   * This also covers unsupported Lost Planet / Lost Fleet types in illustrated mode. */
+   * This also covers the missing Lost Planet artwork in illustrated mode. */
   get flatBuildings(): boolean {
     return true;
   }
@@ -198,13 +198,13 @@ svg {
     }
   }
 
-  // Leave the illustrated discs unobscured, but retain a subdued circle around volcanic
+  // Leave the illustrated discs unobscured, but retain the orange volcanic circle
   // (and the stronger game-state highlights below).
   .planet.illustrated-planet-outline {
     stroke: none;
 
     &.v {
-      stroke: #9da6b1;
+      stroke: var(--volcanic);
       stroke-width: 0.045;
     }
 
