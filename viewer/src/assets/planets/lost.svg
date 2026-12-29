@@ -1,0 +1,396 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="320.76 485.11 96.44 96.44" role="img" aria-label="Lost planet">
+  <defs>
+    <style>
+      .st0 {
+        fill: #414042;
+        stroke: #fff;
+        stroke-width: 3px;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10 {
+        stroke-miterlimit: 10;
+      }
+
+      .st11 {
+        fill: #670d21;
+      }
+
+      .st11, .st12, .st13, .st14, .st15, .st16, .st17 {
+        fill-rule: evenodd;
+      }
+
+      .st12 {
+        fill: #c87e9d;
+      }
+
+      .st18 {
+        fill: #d38040;
+      }
+
+      .st1 {
+        fill: #be783c;
+        stroke: #fbb040;
+      }
+
+      .st2 {
+        fill: #d94426;
+      }
+
+      .st2, .st3 {
+        stroke: #f7941d;
+      }
+
+      .st19 {
+        fill: #79c143;
+      }
+
+      .st20 {
+        fill: #6da0d6;
+      }
+
+      .st21 {
+        fill: #ee3026;
+      }
+
+      .st22 {
+        fill: #e3ded4;
+      }
+
+      .st3 {
+        fill: #fbaf17;
+      }
+
+      .st23 {
+        fill: #db413e;
+      }
+
+      .st13 {
+        fill: #73536c;
+      }
+
+      .st24 {
+        fill: #7ea659;
+      }
+
+      .st4 {
+        stroke: #3c2618;
+      }
+
+      .st4, .st8 {
+        stroke-width: 2px;
+      }
+
+      .st4, .st9 {
+        fill: #b68057;
+      }
+
+      .st25 {
+        fill: #231f20;
+      }
+
+      .st26 {
+        fill: #306c35;
+      }
+
+      .st27 {
+        fill: #e8edf6;
+      }
+
+      .st28 {
+        fill: #182e18;
+      }
+
+      .st29 {
+        fill: #e7ce82;
+      }
+
+      .st30 {
+        fill: #7e1416;
+      }
+
+      .st31 {
+        fill: #682b81;
+      }
+
+      .st32 {
+        fill: #ffedb9;
+      }
+
+      .st33 {
+        fill: #ecf2f6;
+      }
+
+      .st34, .st5, .st7 {
+        fill: #fff;
+      }
+
+      .st35 {
+        fill: #dadde0;
+      }
+
+      .st36 {
+        fill: #f7941d;
+      }
+
+      .st5, .st6, .st7, .st10 {
+        stroke: #231f20;
+      }
+
+      .st37 {
+        fill: #4e7fc1;
+      }
+
+      .st38 {
+        fill: none;
+      }
+
+      .st14 {
+        fill: #b9688b;
+      }
+
+      .st39 {
+        fill: #f7921e;
+      }
+
+      .st40 {
+        fill: #509c44;
+      }
+
+      .st41 {
+        fill: #939ba5;
+      }
+
+      .st42 {
+        fill: #b368aa;
+      }
+
+      .st43 {
+        fill: #1e406f;
+      }
+
+      .st44 {
+        fill: #dfb627;
+      }
+
+      .st45 {
+        fill: #5186bb;
+      }
+
+      .st15 {
+        fill: #f1bfd7;
+      }
+
+      .st46 {
+        fill: #893995;
+      }
+
+      .st6 {
+        fill: #939598;
+      }
+
+      .st6, .st7, .st10 {
+        stroke-width: .25px;
+      }
+
+      .st47 {
+        fill: #f7dc8c;
+      }
+
+      .st48 {
+        fill: #a1c7ea;
+      }
+
+      .st8 {
+        fill: #69cad7;
+        stroke: #e6e7e8;
+      }
+
+      .st49 {
+        fill: #88c057;
+      }
+
+      .st50 {
+        fill: #9b3420;
+      }
+
+      .st51 {
+        fill: #e1b927;
+      }
+
+      .st52 {
+        fill: #441c57;
+      }
+
+      .st53 {
+        fill: #566c85;
+      }
+
+      .st54 {
+        fill: #d1d4d1;
+      }
+
+      .st55, .st10 {
+        fill: #d1d3d4;
+      }
+
+      .st56 {
+        fill: #a8acb8;
+      }
+
+      .st57 {
+        fill: #b23025;
+      }
+
+      .st58 {
+        fill: #593f2b;
+      }
+
+      .st59 {
+        fill: #e6e7e8;
+      }
+
+      .st60 {
+        fill: #f9c076;
+      }
+
+      .st61 {
+        fill: #2d4c2d;
+      }
+
+      .st62 {
+        fill: #515663;
+      }
+
+      .st63 {
+        fill: #32803e;
+      }
+
+      .st64 {
+        fill: #92469b;
+      }
+
+      .st65 {
+        fill: #ffd144;
+      }
+
+      .st66 {
+        fill: #cb82b7;
+      }
+
+      .st67 {
+        fill: #959aa6;
+      }
+
+      .st68 {
+        fill: #c8ccd6;
+      }
+
+      .st69 {
+        fill: #e5a8cc;
+      }
+
+      .st70 {
+        fill: #ebc536;
+      }
+
+      .st71 {
+        fill: #1d0f0a;
+      }
+
+      .st72 {
+        fill: #8f4199;
+      }
+
+      .st73 {
+        fill: #a26538;
+      }
+
+      .st74 {
+        fill: #f05327;
+      }
+
+      .st75 {
+        fill: #c39b2d;
+      }
+
+      .st16 {
+        fill: #400f22;
+      }
+
+      .st76 {
+        fill: #25ae5f;
+      }
+
+      .st77 {
+        fill: #121d44;
+      }
+
+      .st78 {
+        fill: #8e6929;
+      }
+
+      .st79 {
+        fill: #767a88;
+      }
+
+      .st80 {
+        fill: #841618;
+      }
+
+      .st81 {
+        fill: #ba8c2d;
+      }
+
+      .st17 {
+        fill: #fad0e2;
+      }
+
+      .st82 {
+        fill: #e5cd5f;
+      }
+
+      .st83 {
+        fill: #bcbec0;
+      }
+
+      .st84 {
+        fill: #f47521;
+      }
+
+      .st85 {
+        fill: #99509f;
+      }
+
+      .st86 {
+        fill: #fdfdfe;
+      }
+
+      .st9 {
+        stroke: #9a3420;
+        stroke-width: .5px;
+      }
+
+      .st87 {
+        fill: #a13a3a;
+      }
+
+      .st88 {
+        fill: #295781;
+      }
+    </style>
+  </defs>
+  <g>
+    <g>
+      <path class="st0" d="M361.69,577.95c24.64,4.03,47.88-12.69,51.91-37.33,4.03-24.64-12.69-47.88-37.33-51.91-24.64-4.03-47.88,12.69-51.91,37.33s12.69,47.88,37.33,51.91Z" />
+      <circle class="st0" cx="368.98" cy="533.33" r="34.62" />
+      <path class="st5" d="M396.84,520.03c3.17.52,6.16-1.63,6.68-4.81s-1.63-6.16-4.81-6.68-6.16,1.63-6.68,4.81c-.52,3.17,1.63,6.16,4.81,6.68Z" />
+    </g>
+    <g>
+      <polygon class="st6" points="356.78 516.58 365.41 528.29 350.24 526.59 356.78 516.58 356.78 516.58" />
+      <polygon class="st7" points="387.66 546.73 365.23 550.13 365.23 528.04 387.66 526.34 387.66 546.73" />
+      <polygon class="st6" points="365.23 550.17 350.26 546.73 350.24 526.66 365.22 528.4 365.23 550.17" />
+      <polygon class="st10" points="387.71 526.68 365.28 528.38 356.78 516.49 380.91 516.49 387.71 526.68" />
+    </g>
+  </g>
+</svg>

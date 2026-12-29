@@ -29,6 +29,7 @@ describe("illustrated map planets", () => {
       [PlanetEnum.Transdim, "transdim"],
       [PlanetEnum.Asteroid, "asteroid"],
       [PlanetEnum.Protoplanet, "protoplanet"],
+      [PlanetEnum.Lost, "lost"],
     ] as const) {
       const { container } = render(Planet, { props: { planet, illustrated: true } });
       const image = container.querySelector("image.illustrated-planet");
@@ -58,12 +59,12 @@ describe("illustrated map planets", () => {
     expect(container.querySelector("circle.planet-fill.g")).to.not.equal(null);
   });
 
-  it("keeps flat mode unchanged and uses a flat fallback only for the missing Lost Planet", () => {
+  it("keeps flat mode unchanged for all supplied planet types", () => {
     for (const [planet, illustrated] of [
       [PlanetEnum.Terra, false],
       [PlanetEnum.Asteroid, false],
       [PlanetEnum.Protoplanet, false],
-      [PlanetEnum.Lost, true],
+      [PlanetEnum.Lost, false],
     ] as const) {
       const { container } = render(Planet, { props: { planet, illustrated } });
       expect(container.querySelector("circle.planet-disc")).to.not.equal(null);

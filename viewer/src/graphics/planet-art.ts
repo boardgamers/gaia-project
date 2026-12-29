@@ -3,6 +3,7 @@ import asteroid from "../assets/planets/asteroid.svg?inline";
 import desert from "../assets/planets/desert.svg?inline";
 import gaia from "../assets/planets/gaia.svg?inline";
 import ice from "../assets/planets/ice.svg?inline";
+import lost from "../assets/planets/lost.svg?inline";
 import oxide from "../assets/planets/oxide.svg?inline";
 import protoplanet from "../assets/planets/protoplanet.svg?inline";
 import swamp from "../assets/planets/swamp.svg?inline";
@@ -25,6 +26,7 @@ const art: Partial<Record<Planet, string>> = {
   [Planet.Transdim]: transdim,
   [Planet.Asteroid]: asteroid,
   [Planet.Protoplanet]: protoplanet,
+  [Planet.Lost]: lost,
 };
 
 export function planetArtUrl(planet: Planet): string | undefined {

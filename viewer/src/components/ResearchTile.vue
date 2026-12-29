@@ -39,9 +39,17 @@
           filter="url(#shadow-1)"
         />
       </g>
-      <!-- The lost planet, as a plain `.planet-fill` disc - the global planets.css rule shades it
-           with the same sphere gradient as the map's planets (and every other planet readout). -->
-      <circle v-if="this.lostPlanet" :class="['planet-fill', this.lostPlanet]" cx="30" cy="16" r="9" />
+      <!-- The unclaimed Lost Planet follows the same artwork preference as the map. -->
+      <image
+        v-if="lostPlanetArt"
+        :href="lostPlanetArt"
+        x="21"
+        y="7"
+        width="18"
+        height="18"
+        class="research-lost-planet-art"
+      />
+      <circle v-else-if="this.lostPlanet" :class="['planet-fill', this.lostPlanet]" cx="30" cy="16" r="9" />
     </g>
     <!-- <text x="0" y="0" :transform="`translate(${2 + 56/2 }, ${height - 10})`" class="levDesc">{{label}}</text> -->
   </g>
@@ -67,6 +75,7 @@ import { Component, Prop } from "vue-property-decorator";
 import type { ButtonData } from "../data";
 import { effectivePreviewPlayer } from "../data/faction-preview";
 import { researchEventsWithCounters, researchLevelDesc } from "../data/research";
+import { planetArtUrl } from "../graphics/planet-art";
 import { tooltipTriggerConfig } from "../logic/tooltip";
 import { plusReward } from "../logic/utils";
 import FederationTile from "./FederationTile.vue";
@@ -197,6 +206,12 @@ export default class ResearchTile extends Vue {
         return this.engine.terraformingFederation;
       }
     }
+  }
+
+  get lostPlanetArt(): string | undefined {
+    return this.lostPlanet && this.$store.state.preferences.illustratedPlanets === true
+      ? planetArtUrl(this.lostPlanet)
+      : undefined;
   }
 
   get lostPlanet(): PlanetEnum {

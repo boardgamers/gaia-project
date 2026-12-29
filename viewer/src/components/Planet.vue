@@ -67,8 +67,7 @@ export default class Planet extends Vue {
     return this.illustrated ? planetArtUrl(this.planet) : undefined;
   }
 
-  /** The fallback disc remains flat regardless of the separate flatBuildings preference.
-   * This also covers the missing Lost Planet artwork in illustrated mode. */
+  /** The default disc remains flat regardless of the separate flatBuildings preference. */
   get flatBuildings(): boolean {
     return true;
   }

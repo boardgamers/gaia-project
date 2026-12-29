@@ -1,8 +1,42 @@
 import Engine, { AuctionVariant, Phase, ResearchField } from "@gaia-project/engine";
 import { render } from "@testing-library/vue";
 import { expect } from "chai";
+import Vue from "vue";
 import { makeStore } from "../store";
 import ResearchTile from "./ResearchTile.vue";
+
+describe("ResearchTile Lost Planet artwork", () => {
+  it("follows the artwork preference and disappears once the Lost Planet is claimed", async () => {
+    const engine = new Engine(["init 2 lost-art", "p1 faction terrans", "p2 faction hadsch-hallas"]);
+    const store = makeStore();
+    store.commit("receiveData", engine);
+    store.commit("preferences", { illustratedPlanets: true });
+    try {
+      const { container } = render(ResearchTile, {
+        props: { field: ResearchField.Navigation, level: 5, y: 0 },
+        store,
+      });
+      expect(container.querySelector("image.research-lost-planet-art")?.getAttribute("href")).to.match(
+        /^data:image\/svg\+xml,/
+      );
+      expect(container.querySelector("circle.planet-fill.l")).to.equal(null);
+      store.commit("preferences", { illustratedPlanets: false });
+      await Vue.nextTick();
+      expect(container.querySelector("image.research-lost-planet-art")).to.equal(null);
+      expect(container.querySelector("circle.planet-fill.l")).to.not.equal(null);
+      store.commit("preferences", { illustratedPlanets: true });
+      const claimed = Engine.fromData(JSON.parse(JSON.stringify(engine)));
+      claimed.players[0].data.research[ResearchField.Navigation] = 5;
+      claimed.players[0].data.lostPlanet = true;
+      store.commit("receiveData", claimed);
+      await Vue.nextTick();
+      expect(container.querySelector("image.research-lost-planet-art")).to.equal(null);
+      expect(container.querySelector("circle.planet-fill.l")).to.equal(null);
+    } finally {
+      window.localStorage.removeItem("gaia-illustrated-planets");
+    }
+  });
+});
 
 describe("ResearchTile during a sealed-bid auction's bid phase", () => {
   // Same setup as PlayerInfo.spec.ts's "before the auction/pick phase loads the board" - every

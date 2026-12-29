@@ -2,6 +2,7 @@
 
 Original nine: python3 docs/planet-art/extract.py '/path/to/Gaia Planets.svg'
 New two only: python3 docs/planet-art/extract.py --new-planets '/path/to/Gaia Planets w asteroids proto.svg'
+Lost only: python3 docs/planet-art/extract.py --lost-planet '/path/to/Gaia Planets.svg'
 The measured view boxes belong to these particular supplied sheets, not arbitrary SVGs.
 """
 
@@ -36,6 +37,16 @@ NEW_PLANETS = [
 ]
 
 
+# Visually verified in the updated 12-drawing Gaia Planets.svg: group 12 is
+# Lost Planet, the charcoal disk with a white orbital ring, small white moon,
+# and a faceted gray/white cube. Browser SVG getBBox() measured the bounds;
+# square_viewbox's padding covers its strokes without adding a background.
+LOST_PLANET = [
+    (12, "lost", (323.76068115234375, 488.11065673828125,
+                  90.43865966796875, 90.438720703125)),
+]
+
+
 def square_viewbox(bounds):
     x, y, width, height = bounds
     size = max(width, height) + 6  # 3 units of transparent breathing room
@@ -45,15 +56,24 @@ def square_viewbox(bounds):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", help="Path to the supplied SVG sheet")
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--new-planets", action="store_true",
         help="Extract only Asteroid and Protoplanet from the newer 11-drawing sheet",
+    )
+    modes.add_argument(
+        "--lost-planet", action="store_true",
+        help="Extract only Lost Planet from the updated 12-drawing Gaia Planets.svg sheet",
     )
     args = parser.parse_args()
     source = ET.parse(args.source).getroot()
     groups = source.findall(f"{{{SVG}}}g")
-    drawings = NEW_PLANETS if args.new_planets else PLANETS
-    expected_groups = 11 if args.new_planets else 9
+    if args.lost_planet:
+        drawings, expected_groups = LOST_PLANET, 12
+    elif args.new_planets:
+        drawings, expected_groups = NEW_PLANETS, 11
+    else:
+        drawings, expected_groups = PLANETS, 9
     if len(groups) != expected_groups:
         sys.exit(f"Expected {expected_groups} top-level drawings, found {len(groups)}")
     dest = Path(__file__).resolve().parents[2] / "viewer" / "src" / "assets" / "planets"

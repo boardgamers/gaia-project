@@ -1,7 +1,8 @@
-import Engine, { AuctionVariant, Event, Operator } from "@gaia-project/engine";
+import Engine, { AuctionVariant, Event, GaiaHex, Operator } from "@gaia-project/engine";
 import {
   ArtifactToken,
   Booster,
+  Building,
   Faction,
   Federation,
   FinalTile,
@@ -186,13 +187,22 @@ describe("PlayerInfo terraforming strip", () => {
     });
     const player = engine.players[0];
     player.data.artifactPlanetTypes = [Planet.Asteroid, Planet.Protoplanet];
+    player.data.occupied.push(
+      new GaiaHex(0, 0, {
+        sector: "test",
+        planet: Planet.Lost,
+        player: player.player,
+        building: Building.Mine,
+      })
+    );
     const store = makeStore();
     store.commit("receiveData", engine);
     store.commit("preferences", { illustratedPlanets: true });
     try {
       const { container } = render(PlayerInfo, { props: { player }, store });
       const markers = container.querySelectorAll("[data-terraforming-step], [data-planet-counter]");
-      expect(markers.length).to.equal(10);
+      expect(markers.length).to.equal(11);
+      expect(container.querySelector('[data-planet-counter="l"] image.player-planet-art')).to.not.equal(null);
       for (const marker of markers) {
         const planet = marker.getAttribute("data-planet") ?? marker.getAttribute("data-planet-counter");
         expect(marker.querySelector("image.player-planet-art")?.getAttribute("href")).to.match(
