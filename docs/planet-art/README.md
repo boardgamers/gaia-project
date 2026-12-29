@@ -27,7 +27,7 @@ The control dispatches `updatePlanetArtwork` and the hosted launcher sends `view
 { "name": "illustratedPlanets", "label": "Illustrated planets", "type": "checkbox", "default": false }
 ```
 
-A preferences-only PUT leaves the engine and viewer version fields unchanged. BGS persists declared preferences for signed-in accounts; guests only keep an in-memory BGS preference for their session. Do not expose the admin token to the viewer.
+A preferences-only PUT leaves the engine and viewer version fields unchanged. **Registered and verified on Gaia v3 (37 preferences) alongside viewer 5.23.4 on 2026-12-29.** BGS persists declared preferences for signed-in accounts; guests only keep an in-memory BGS preference for their session. Do not expose the admin token to the viewer.
 
 To regenerate the position from the checked-in fixture:
 
