@@ -1,0 +1,71 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Player-board terraforming and Gaia/Protoplanet/Asteroid counters follow the shared illustrated-planets preference, preserving numbers and click-to-highlight behavior.",
+  "versions": {
+    "engine": "4.18.3 (unchanged)",
+    "viewer": "5.23.6",
+    "alternate": "unchanged"
+  },
+  "sourceCommit": "e4680317a52e4c1d23e7769f3be3adf133dc6c9d",
+  "dependencyLockfile": "Unchanged: local workspace importers have no package-version entries.",
+  "publication": {
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-9e1d1f1bbe53cc1ccc26/viewer.umd.js",
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-f70008a2654b630ff982/viewer.umd.js",
+    "bundle": "split-9e1d1f1bbe53cc1ccc26",
+    "scriptBytes": 1397192,
+    "uploadedFilesVerified": 36,
+    "enginePublished": false,
+    "alternatePublished": false,
+    "preferencesPreserved": true,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    }
+  },
+  "verification": {
+    "engineTests": "1127 passing; 4 pending",
+    "viewerTests": "108 files; 1190 passing. Clean rerun after an initial run overlapped the engine rebuild.",
+    "lint": "Viewer clean; engine 0 errors (252 warnings)",
+    "formatting": "Prettier and git diff --check passed",
+    "build": "Engine and viewer builds passed",
+    "browserSmoke": "Protocol/chat passed for base and Lost Fleet, both UIs, desktop and mobile. Built IIFE with CDN Vue 2 verified 20 player-board illustrations, unchanged counts, and click/keyboard style switching.",
+    "hosted": {
+      "url": "https://boardgamers.space/game/Abstract-feather-6009",
+      "mode": "anonymous spectator",
+      "illustratedCounters": 40,
+      "asteroidCounters": 4,
+      "protoplanetCounters": 4,
+      "countsPreserved": true,
+      "counterClickTogglesCorrectMapMode": true,
+      "roundTrip": "flat → illustrated → flat",
+      "volcanicStroke": "rgb(255, 149, 0)",
+      "assets": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-9e1d1f1bbe53cc1ccc26/viewer.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-9e1d1f1bbe53cc1ccc26/viewer.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-9e1d1f1bbe53cc1ccc26/viewer.umd.js",
+          "status": 200
+        }
+      ],
+      "locale": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-9e1d1f1bbe53cc1ccc26/fr.json",
+          "status": 200
+        }
+      ],
+      "errors": [],
+      "failed": [],
+      "gameplayModified": false
+    }
+  },
+  "verifiedAt": "2026-12-29T19:09:40.030Z"
+}
