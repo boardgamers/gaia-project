@@ -1,0 +1,207 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Re-extracted all twelve illustrated planets from the user-supplied Gaia Planets chroma brightness enhanced.svg. Fresh bounds account for resized/repositioned artwork and nested Titanium/Swamp/Gaia groups. Preserves source colours, transparent backgrounds, type mappings, orange Volcanic outline, and existing artwork/log preferences.",
+  "versions": {
+    "engine": "4.18.3 (unchanged)",
+    "viewer": "5.23.9",
+    "alternate": "1.2.53"
+  },
+  "sourceCommit": "3fb38a2e2229a969df3ca4609697626c9220b4c5",
+  "artwork": {
+    "source": "Gaia Planets chroma brightness enhanced.svg",
+    "illustrations": 12,
+    "topLevelGroups": 10,
+    "colourChanges": ["volcanic", "desert", "terra", "oxide", "transdim", "ice", "asteroid", "protoplanet"],
+    "unchangedSourceColours": ["titanium", "swamp", "gaia", "lost"],
+    "extraction": "python3 docs/planet-art/extract.py --enhanced <source>",
+    "validation": "Measured Chromium SVG bounds; exact source drawing/style preservation; deterministic regeneration; historical extraction modes preserved."
+  },
+  "publication": {
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-33e5145c8dcc2619bd6a/viewer.umd.js",
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-835db7299fd186e25208/viewer.umd.js",
+    "bundle": "split-33e5145c8dcc2619bd6a",
+    "scriptBytes": 1410809,
+    "uploadedFilesVerified": 36,
+    "alternate": {
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-6ea958be744e1e6b5a07/old-ui.umd.js",
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-8fc4e524fe78ccc6900e/old-ui.umd.js",
+      "bundle": "split-6ea958be744e1e6b5a07",
+      "scriptBytes": 1406221,
+      "uploadedFilesVerified": 36
+    },
+    "enginePublished": false,
+    "preferencesPreserved": true,
+    "viewerFlagsAndScriptDependenciesPreserved": true,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    }
+  },
+  "verification": {
+    "engineTests": "1127 passing; 4 pending",
+    "viewerTests": "109 files; 1196 passing",
+    "alternateTests": "3 files; 46 passing",
+    "lint": "Viewer clean; engine 0 errors (252 warnings)",
+    "formatting": "Prettier, lint-staged and git diff --check passed",
+    "build": "Engine and both viewer builds passed",
+    "browserSmoke": "History and protocol/chat passed for both viewers, desktop/mobile; base and Lost Fleet protocol checks; dark-mode/French history checks.",
+    "cdnVue": [
+      {
+        "variant": "viewer",
+        "cdnVue": "2.7.16",
+        "verifiedSourceStylesBoundsAndDecode": [
+          "transdim",
+          "volcanic",
+          "oxide",
+          "desert",
+          "terra",
+          "swamp",
+          "gaia",
+          "ice",
+          "titanium",
+          "asteroid",
+          "protoplanet",
+          "lost"
+        ],
+        "flatIllustratedRoundTrip": true,
+        "errors": [],
+        "failed": []
+      },
+      {
+        "variant": "old-ui",
+        "cdnVue": "2.7.16",
+        "verifiedSourceStylesBoundsAndDecode": [],
+        "flatIllustratedRoundTrip": false,
+        "errors": [],
+        "failed": []
+      }
+    ],
+    "hosted": {
+      "url": "https://boardgamers.space/game/Abstract-feather-6009",
+      "mode": "anonymous spectator",
+      "enhancedArtVerified": [
+        {
+          "name": "gaia",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "volcanic",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "oxide",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "desert",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "terra",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "swamp",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "titanium",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "ice",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "transdim",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "lost",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "protoplanet",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        },
+        {
+          "name": "asteroid",
+          "styleMatches": true,
+          "boundsMatch": true,
+          "decoded": true
+        }
+      ],
+      "counters": 41,
+      "lostCounter": 1,
+      "countsPreserved": true,
+      "volcanicStroke": "rgb(255, 149, 0)",
+      "flatRoundTrip": true,
+      "collapsedLogPreferencePreservedAcrossLayoutSwitch": true,
+      "assets": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-33e5145c8dcc2619bd6a/viewer.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-33e5145c8dcc2619bd6a/viewer.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-33e5145c8dcc2619bd6a/viewer.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-6ea958be744e1e6b5a07/old-ui.umd.js",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-6ea958be744e1e6b5a07/old-ui.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-6ea958be744e1e6b5a07/old-ui.umd.js",
+          "status": 200
+        }
+      ],
+      "locales": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-33e5145c8dcc2619bd6a/fr.json",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-6ea958be744e1e6b5a07/fr.json",
+          "status": 200
+        }
+      ],
+      "errors": [],
+      "failed": [],
+      "gameplayModified": false
+    }
+  },
+  "verifiedAt": "2026-12-30T12:36:24.370Z"
+}
