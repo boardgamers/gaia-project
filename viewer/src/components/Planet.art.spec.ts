@@ -25,6 +25,13 @@ describe("illustrated map planets", () => {
 
   it("bundles the correctly mapped base and Lost Fleet artwork from the supplied sheets", () => {
     for (const [planet, name] of [
+      [PlanetEnum.Ice, "ice"],
+      [PlanetEnum.Terra, "terra"],
+      [PlanetEnum.Desert, "desert"],
+      [PlanetEnum.Swamp, "swamp"],
+      [PlanetEnum.Oxide, "oxide"],
+      [PlanetEnum.Volcanic, "volcanic"],
+      [PlanetEnum.Gaia, "gaia"],
       [PlanetEnum.Titanium, "titanium"],
       [PlanetEnum.Transdim, "transdim"],
       [PlanetEnum.Asteroid, "asteroid"],
