@@ -1,0 +1,74 @@
+{
+  "game": "gaia-project",
+  "gameinfoVersion": 3,
+  "status": "published-and-verified",
+  "description": "Added Move Up / Move Down controls for planned actions and simulated power charges in plans across both the main viewer and old-ui, preserving blocked tails, updating costs/summaries/storage, and recording undo history.",
+  "versions": {
+    "engine": "4.18.3 (unchanged)",
+    "viewer": "5.23.10",
+    "alternate": "1.2.54"
+  },
+  "sourceCommit": "48497addd5afadf24464e4ea720c91a07241e630",
+  "publication": {
+    "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c27a739feaa4cf4ee75f/viewer.umd.js",
+    "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-33e5145c8dcc2619bd6a/viewer.umd.js",
+    "bundle": "split-c27a739feaa4cf4ee75f",
+    "scriptBytes": 1412867,
+    "uploadedFilesVerified": 36,
+    "alternate": {
+      "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-241503ee9e1394e609ce/old-ui.umd.js",
+      "previousUrl": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer-alternate/split-6ea958be744e1e6b5a07/old-ui.umd.js",
+      "bundle": "split-241503ee9e1394e609ce",
+      "scriptBytes": 1408423,
+      "uploadedFilesVerified": 36
+    },
+    "enginePublished": false,
+    "preferencesPreserved": true,
+    "viewerFlagsAndScriptDependenciesPreserved": true,
+    "sourceDelivery": {
+      "releaseBranch": "master",
+      "remotes": ["origin", "coyogit"],
+      "forcePush": false
+    }
+  },
+  "verification": {
+    "engineTests": "passing",
+    "viewerTests": "109 files; 1199 passing",
+    "alternateTests": "3 files; 46 passing",
+    "lint": "Viewer clean",
+    "formatting": "Prettier and git diff --check passed",
+    "build": "Both viewer builds passed",
+    "browserSmoke": "Protocol/chat, undo, and history smoke passed for both viewers, desktop/mobile, base and Lost Fleet, dark mode and French.",
+    "cdnVue": [
+      {
+        "variant": "viewer",
+        "cdnVue": "2.7.16",
+        "planReorderVerified": true,
+        "errors": []
+      },
+      {
+        "variant": "old-ui",
+        "cdnVue": "2.7.16",
+        "planReorderVerified": true,
+        "errors": []
+      }
+    ],
+    "hosted": {
+      "url": "https://boardgamers.space/game/Abstract-feather-6009?move=450",
+      "mode": "anonymous spectator",
+      "assets": [
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c27a739feaa4cf4ee75f/viewer.css",
+          "status": 200
+        },
+        {
+          "url": "https://s3.fr-par.scw.cloud/bgs-assets/games/gaia-project/3/viewer/split-c27a739feaa4cf4ee75f/viewer.umd.js",
+          "status": 200
+        }
+      ],
+      "errors": [],
+      "failed": []
+    }
+  },
+  "verifiedAt": "2026-12-30T16:31:17.277Z"
+}
