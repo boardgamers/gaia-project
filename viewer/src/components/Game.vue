@@ -95,6 +95,7 @@
             :analysis-navigation-disabled="!!currentMove || analysisPendingCharge > 0"
             @analysis-inspect-move="inspectAnalysisMove"
             @analysis-insert-move="insertAnalysisMove"
+            @analysis-reorder-entry="reorderAnalysisEntry"
             @analysis-remove-entry="removeAnalysisEntry"
             @analysis-edit-move="startAnalysisMoveEdit"
             @analysis-cancel-edit="cancelAnalysisMoveEdit"
@@ -246,6 +247,7 @@
             :analysis-navigation-disabled="!!currentMove || analysisPendingCharge > 0"
             @analysis-inspect-move="inspectAnalysisMove"
             @analysis-insert-move="insertAnalysisMove"
+            @analysis-reorder-entry="reorderAnalysisEntry"
             @analysis-remove-entry="removeAnalysisEntry"
             @analysis-edit-move="startAnalysisMoveEdit"
             @analysis-cancel-edit="cancelAnalysisMoveEdit"
@@ -359,6 +361,7 @@
         :analysis-navigation-disabled="!!currentMove || analysisPendingCharge > 0"
         @analysis-inspect-move="inspectAnalysisMove"
         @analysis-insert-move="insertAnalysisMove"
+        @analysis-reorder-entry="reorderAnalysisEntry"
         @analysis-remove-entry="removeAnalysisEntry"
         @analysis-edit-move="startAnalysisMoveEdit"
         @analysis-cancel-edit="cancelAnalysisMoveEdit"
@@ -1817,6 +1820,20 @@ export default class Game extends Vue {
 
   insertAnalysisMove(index: number) {
     this.startAnalysisMoveEdit(index, true);
+  }
+
+  reorderAnalysisEntry(move: { index: number; delta: -1 | 1 }) {
+    const { index, delta } = move ?? {};
+    if (!Number.isInteger(index) || (delta !== -1 && delta !== 1)) return;
+    if (!this.analysisMode || this.analysisEdit || this.currentMove || this.analysisPendingCharge) return;
+    const target = index + delta;
+    const entry = this.analysisEntries[index];
+    const other = this.analysisEntries[target];
+    if (!entry || !other || entry.kind === "faction" || other.kind === "faction") return;
+    const next = [...this.analysisEntries];
+    next[index] = other;
+    next[target] = entry;
+    this.setAnalysisEntries(next, { prune: false, history: "record" });
   }
 
   removeAnalysisEntry(index: number) {

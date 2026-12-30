@@ -2419,6 +2419,59 @@ describe("Game", () => {
         vm.$destroy();
       });
 
+      it("reorders planned entries up and down, preserves blocked tails, and supports undo", () => {
+        const vm = mountAsSeat(0, researchGame());
+        vm.enterAnalysisMode();
+        for (const field of ["nav", "gaia", "eco"]) vm.applyAnalysisMove(`terrans up ${field}.`);
+        vm.addAnalysisLine();
+        const original = JSON.parse(JSON.stringify(vm.analysisEntries));
+
+        // Move action 2 up and action 1 down, with undo restoring the previous order.
+        vm.reorderAnalysisEntry({ index: 1, delta: -1 });
+        expect(vm.analysisEntries).to.deep.equal([original[1], original[0], original[2]]);
+        expect(vm.analysisAppliedCount).to.equal(3);
+        expect(vm.analysisLines[0]).to.deep.equal(original);
+
+        vm.undoLastAnalysisEntry();
+        expect(vm.analysisEntries).to.deep.equal(original);
+
+        // Moving a blocked suffix up keeps all 4 entries and replays the newly-earlier move.
+        vm.insertAnalysisMove(0);
+        vm.applyAnalysisMove("terrans up sci.");
+        expect(vm.analysisAppliedCount).to.equal(3);
+        expect(vm.analysisEntries[3]).to.deep.equal({ kind: "move", move: "terrans up eco." });
+        vm.reorderAnalysisEntry({ index: 3, delta: -1 });
+        expect(vm.analysisEntries.map((entry: any) => entry.move)).to.deep.equal([
+          "terrans up sci.",
+          "terrans up nav.",
+          "terrans up eco.",
+          "terrans up gaia.",
+        ]);
+        expect(vm.analysisAppliedCount).to.equal(3);
+        expect(vm.engine.players[0].data.research.eco).to.equal(1);
+
+        // Out-of-bounds, faction-entry, and mid-edit/mid-turn reorders are ignored.
+        const beforeGuards = JSON.parse(JSON.stringify(vm.analysisEntries));
+        vm.reorderAnalysisEntry({ index: 0, delta: -1 });
+        vm.reorderAnalysisEntry({ index: 3, delta: 1 });
+        vm.inspectAnalysisMove(0);
+        vm.reorderAnalysisEntry({ index: 1, delta: -1 });
+        vm.cancelAnalysisMoveEdit();
+        expect(vm.analysisEntries).to.deep.equal(beforeGuards);
+
+        vm.setAnalysisEntries(
+          [
+            { kind: "faction", lineup: ["terrans", "xenos"] },
+            { kind: "move", move: "terrans up nav." },
+          ],
+          { prune: false }
+        );
+        vm.reorderAnalysisEntry({ index: 0, delta: 1 });
+        vm.reorderAnalysisEntry({ index: 1, delta: -1 });
+        expect(vm.analysisEntries[0].kind).to.equal("faction");
+        vm.$destroy();
+      });
+
       it("rewinds a four-move copy without changing storage, then replaces only the selected move", () => {
         const state = researchGame();
         state.players[0].data.knowledge = 16;

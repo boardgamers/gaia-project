@@ -87,4 +87,53 @@ describe("AnalysisMoves prefix programming", () => {
     expect(wrapper.emitted("commit")).to.equal(undefined);
     wrapper.destroy();
   });
+
+  it("moves planned actions and simulated charges up and down while respecting boundaries and faction setup", async () => {
+    const wrapper = mount(AnalysisMoves, { propsData });
+    const up = wrapper.findAll(".analysis-moves__move-up");
+    const down = wrapper.findAll(".analysis-moves__move-down");
+    expect(up.length).to.equal(5);
+    expect(down.length).to.equal(5);
+    expect(up.at(0).attributes("disabled")).to.equal("disabled");
+    expect(down.at(0).attributes("disabled")).to.equal(undefined);
+    expect(up.at(4).attributes("disabled")).to.equal(undefined);
+    expect(down.at(4).attributes("disabled")).to.equal("disabled");
+    expect(up.at(2).attributes("aria-label")).to.equal("Move action 3 up");
+    expect(down.at(1).attributes("aria-label")).to.equal("Move simulated charge at step 2 down");
+
+    await up.at(0).trigger("click");
+    await down.at(4).trigger("click");
+    expect(wrapper.emitted("reorder")).to.equal(undefined);
+
+    await down.at(0).trigger("click");
+    await up.at(2).trigger("click");
+    expect(wrapper.emitted("reorder")).to.deep.equal([[{ index: 0, delta: 1 }], [{ index: 2, delta: -1 }]]);
+
+    await wrapper.setProps({ mutationsDisabled: true });
+    await down.at(1).trigger("click");
+    expect(wrapper.emitted("reorder")).to.have.length(2);
+
+    await wrapper.setProps({
+      mutationsDisabled: false,
+      entries: [
+        { kind: "faction", lineup: ["terrans", "xenos"] },
+        { kind: "move", move: "a" },
+        { kind: "move", move: "b" },
+      ],
+    });
+    const factionUp = wrapper.findAll(".analysis-moves__move-up");
+    const factionDown = wrapper.findAll(".analysis-moves__move-down");
+    expect(factionUp.length).to.equal(2);
+    expect(factionUp.at(0).attributes("disabled")).to.equal("disabled");
+    expect(factionDown.at(0).attributes("disabled")).to.equal(undefined);
+    expect(factionUp.at(1).attributes("disabled")).to.equal(undefined);
+    expect(factionDown.at(1).attributes("disabled")).to.equal("disabled");
+    await factionUp.at(1).trigger("click");
+    expect(wrapper.emitted("reorder")).to.deep.equal([
+      [{ index: 0, delta: 1 }],
+      [{ index: 2, delta: -1 }],
+      [{ index: 2, delta: -1 }],
+    ]);
+    wrapper.destroy();
+  });
 });

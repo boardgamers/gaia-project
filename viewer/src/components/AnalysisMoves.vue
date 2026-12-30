@@ -56,6 +56,50 @@
           entry.kind === "adjust" ? `Assume ${entry.charge} power charged` : `Faction setup: ${entry.lineup.join(", ")}`
         }}</span>
         <button
+          v-if="entry.kind !== 'faction'"
+          type="button"
+          class="analysis-moves__reorder analysis-moves__move-up"
+          :disabled="disabled || mutationsDisabled || !canMove(index, -1)"
+          :aria-label="reorderLabel(index, -1)"
+          title="Move up"
+          @click="$emit('reorder', { index, delta: -1 })"
+          @keydown.stop
+        >
+          <svg
+            viewBox="0 0 16 16"
+            style="fill: none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.5 10 8 5.5 12.5 10" fill="none" />
+          </svg>
+        </button>
+        <button
+          v-if="entry.kind !== 'faction'"
+          type="button"
+          class="analysis-moves__reorder analysis-moves__move-down"
+          :disabled="disabled || mutationsDisabled || !canMove(index, 1)"
+          :aria-label="reorderLabel(index, 1)"
+          title="Move down"
+          @click="$emit('reorder', { index, delta: 1 })"
+          @keydown.stop
+        >
+          <svg
+            viewBox="0 0 16 16"
+            style="fill: none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.5 6 8 10.5 12.5 6" fill="none" />
+          </svg>
+        </button>
+        <button
           v-if="entry.kind === 'move'"
           type="button"
           class="analysis-moves__edit"
@@ -166,6 +210,18 @@ export default Vue.extend({
         ? `Insert before move ${this.moveNumber(index)}`
         : `Insert before step ${index + 1}`;
     },
+    canMove(index: number, delta: -1 | 1): boolean {
+      const target = index + delta;
+      const entry = this.entries[index];
+      const other = this.entries[target];
+      return Boolean(entry && other && entry.kind !== "faction" && other.kind !== "faction");
+    },
+    reorderLabel(index: number, delta: -1 | 1): string {
+      const direction = delta < 0 ? "up" : "down";
+      return this.entries[index].kind === "move"
+        ? `Move action ${this.moveNumber(index)} ${direction}`
+        : `Move simulated charge at step ${index + 1} ${direction}`;
+    },
   },
 });
 </script>
@@ -244,6 +300,7 @@ export default Vue.extend({
   background: var(--ui-info-bg);
   color: var(--ui-info-text);
 }
+.analysis-moves__reorder,
 .analysis-moves__edit,
 .analysis-moves__program,
 .analysis-moves__remove {
@@ -270,6 +327,7 @@ export default Vue.extend({
     opacity: 0.4;
   }
 }
+.analysis-moves__reorder,
 .analysis-moves__edit {
   &:hover:enabled,
   &:focus-visible {

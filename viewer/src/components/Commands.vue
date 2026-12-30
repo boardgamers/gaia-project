@@ -105,6 +105,7 @@
       @inspect="$emit('analysis-inspect-move', $event)"
       @edit="$emit('analysis-edit-move', $event)"
       @insert="$emit('analysis-insert-move', $event)"
+      @reorder="$emit('analysis-reorder-entry', $event)"
       @remove="$emit('analysis-remove-entry', $event)"
     />
     <AnalysisModeInfo v-if="analysisMode" />

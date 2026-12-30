@@ -1037,6 +1037,30 @@ describe("Commands", () => {
     wrapper.destroy();
   });
 
+  it("forwards plan reorder events from AnalysisMoves", async () => {
+    const store = makeStore();
+    store.commit("receiveData", createLostFleetRoundMoveEngine());
+    const wrapper = mount(Commands, {
+      store,
+      propsData: {
+        currentMove: "",
+        analysisMode: true,
+        analysisAppliedCount: 2,
+        analysisEntries: [
+          { kind: "move", move: "a" },
+          { kind: "move", move: "b" },
+        ],
+      },
+    });
+    await wrapper.findAll(".analysis-moves__move-down").at(0).trigger("click");
+    await wrapper.findAll(".analysis-moves__move-up").at(1).trigger("click");
+    expect(wrapper.emitted("analysis-reorder-entry")).to.deep.equal([
+      [{ index: 0, delta: 1 }],
+      [{ index: 1, delta: -1 }],
+    ]);
+    wrapper.destroy();
+  });
+
   it("opens a row prefix without submitting, and the header restores the full proposal", async () => {
     const store = makeStore();
     store.commit("receiveData", createLostFleetRoundMoveEngine());
